@@ -7,6 +7,12 @@ Anthropic-compatible HTTP endpoints over one resident Infernix Engine.
 
 See [CUDA synchronization](cli.md#cuda-synchronization) for the shared `INFERNIX_CUDA_SYNC` setting.
 
+The server also accepts this fork's [experimental multi-GPU options](cli.md#experimental-flash-next-multi-gpu)
+at startup. They target Flash-Next **NVIDIA NVFP4 Dense8**; there is no per-request device selection.
+The [development record](maintainer/multi-gpu.md) documents helper output differences, unfinished
+staging and required failure safeguards. These modes are not qualified by the normal serving
+examples below, and another full-stage run must wait for those prerequisites.
+
 ```bash
 ./build/apps/infernix-serve models/qwen3_8_27b_nvfp4.ninfer \
   --host 127.0.0.1 \

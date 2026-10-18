@@ -9,6 +9,7 @@ add_library(infernix_core STATIC
   arena.cu
   block_copy.cu
   copy_batch.cpp
+  staged_device_transfer.cpp
   evictable_weight_pool.cu
   vmm_arena.cu
   device.cu
@@ -32,6 +33,7 @@ add_library(infernix_core STATIC
 )
 infernix_internal_includes(infernix_core)
 infernix_cuda_archive(infernix_core)
+set_target_properties(infernix_core PROPERTIES CUDA_ARCHITECTURES "86;120a")
 target_link_libraries(infernix_core PUBLIC infernix_cuda_runtime CUDA::nvtx3 CUDA::cuda_driver Threads::Threads)
 if(WIN32)
   # DXGI: the OS video-memory budget and display outputs of the CUDA adapter (vram_budget.cpp).

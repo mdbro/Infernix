@@ -1,0 +1,66 @@
+[0/1] Re-running CMake...
+-- Configuring done (7.1s)
+-- Generating done (0.2s)
+-- Build files have been written to: /home/mdwbr/Infernix/build
+[1/35] Stamping INFERNIX build id from git (build-time)
+-- INFERNIX build id will be marked dirty -- product sources differ from HEAD:
+ M apps/cli/main.cpp
+ M apps/cli/options.cpp
+ M apps/cli/options.h
+ M include/infernix/ops/offloaded_sparse_moe.h
+ M include/infernix/types.h
+ M src/core/arena.cu
+ M src/core/arena.h
+ M src/core/device.h
+ M src/models/qwen4_exp/program/prefill_walk.cpp
+ M src/models/qwen4_exp/program/program.h
+ M src/models/qwen4_exp/program/program_impl.h
+ M src/models/qwen4_exp/program_sources.cmake
+ M src/ops/offloaded_sparse_moe/cpu/miss_service.cpp
+ M src/ops/offloaded_sparse_moe/cpu/miss_service.h
+ M src/ops/offloaded_sparse_moe/cuda/moe_layer.cu
+ M src/ops/offloaded_sparse_moe/cuda/narrow_expert.cu
+ M src/ops/offloaded_sparse_moe/cuda/narrow_expert.h
+ M src/ops/offloaded_sparse_moe/sources.cmake
+ M src/runtime/engine/model_instance.cpp
+ M src/runtime/engine/qwen4_exp_instance.cpp
+ M src/serve/generation_service.cpp
+ M src/serve/request_log.cpp
+ M src/serve/serve_options.cpp
+ M src/serve/serve_options.h
+?? src/models/qwen4_exp/program/peer_experts.cpp
+?? src/models/qwen4_exp/program/peer_experts.h
+?? src/ops/offloaded_sparse_moe/cpu/peer_executor.cpp
+?? src/ops/offloaded_sparse_moe/cpu/peer_executor.h
+[2/33] Building CXX object src/ops/CMakeFiles/infernix_ops.dir/offloaded_sparse_moe/cpu/peer_executor.cpp.o
+[3/33] Building CXX object tests/CMakeFiles/infernix_peer_experts_test.dir/ops/test_peer_experts.cpp.o
+[4/33] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen4_exp/program/peer_experts.cpp.o
+[5/33] Building CXX object src/ops/CMakeFiles/infernix_ops.dir/offloaded_sparse_moe/cpu/miss_service.cpp.o
+[6/33] Building CXX object apps/CMakeFiles/infernix.dir/cli/options.cpp.o
+[7/33] Building CXX object tests/CMakeFiles/infernix_cli_options_test.dir/__/apps/cli/options.cpp.o
+[8/33] Building CUDA object src/ops/CMakeFiles/infernix_portable_experts.dir/offloaded_sparse_moe/cuda/narrow_expert.cu.o
+[9/33] Linking CUDA static library src/ops/libinfernix_portable_experts.a
+[10/33] Building CXX object bench/CMakeFiles/infernix_bench.dir/inference/infernix_bench.cpp.o
+[11/33] Building CXX object tests/CMakeFiles/infernix_cli_options_test.dir/test_cli_options.cpp.o
+[12/33] Building CXX object tests/CMakeFiles/infernix_serve_options_test.dir/test_serve_options.cpp.o
+[13/33] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen4_exp/program/cpu_rates.cpp.o
+[14/33] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen4_exp/program/vision_program.cpp.o
+[15/33] Building CUDA object tests/CMakeFiles/infernix_offloaded_moe_cuda_test.dir/ops/test_offloaded_moe_cuda.cu.o
+[16/33] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen4_exp/program/constraint.cpp.o
+[17/33] Building CXX object bench/CMakeFiles/infernix_bench.dir/inference/infernix_bench_support.cpp.o
+[18/33] Building CXX object tests/CMakeFiles/infernix_bench_support_test.dir/__/bench/inference/infernix_bench_support.cpp.o
+[19/33] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen4_exp/program/prefill_walk.cpp.o
+[20/33] Building CXX object tests/CMakeFiles/infernix_bench_support_test.dir/test_infernix_bench_support.cpp.o
+[21/33] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen4_exp/program/prefix/prefix_program.cpp.o
+[22/33] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen4_exp/program/program.cpp.o
+[23/33] Linking CXX static library CMakeFiles/infernix_ops.dir/cmake_device_link.o
+[24/33] Linking CXX executable tests/infernix_cli_options_test
+[25/33] Linking CXX static library src/ops/libinfernix_ops.a
+[26/33] Linking CXX static library src/models/libinfernix_model_runtime.a
+[27/33] Linking CXX executable tests/infernix_offloaded_moe_cuda_test
+[28/33] Linking CXX executable apps/infernix
+[29/33] Linking CXX executable apps/infernix-serve
+[30/33] Linking CXX executable tests/infernix_serve_options_test
+[31/33] Linking CXX executable tests/infernix_bench_support_test
+[32/33] Linking CXX executable tests/infernix_peer_experts_test
+[33/33] Linking CXX executable bench/infernix_bench

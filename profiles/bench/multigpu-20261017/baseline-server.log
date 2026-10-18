@@ -1,0 +1,18 @@
+2026-10-17 05:10:48.209  INFO  build windows-2026.10.11-14-gbbc2771c
+2026-10-17 05:10:48.210  INFO  starting engine
+2026-10-17 05:10:49.760  INFO  engine | RAM: 223.3 of 239.9 GiB free; every expert fits in RAM (63.3 GiB)
+2026-10-17 05:10:49.807  INFO  loading weights | 70.7 GiB
+2026-10-17 05:10:59.914  INFO    loading weights 78.3% | 55.4 GiB/70.7 GiB | 6.13 GiB/s | ETA 2.5s
+2026-10-17 05:11:09.921  INFO    loading weights 94.1% | 66.6 GiB/70.7 GiB | 6.78 GiB/s | ETA 612 ms
+2026-10-17 05:11:10.812  INFO  weights ready | 70.7 GiB | 21.0s | 3.37 GiB/s
+2026-10-17 05:11:11.067  INFO  engine | PCIe link to the GPU: 45.8 GB/s measured
+2026-10-17 05:11:13.380  INFO  engine | VRAM: model 6.27 GiB, KV cache 0.45 GiB, expert cache 8568 experts (22.1 GiB)
+2026-10-17 05:11:13.383  INFO  engine ready | Qwen3.8-Flash-Next-NVIDIA-NVFP4-Infernix | total 25.2s | weights 6.27 GiB | CUDA sync spin
+2026-10-17 05:11:13.383  INFO  capacity | 32,768 tokens of context across all requests (int8 KV)
+2026-10-17 05:11:13.383  INFO  prefix cache | off
+2026-10-17 05:11:18.424  INFO  warmup complete | 5.0s
+2026-10-17 05:11:18.425  INFO  listening on http://127.0.0.1:18087 | model Qwen3.8-Flash-Next-NVIDIA-NVFP4-Infernix | auth disabled
+2026-10-17 05:18:09.801  WARN  Press Ctrl+C again within 5 s to close
+2026-10-17 05:18:26.032  WARN  Press Ctrl+C again within 5 s to close
+2026-10-17 05:18:26.232  INFO  Ctrl+C: stopping | running and queued requests are cancelled
+2026-10-17 05:18:26.234  INFO  server stopped

@@ -43,7 +43,14 @@ launch_dependent(const LaunchConfig& launch, void (*kernel)(KernelArgs...), Call
         (void)cudaGetLastError();
         return false;
     }
-    return status == cudaStreamCaptureStatusActive;
+    if (status != cudaStreamCaptureStatusActive) { return false; }
+    int device = 0, major = 0;
+    if (cudaGetDevice(&device) != cudaSuccess ||
+        cudaDeviceGetAttribute(&major, cudaDevAttrComputeCapabilityMajor, device) != cudaSuccess) {
+        (void)cudaGetLastError();
+        return false;
+    }
+    return major >= 9;
 }
 
 // Launches a kernel that implements the consumer protocol below (enter() before touching anything
@@ -85,10 +92,18 @@ template <class... KernelArgs, class... CallArgs>
 
 // Every producer CTA must call this at least once or exit. This enables dependent scheduling but
 // does not make producer writes visible to the consumer.
-__device__ __forceinline__ void trigger_dependents() { cudaTriggerProgrammaticLaunchCompletion(); }
+__device__ __forceinline__ void trigger_dependents() {
+#if __CUDA_ARCH__ >= 900
+    cudaTriggerProgrammaticLaunchCompletion();
+#endif
+}
 
 // Call on every consumer control path before its first access to producer-dependent data.
-__device__ __forceinline__ void wait_for_dependencies() { cudaGridDependencySynchronize(); }
+__device__ __forceinline__ void wait_for_dependencies() {
+#if __CUDA_ARCH__ >= 900
+    cudaGridDependencySynchronize();
+#endif
+}
 
 // Consumer protocol for launch_consumer(). Call one of these in every thread, before any access
 // other than reading immutable weights; a CTA that returns early must still have called it, so

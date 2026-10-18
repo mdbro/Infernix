@@ -1,0 +1,263 @@
+[1/194] Building CXX object src/core/CMakeFiles/infernix_core.dir/gdn_replay_records.cpp.o
+[2/194] Building CXX object src/ops/CMakeFiles/infernix_ops.dir/gdn_input_proj/fp8/fp8_gdn_conv_plan.cpp.o
+[3/194] Building CXX object src/ops/CMakeFiles/infernix_ops.dir/softmax_attention/dense/causal_cache/bf16/plan.cpp.o
+[4/194] Building CXX object src/ops/CMakeFiles/infernix_ops.dir/wrapper/candidate_selector.cpp.o
+[5/194] Building CXX object src/ops/CMakeFiles/infernix_ops.dir/kv_cache/append/kv_cache_append.cpp.o
+[6/194] Building CXX object src/ops/CMakeFiles/infernix_ops.dir/wrapper/speculative_round.cpp.o
+[7/194] Building CXX object src/ops/CMakeFiles/infernix_ops.dir/wrapper/gdn_input_proj.cpp.o
+[8/194] Building CXX object src/ops/CMakeFiles/infernix_ops.dir/linear_attention/gated_delta_net/replay.cpp.o
+[9/194] Building CXX object src/ops/CMakeFiles/infernix_ops.dir/linear_attention/gated_delta_net/gated_delta_net.cpp.o
+[10/194] Building CXX object src/ops/CMakeFiles/infernix_ops.dir/candidate_selector/bf16/candidate_selector_path_plan.cpp.o
+[11/194] Building CXX object src/ops/CMakeFiles/infernix_ops.dir/softmax_attention/dense/causal_cache/causal_softmax_attention.cpp.o
+[12/194] Building CXX object src/ops/CMakeFiles/infernix_ops.dir/softmax_attention/dense/causal_cache/fp8/plan.cpp.o
+[13/194] Building CXX object src/core/CMakeFiles/infernix_core.dir/host_kv_arena.cpp.o
+[14/194] Building CXX object src/artifact/CMakeFiles/infernix_artifact.dir/views.cpp.o
+[15/194] Building CXX object src/core/CMakeFiles/infernix_core.dir/paged_kv_cache.cpp.o
+[16/194] Building CXX object src/ops/CMakeFiles/infernix_ops.dir/softmax_attention/dense/causal_cache/nvfp4/plan.cpp.o
+[17/194] Building CXX object src/ops/CMakeFiles/infernix_ops.dir/softmax_attention/dense/causal_cache/int8/plan.cpp.o
+[18/194] Linking CXX static library CMakeFiles/infernix_core.dir/cmake_device_link.o
+[19/194] Building CXX object src/ops/CMakeFiles/infernix_ops.dir/softmax_attention/dense/causal_cache/k8v4/plan.cpp.o
+[20/194] Linking CXX static library src/core/libinfernix_core.a
+[21/194] Building CXX object src/ops/CMakeFiles/infernix_ops.dir/softmax_attention/dense/context/context_softmax_attention.cpp.o
+[22/194] Building CXX object src/ops/CMakeFiles/infernix_ops.dir/softmax_attention/dense/packed/packed_softmax_attention.cpp.o
+[23/194] Building CXX object src/ops/CMakeFiles/infernix_ops.dir/speculative_tree/speculative_tree.cpp.o
+[24/194] Building CXX object src/artifact/CMakeFiles/infernix_artifact.dir/materializer.cpp.o
+[25/194] Building CXX object src/artifact/CMakeFiles/infernix_artifact.dir/binder.cpp.o
+[26/194] Linking CXX static library src/artifact/libinfernix_artifact.a
+[27/194] Building CXX object src/text/CMakeFiles/infernix_grammar.dir/grammar.cpp.o
+[28/194] Building CUDA object src/ops/CMakeFiles/infernix_ops.dir/gdn_input_proj/gdn_projected_conv.cu.o
+[29/194] Building CUDA object src/ops/CMakeFiles/infernix_ops.dir/kv_cache/vq2_codebook.cu.o
+[30/194] Building CXX object src/text/CMakeFiles/infernix_grammar.dir/json_schema.cpp.o
+[31/194] Building CUDA object src/ops/CMakeFiles/infernix_ops.dir/kv_cache/append/k8v4_launch.cu.o
+[32/194] Building CXX object src/models/CMakeFiles/infernix_model_loading.dir/qwen3_5/model.cpp.o
+[33/194] Building CUDA object src/ops/CMakeFiles/infernix_ops.dir/kv_cache/append/nvfp4_launch.cu.o
+[34/194] Building CUDA object src/ops/CMakeFiles/infernix_ops.dir/gdn_input_proj/fp8/fp8_gdn_conv_fused.cu.o
+[35/194] Building CUDA object src/ops/CMakeFiles/infernix_ops.dir/speculative_tree/tree_compact.cu.o
+[36/194] Building CXX object src/models/CMakeFiles/infernix_model_loading.dir/qwen3_5/config.cpp.o
+[37/194] Building CXX object src/text/CMakeFiles/infernix_grammar.dir/schema_composition.cpp.o
+[38/194] Linking CXX static library src/text/libinfernix_grammar.a
+[39/194] Building CUDA object src/ops/CMakeFiles/infernix_ops.dir/candidate_selector/bf16/candidate_selector_path.cu.o
+[40/194] Building CXX object src/models/CMakeFiles/infernix_model_loading.dir/qwen3_5/load/vision.cpp.o
+[41/194] Building CXX object src/models/CMakeFiles/infernix_model_loading.dir/qwen3_5/load/mtp.cpp.o
+[42/194] Building CXX object src/models/CMakeFiles/infernix_model_loading.dir/qwen3_5/load.cpp.o
+[43/194] Building CXX object src/models/CMakeFiles/infernix_model_loading.dir/qwen3_5/load/dflash.cpp.o
+[44/194] Building CXX object src/models/CMakeFiles/infernix_model_loading.dir/qwen3_5/load/resources.cpp.o
+[45/194] Building CUDA object src/ops/CMakeFiles/infernix_ampere_ops.dir/linear/bf16/shapes/n96_k2560.cu.o
+[46/194] Building CXX object src/models/CMakeFiles/infernix_model_loading.dir/qwen3_5/load/dflash2.cpp.o
+[47/194] Building CXX object src/models/CMakeFiles/infernix_model_loading.dir/qwen3_5/load/text.cpp.o
+[48/194] Building CXX object src/models/CMakeFiles/infernix_model_loading.dir/qwen3_5/load/vision_overlay.cpp.o
+[49/194] Building CXX object src/models/CMakeFiles/infernix_model_loading.dir/qwen3_5/load/prepare.cpp.o
+[50/194] Building CXX object src/models/CMakeFiles/infernix_model_loading.dir/qwen4_exp/memory_plan.cpp.o
+[51/194] Building CXX object src/models/CMakeFiles/infernix_model_loading.dir/qwen3_5/frontend/resources.cpp.o
+[52/194] Building CUDA object src/ops/CMakeFiles/infernix_ops.dir/launcher/speculative_round.cu.o
+[53/194] Building CXX object src/models/CMakeFiles/infernix_model_loading.dir/qwen4_exp/expert_store.cpp.o
+[54/194] Building CUDA object src/ops/CMakeFiles/infernix_nvfp4_non_rdc.dir/softmax_attention/dense/causal_cache/nvfp4/tiled_launch.cu.o
+[55/194] Linking CXX static library src/ops/libinfernix_nvfp4_non_rdc.a
+[56/194] Building CXX object src/models/CMakeFiles/infernix_model_loading.dir/qwen4_exp/config.cpp.o
+[57/194] Building CUDA object src/ops/CMakeFiles/infernix_ops.dir/softmax_attention/dense/causal_cache/fp8/tiled_launch.cu.o
+[58/194] Building CUDA object src/ops/CMakeFiles/infernix_ampere_ops.dir/linear_attention/gated_delta_net/recurrent.cu.o
+[59/194] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen3_5/frontend/prompt_layout.cpp.o
+[60/194] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen3_5/execution/ffn.cpp.o
+[61/194] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen3_5/execution/attention.cpp.o
+[62/194] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen3_5/frontend/output_session.cpp.o
+[63/194] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen3_5/execution/gdn.cpp.o
+[64/194] Building CXX object src/models/CMakeFiles/infernix_model_loading.dir/qwen4_exp/load.cpp.o
+[65/194] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen3_5/execution/mtp.cpp.o
+[66/194] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen3_5/frontend/media_cache.cpp.o
+[67/194] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen3_5/frontend/tool_call_parser.cpp.o
+[68/194] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen3_5/execution/parameters.cpp.o
+[69/194] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen3_5/state/decoder_state.cpp.o
+[70/194] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen3_5/frontend/processor.cpp.o
+[71/194] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen3_5/execution/vision_weight_stream.cpp.o
+[72/194] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen3_5/state/state_image.cpp.o
+[73/194] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen3_5/frontend/tool_contract.cpp.o
+[74/194] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen3_5/execution/vision_overlay.cpp.o
+[75/194] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen3_5/frontend/tool_grammar.cpp.o
+[76/194] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen3_5/execution/vision.cpp.o
+[77/194] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen3_5/ngram.cpp.o
+[78/194] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen3_5/frontend/chat_template.cpp.o
+[79/194] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen3_5/program/context_work.cpp.o
+[80/194] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen3_5/execution/vision_tower.cpp.o
+[81/194] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen3_5/program/ledger_splits.cpp.o
+[82/194] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen3_5/execution/text.cpp.o
+[83/194] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen3_5/program/round_buffers.cpp.o
+[84/194] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen3_5/program/vision_control.cpp.o
+[85/194] Building CUDA object src/ops/CMakeFiles/infernix_ampere_ops.dir/kv_cache/append/launch.cu.o
+[86/194] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen3_5/execution/draft.cpp.o
+[87/194] Building CUDA object src/ops/CMakeFiles/infernix_ops.dir/qsa/qsa_prompt.cu.o
+[88/194] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen3_5/frontend/frontend.cpp.o
+[89/194] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen3_5/measurement.cpp.o
+[90/194] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen3_5/program/program.cpp.o
+[91/194] Building CUDA object src/ops/CMakeFiles/infernix_ampere_ops.dir/qsa/qsa_select.cu.o
+[92/194] Building CUDA object src/ops/CMakeFiles/infernix_ops.dir/softmax_attention/dense/causal_cache/nvfp4/fast_prompt_launch.cu.o
+[93/194] Building CUDA object src/ops/CMakeFiles/infernix_ops.dir/softmax_attention/dense/causal_cache/k8v4/tiled_launch.cu.o
+[94/194] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen3_5/program/speculative/tree_width_controller.cpp.o
+[95/194] Building CUDA object src/ops/CMakeFiles/infernix_ops.dir/gdn_input_proj/q4_q5/q4_q5_gdn_input_conv_snapshot.cu.o
+[96/194] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen3_5/program/planning/graph_profiles.cpp.o
+[97/194] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen3_5/program/constraint.cpp.o
+[98/194] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen3_5/program/prefix/hybrid_host_layout.cpp.o
+[99/194] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen3_5/program/prefix/block_keys.cpp.o
+[100/194] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen3_5/program/grammar_masks.cpp.o
+[101/194] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen3_5/program/graphs.cpp.o
+[102/194] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen3_5/program/program_impl.cpp.o
+[103/194] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen3_5/program/storage/draft_context.cpp.o
+[104/194] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen3_5/program/transactions/context_transaction.cpp.o
+[105/194] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen3_5/program/prefill.cpp.o
+[106/194] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen3_5/program/planning/request_plan.cpp.o
+[107/194] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen3_5/program/storage/sequence.cpp.o
+[108/194] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen3_5/program/speculative/mtp.cpp.o
+[109/194] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen3_5/program/planning/startup.cpp.o
+[110/194] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen3_5/program/speculative/target_verification.cpp.o
+[111/194] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen3_5/program/transactions/pause.cpp.o
+[112/194] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen3_5/program/decode.cpp.o
+[113/194] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen3_5/program/prefix/hybrid_persist.cpp.o
+[114/194] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen3_5/program/transactions/commit.cpp.o
+[115/194] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen4_exp/program/ngram_volume.cpp.o
+[116/194] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen4_exp/program/peer_experts.cpp.o
+[117/194] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen3_5/program/prefix/hybrid_cache.cpp.o
+[118/194] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen3_5/program/transactions/binding.cpp.o
+[119/194] Building CUDA object src/ops/CMakeFiles/infernix_ops.dir/softmax_attention/dense/context/launch.cu.o
+[120/194] Building CXX object src/runtime/CMakeFiles/infernix_runtime_support.dir/engine/context_cache/context_cost_defaults.cpp.o
+[121/194] Building CXX object src/runtime/CMakeFiles/infernix_runtime_support.dir/engine/public_types.cpp.o
+[122/194] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen4_exp/program/prefix/state_image.cpp.o
+[123/194] Building CXX object src/runtime/CMakeFiles/infernix_runtime_support.dir/engine/kv_capacity.cpp.o
+[124/194] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen3_5/program/transactions/replay.cpp.o
+[125/194] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen4_exp/program/prefix/persist.cpp.o
+[126/194] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen4_exp/execution/forward.cpp.o
+[127/194] Building CXX object src/runtime/CMakeFiles/infernix_engine.dir/contract/sampling.cpp.o
+[128/194] Building CXX object src/runtime/CMakeFiles/infernix_runtime_support.dir/prefix_cache/block_hash.cpp.o
+[129/194] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen4_exp/execution/parameters.cpp.o
+[130/194] Building CXX object src/product/CMakeFiles/infernix_product_logging.dir/logging/engine_diagnostics.cpp.o
+[131/194] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen4_exp/program/expert_residency.cpp.o
+[132/194] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen4_exp/program/prefix/prefix_cache.cpp.o
+[133/194] Building CXX object src/product/CMakeFiles/infernix_product_logging.dir/logging/startup_log.cpp.o
+[134/194] Linking CXX static library src/product/libinfernix_product_logging.a
+[135/194] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen4_exp/program/decode_stage.cpp.o
+[136/194] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen4_exp/program/cpu_rates.cpp.o
+[137/194] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen4_exp/program/vision_program.cpp.o
+[138/194] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen4_exp/program/constraint.cpp.o
+[139/194] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen4_exp/program/host_expert_tier.cpp.o
+[140/194] Building CXX object src/runtime/CMakeFiles/infernix_engine.dir/engine/qwen4_exp_instance.cpp.o
+[141/194] Building CXX object src/runtime/CMakeFiles/infernix_runtime_support.dir/prefix_cache/prefix_index.cpp.o
+[142/194] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen3_5/program/prefix/hybrid_program.cpp.o
+[143/194] Building CXX object src/serve/CMakeFiles/infernix_serve.dir/request_validation.cpp.o
+[144/194] Building CXX object src/runtime/CMakeFiles/infernix_runtime_support.dir/engine/context_cache/context_cost.cpp.o
+[145/194] Linking CXX static library src/runtime/libinfernix_runtime_support.a
+[146/194] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen4_exp/program/prefix/prefix_program.cpp.o
+[147/194] Building CXX object src/runtime/CMakeFiles/infernix_engine.dir/engine/model_instance.cpp.o
+[148/194] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen4_exp/program/prefill_walk.cpp.o
+[149/194] Building CXX object src/serve/CMakeFiles/infernix_serve.dir/openai_common.cpp.o
+[150/194] Building CXX object src/serve/CMakeFiles/infernix_serve.dir/request_events.cpp.o
+[151/194] Building CXX object src/serve/CMakeFiles/infernix_serve.dir/openai_responses_state.cpp.o
+[152/194] Building CXX object src/serve/CMakeFiles/infernix_serve.dir/console_stats.cpp.o
+[153/194] Stamping INFERNIX build id from git (build-time)
+-- INFERNIX build id will be marked dirty -- product sources differ from HEAD:
+ M apps/cli/main.cpp
+ M apps/cli/options.cpp
+ M apps/cli/options.h
+ M include/infernix/ops/offloaded_sparse_moe.h
+ M include/infernix/types.h
+ M src/core/CMakeLists.txt
+ M src/core/arena.cu
+ M src/core/arena.h
+ M src/core/device.h
+ M src/core/gdn_replay_records.cpp
+ M src/core/gdn_replay_records.h
+ M src/core/pdl.cuh
+ M src/models/qwen4_exp/execution/forward.cpp
+ M src/models/qwen4_exp/execution/forward.h
+ M src/models/qwen4_exp/execution/parameters.cpp
+ M src/models/qwen4_exp/execution/parameters.h
+ M src/models/qwen4_exp/program/expert_residency.cpp
+ M src/models/qwen4_exp/program/expert_residency.h
+ M src/models/qwen4_exp/program/prefill_walk.cpp
+ M src/models/qwen4_exp/program/program.h
+ M src/models/qwen4_exp/program/program_impl.h
+ M src/models/qwen4_exp/program_sources.cmake
+ M src/ops/CMakeLists.txt
+ M src/ops/hyper_connection/hyper_connection_mix_fused.cu
+ M src/ops/linear/bf16/shapes/n96_k2560.cu
+ M src/ops/linear/q8/q8_shared.cuh
+ M src/ops/linear_attention/gated_delta_net/recurrent.cu
+ M src/ops/linear_attention/gated_delta_net/replay.cpp
+ M src/ops/offloaded_sparse_moe/cpu/miss_service.cpp
+ M src/ops/offloaded_sparse_moe/cpu/miss_service.h
+ M src/ops/offloaded_sparse_moe/cuda/moe_layer.cu
+ M src/ops/offloaded_sparse_moe/cuda/narrow_expert.cu
+ M src/ops/offloaded_sparse_moe/cuda/narrow_expert.h
+ M src/ops/offloaded_sparse_moe/sources.cmake
+ M src/ops/qsa/qsa.cu
+ M src/runtime/engine/model_instance.cpp
+ M src/runtime/engine/qwen4_exp_instance.cpp
+ M src/serve/generation_service.cpp
+ M src/serve/request_log.cpp
+ M src/serve/serve_options.cpp
+ M src/serve/serve_options.h
+?? src/core/device_initialize.h
+?? src/core/staged_device_transfer.cpp
+?? src/core/staged_device_transfer.h
+?? src/models/qwen4_exp/program/decode_stage.cpp
+?? src/models/qwen4_exp/program/decode_stage.h
+?? src/models/qwen4_exp/program/peer_experts.cpp
+?? src/models/qwen4_exp/program/peer_experts.h
+?? src/ops/ampere_sources.cmake
+?? src/ops/offloaded_sparse_moe/cpu/peer_executor.cpp
+?? src/ops/offloaded_sparse_moe/cpu/peer_executor.h
+[154/194] Building CXX object src/serve/CMakeFiles/infernix_serve.dir/generation_service.cpp.o
+[155/194] Building CXX object src/serve/CMakeFiles/infernix_serve.dir/openai_chat_request.cpp.o
+[156/194] Building CUDA object src/ops/CMakeFiles/infernix_ops.dir/kv_cache/append/vq2_launch.cu.o
+[157/194] Building CXX object src/serve/CMakeFiles/infernix_serve.dir/decide.cpp.o
+[158/194] Building CXX object src/serve/CMakeFiles/infernix_serve.dir/openai_chat_response.cpp.o
+[159/194] Building CXX object src/serve/CMakeFiles/infernix_serve.dir/openai_responses_store.cpp.o
+[160/194] Building CXX object src/serve/CMakeFiles/infernix_serve.dir/serve_options.cpp.o
+FAILED: src/serve/CMakeFiles/infernix_serve.dir/serve_options.cpp.o 
+/usr/bin/c++ -DSPDLOG_COMPILED_LIB -I/home/mdwbr/Infernix/include -I/home/mdwbr/Infernix/src -isystem /home/mdwbr/Infernix/third_party -isystem /home/mdwbr/Infernix/third_party/cpp-httplib -isystem /home/mdwbr/Infernix/third_party/spdlog/include -isystem /usr/local/cuda/targets/x86_64-linux/include -O3 -DNDEBUG -std=gnu++20 -MD -MT src/serve/CMakeFiles/infernix_serve.dir/serve_options.cpp.o -MF src/serve/CMakeFiles/infernix_serve.dir/serve_options.cpp.o.d -o src/serve/CMakeFiles/infernix_serve.dir/serve_options.cpp.o -c /home/mdwbr/Infernix/src/serve/serve_options.cpp
+/home/mdwbr/Infernix/src/serve/serve_options.cpp: In function ‘infernix::serve::ServeOptions infernix::serve::parse_serve_options(int, char**)’:
+/home/mdwbr/Infernix/src/serve/serve_options.cpp:603:103: error: no match for call to ‘(const infernix::serve::parse_serve_options(int, char**)::<lambda(const char*)>) (const std::string&)’
+  603 |             options.layer_stage_begin = static_cast<std::uint32_t>(parse_nonnegative_int(require_value(arg), "layer-stage"));
+      |                                                                                          ~~~~~~~~~~~~~^~~~~
+/home/mdwbr/Infernix/src/serve/serve_options.cpp:415:36: note: candidate: ‘infernix::serve::parse_serve_options(int, char**)::<lambda(const char*)>’
+  415 |         const auto require_value = [&](const char* flag) -> const char* {
+      |                                    ^
+/home/mdwbr/Infernix/src/serve/serve_options.cpp:415:36: note:   no known conversion for argument 1 from ‘const std::string’ {aka ‘const std::__cxx11::basic_string<char>’} to ‘const char*’
+/home/mdwbr/Infernix/src/serve/serve_options.cpp:605:101: error: no match for call to ‘(const infernix::serve::parse_serve_options(int, char**)::<lambda(const char*)>) (const std::string&)’
+  605 |             options.layer_stage_end = static_cast<std::uint32_t>(parse_nonnegative_int(require_value(arg), "layer-stage"));
+      |                                                                                        ~~~~~~~~~~~~~^~~~~
+/home/mdwbr/Infernix/src/serve/serve_options.cpp:415:36: note: candidate: ‘infernix::serve::parse_serve_options(int, char**)::<lambda(const char*)>’
+  415 |         const auto require_value = [&](const char* flag) -> const char* {
+      |                                    ^
+/home/mdwbr/Infernix/src/serve/serve_options.cpp:415:36: note:   no known conversion for argument 1 from ‘const std::string’ {aka ‘const std::__cxx11::basic_string<char>’} to ‘const char*’
+/home/mdwbr/Infernix/src/serve/serve_options.cpp:654:53: error: no match for call to ‘(const infernix::serve::parse_serve_options(int, char**)::<lambda(const char*)>) (const std::string&)’
+  654 |             const auto mib = parse_u64(require_value(arg), arg.c_str());
+      |                                        ~~~~~~~~~~~~~^~~~~
+/home/mdwbr/Infernix/src/serve/serve_options.cpp:415:36: note: candidate: ‘infernix::serve::parse_serve_options(int, char**)::<lambda(const char*)>’
+  415 |         const auto require_value = [&](const char* flag) -> const char* {
+      |                                    ^
+/home/mdwbr/Infernix/src/serve/serve_options.cpp:415:36: note:   no known conversion for argument 1 from ‘const std::string’ {aka ‘const std::__cxx11::basic_string<char>’} to ‘const char*’
+[161/194] Building CXX object src/serve/CMakeFiles/infernix_serve.dir/metrics.cpp.o
+[162/194] Building CXX object src/serve/CMakeFiles/infernix_serve.dir/stop_control.cpp.o
+[163/194] Building CXX object src/serve/CMakeFiles/infernix_serve.dir/operational_log.cpp.o
+[164/194] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen4_exp/program/program.cpp.o
+[165/194] Building CXX object tests/CMakeFiles/infernix_peer_experts_test.dir/ops/test_peer_experts.cpp.o
+[166/194] Building CXX object src/serve/CMakeFiles/infernix_serve.dir/anthropic_messages_request.cpp.o
+[167/194] Building CXX object src/serve/CMakeFiles/infernix_serve.dir/translate.cpp.o
+[168/194] Building CXX object src/serve/CMakeFiles/infernix_serve.dir/openai_responses_request.cpp.o
+[169/194] Building CXX object src/serve/CMakeFiles/infernix_serve.dir/anthropic_messages_response.cpp.o
+[170/194] Building CXX object src/serve/CMakeFiles/infernix_serve.dir/openai_responses_response.cpp.o
+[171/194] Building CUDA object src/ops/CMakeFiles/infernix_ampere_ops.dir/qsa/qsa.cu.o
+[172/194] Building CXX object src/runtime/CMakeFiles/infernix_engine.dir/engine/engine.cpp.o
+[173/194] Building CXX object src/serve/CMakeFiles/infernix_serve.dir/request_log.cpp.o
+[174/194] Building CXX object src/serve/CMakeFiles/infernix_serve.dir/http_transport.cpp.o
+[175/194] Building CXX object src/serve/CMakeFiles/infernix_serve.dir/openai_chat_http.cpp.o
+[176/194] Building CXX object src/serve/CMakeFiles/infernix_serve.dir/decide_http.cpp.o
+[177/194] Building CXX object src/serve/CMakeFiles/infernix_serve.dir/anthropic_messages_http.cpp.o
+[178/194] Building CUDA object src/ops/CMakeFiles/infernix_ops.dir/softmax_attention/dense/causal_cache/bf16/launch.cu.o
+[179/194] Building CXX object apps/CMakeFiles/infernix-serve.dir/serve/main.cpp.o
+[180/194] Building CXX object src/serve/CMakeFiles/infernix_serve.dir/http_server.cpp.o
+[181/194] Building CXX object src/serve/CMakeFiles/infernix_serve.dir/openai_responses_http.cpp.o
+[182/194] Building CUDA object src/ops/CMakeFiles/infernix_ops.dir/softmax_attention/dense/causal_cache/fp8/launch.cu.o
+[183/194] Building CUDA object src/ops/CMakeFiles/infernix_ops.dir/softmax_attention/dense/causal_cache/nvfp4/launch.cu.o
+[184/194] Building CUDA object src/ops/CMakeFiles/infernix_ops.dir/softmax_attention/dense/causal_cache/k8v4/launch.cu.o
+[185/194] Building CUDA object src/ops/CMakeFiles/infernix_ops.dir/softmax_attention/dense/causal_cache/int8/launch.cu.o
+[186/194] Building CUDA object src/ops/CMakeFiles/infernix_ops.dir/softmax_attention/dense/causal_cache/vq2/launch.cu.o
+ninja: build stopped: subcommand failed.

@@ -251,6 +251,23 @@ use MTP with three draft tokens and DFlash with seven draft tokens (block length
 the optimized proposal head. DFlash accepts one to fifteen draft tokens; seven forms the measured
 block length eight, while fifteen uses the maximum supported block length sixteen.
 
+## Experimental Flash-Next multi-GPU
+
+This branch exposes the following startup options for the **NVIDIA NVFP4 Dense8** experiment.
+Both GPUs must be visible through CUDA; the secondary ordinal must differ from `--device`.
+
+| Option | Meaning | Default |
+|---|---|---:|
+| `--expert-device N` | secondary GPU for a complementary expert cache | disabled |
+| `--expert-device-cache-mib N` | expert-frame budget; `0` selects available VRAM minus a 1 GiB reserve | `0` |
+| `--layer-stage-begin N` | first stage layer, four-layer aligned and at least 4 | `0` |
+| `--layer-stage-end N` | exclusive aligned end, at most 48; leave both bounds zero for expert-only assistance | `0` |
+
+Staging requires one lane, text only, prefix reuse off and `int8` or `bf16` KV. The measured helper
+used `int8` KV and MTP4 at concurrency one; staging has not completed a real request. The current
+combined source awaits build verification. Read the [development record](maintainer/multi-gpu.md)
+for the explicit artifact, numerical limits, evidence and safeguards required before another full-stage run.
+
 ## Common options
 
 The table lists executable defaults. The examples above select FP8 KV and MTP3.

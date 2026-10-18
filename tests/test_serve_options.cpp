@@ -31,6 +31,16 @@ ServeOptions parse(std::vector<std::string> arguments) {
 
 int main() {
     int failures       = 0;
+    const auto peer = parse({"infernix-serve", "model.infernix", "--device", "0", "--expert-device", "1",
+                             "--expert-device-cache-mib", "4096"});
+    failures += check(peer.device == 0 && peer.expert_device == 1 && peer.expert_device_cache_bytes == (4096ULL << 20),
+                      "secondary expert device or capacity was lost");
+    for (const auto* value : {"-1", "garbage", "18446744073709551615"}) {
+        bool rejected = false;
+        try { (void)parse({"infernix-serve", "model.infernix", "--expert-device", value}); }
+        catch (const std::invalid_argument&) { rejected = true; }
+        failures += check(rejected, "invalid secondary expert ordinal accepted");
+    }
     failures += check(parse({"infernix-serve", "model.ninfer"}).rope_yarn_factor == 1.0F,
                       "serving YaRN must default off");
     for (const auto* factor : {"1", "2.5", "4"}) {

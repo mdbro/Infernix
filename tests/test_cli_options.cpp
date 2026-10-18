@@ -32,6 +32,12 @@ int check(bool condition, const char* message) {
 
 int run_tests() {
     int failures      = 0;
+    const auto peer = parse({"infernix", "model.infernix", "--prompt", "hello", "--expert-device", "1",
+                             "--expert-device-cache-mib", "4096"});
+    failures += check(peer.expert_device == 1 && peer.expert_device_cache_bytes == (4096ULL << 20),
+                      "secondary expert CLI settings were lost");
+    failures += check(rejects([] { (void)parse({"infernix", "model.infernix", "--expert-device", "-1"}); }),
+                      "negative secondary ordinal accepted");
     const auto choice = parse({"infernix", "model.ninfer", "--prompt", "hello", "--choice", "",
                                "--choice", "a|b", "--choice", "你好"});
     failures += check(choice.choices == std::vector<std::string>{"", "a|b", "你好"},

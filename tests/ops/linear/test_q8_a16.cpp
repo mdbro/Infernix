@@ -159,13 +159,25 @@ int q8_a16_column_invariance() {
 }
 } // namespace
 
-int main() {
+int main(int argc, char** argv) {
     if (!infernix::test::linear::cuda_available()) {
         std::cout << "SKIP: no usable CUDA device\n";
         return 77;
     }
     try {
-        const int failures = q8_a16_conformance() + q8_a16_column_invariance();
+        int failures = 0;
+        if (argc == 2 && std::string(argv[1]) == "--stage-only") {
+            for (const auto shape : {Geometry{324, 10240, 301U}, Geometry{10240, 320, 311U},
+                 Geometry{16384, 2560, 313U}, Geometry{2560, 6144, 317U}, Geometry{1280, 2560, 337U},
+                 Geometry{2560, 640, 347U}, Geometry{13952, 2560, 353U}, Geometry{2560, 2560, 359U}}) {
+                std::vector<Invocation> calls;
+                for (int t : {1, 2, 4, 5, 7, 8}) { calls.push_back({t, CallForm::Policy, infernix::ops::LinearPolicy::A16Only, true}); }
+                failures += run_shape("Q8_A16 stage", ActivationCompute::A16, make_q8_g32_fp16_weight,
+                                      {shape.n, shape.k, shape.seed, Comparison::Sampled, true, calls});
+            }
+        } else if (argc == 1) {
+            failures = q8_a16_conformance() + q8_a16_column_invariance();
+        } else { return 2; }
         std::cout << (failures == 0 ? "OK" : "FAIL") << " Q8_A16 Linear\n";
         return failures == 0 ? 0 : 1;
     } catch (const std::exception& error) {

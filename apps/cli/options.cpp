@@ -114,6 +114,10 @@ std::string usage_text(const char* argv0) {
            "                           extends allowed ceiling only, not --max-context\n"
            "  --prefill-chunk N        prefill chunk size in tokens, multiple of 128\n"
            "  --max-new N              cap on generated tokens\n"
+           "  --layer-stage-begin N    experimental stage first layer (4-aligned, >=4)\n"
+           "  --layer-stage-end N      exclusive end (4-aligned, <=48; 0 expert helper)\n"
+           "  --expert-device N        Flash-Next secondary expert GPU (default off)\n"
+           "  --expert-device-cache-mib N  secondary cache MiB (0 auto, leaves 1 GiB free)\n"
            "  --device N               CUDA device ordinal (default 0)\n"
            "  --ram-headroom-mib N     physical Host RAM in MiB that pinned weights and\n"
            "                           caches leave free for the system (default " +
@@ -281,6 +285,14 @@ Options parse_options(int argc, char** argv) {
             }
         } else if (arg == "--prefill-chunk") {
             options.prefill_chunk = parse_u32(value(arg), "prefill-chunk");
+        } else if (arg == "--layer-stage-begin") {
+            options.layer_stage_begin = parse_u32(value(arg), "layer-stage", true);
+        } else if (arg == "--layer-stage-end") {
+            options.layer_stage_end = parse_u32(value(arg), "layer-stage", true);
+        } else if (arg == "--expert-device") {
+            options.expert_device = parse_device(value(arg));
+        } else if (arg == "--expert-device-cache-mib") {
+            options.expert_device_cache_bytes = static_cast<std::size_t>(parse_u32(value(arg), "expert-device-cache-mib", true)) << 20;
         } else if (arg == "--device") {
             options.device = parse_device(value(arg));
         } else if (arg == "--ram-headroom-mib") {

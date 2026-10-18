@@ -81,11 +81,18 @@ int flash_next_shared() {
     return failures;
 }
 
-int main() {
+int main(int argc, char** argv) {
     using namespace infernix;
     using namespace infernix::test::linear_swiglu;
 
     try {
+        if (argc == 2 && std::string(argv[1]) == "--stage-only") {
+            constexpr std::array tokens{1, 2, 4, 5, 7, 8};
+            constexpr std::array graphs{1, 5, 8};
+            return run_profile("LinearSwiGLU Q8_A16 stage",
+                {QType::Q8_G32_FP16, 1280, 2560, 640, 1607U, ActivationCompute::A16}, tokens, graphs) ? 1 : 0;
+        }
+        if (argc != 1) { return 2; }
         // One public numerical case begins each materially distinct Q8 implementation interval;
         // selected endpoints exercise exact-T and predicated tails without inspecting selectors.
         constexpr std::array<std::int32_t, 25> kTokenCases{

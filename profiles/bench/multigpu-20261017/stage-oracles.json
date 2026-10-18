@@ -1,0 +1,46 @@
+[
+  {
+    "test": "linear_q8_a16",
+    "exit_code": 0
+  },
+  {
+    "test": "linear_bf16_a16",
+    "exit_code": -6
+  },
+  {
+    "test": "linear_swiglu_q8_a16",
+    "exit_code": 0
+  },
+  {
+    "test": "hyper_connection",
+    "exit_code": 0
+  },
+  {
+    "test": "qsa",
+    "exit_code": 0
+  },
+  {
+    "test": "projection_fp32",
+    "exit_code": 0
+  },
+  {
+    "test": "gdn_replay_fold",
+    "exit_code": 0
+  },
+  {
+    "test": "causal_conv1d_silu",
+    "exit_code": 0
+  },
+  {
+    "test": "gdn_gating",
+    "exit_code": 0
+  },
+  {
+    "test": "gated_rmsnorm",
+    "exit_code": 0
+  },
+  {
+    "test": "gated_delta_net_replay_record",
+    "exit_code": 0
+  }
+]

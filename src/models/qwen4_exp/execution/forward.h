@@ -31,6 +31,7 @@ inline constexpr std::int32_t kMtpChunkColumns = 512;
 // Program-owned recurrent state of every slot.
 struct ForwardState {
     LinearAttentionStatePool* gdn = nullptr; // one layer per GDN block
+    std::uint32_t first_gdn = 0;             // first compact layer of a contiguous stage
     Tensor ple_conv;                         // BF16 [S*H, span, slots]
     std::vector<Tensor> qsa_tails;           // per attention block: BF16 [Di, R - 1, slots]
     Tensor mtp_tails;                        // the MTP block's tails (empty without MTP)
@@ -93,6 +94,7 @@ struct ForwardExperts {
     ExpertStream* stream = nullptr;
     // A gated stream's split of each layer's experts between the link and the CPU (§19.3.12).
     const CpuSplitPolicy* split = nullptr;
+    bool portable_narrow = false;
 };
 
 // A speculative verification call (design §11): `batch` sequences of `width` >= 2 positions. It
@@ -101,6 +103,7 @@ struct ForwardExperts {
 // the accepted prefix are rewritten before any later query reads them.
 struct ForwardVerify {
     GdnReplayRecords gdn; // narrowed to the call's width; physical record row b = sequence b
+    std::uint32_t first_gdn = 0;
     Tensor ple_inputs;    // BF16 [S*H, W, B]: the PLE convolution inputs
     Tensor qsa_keys;      // BF16 [Di, W, B, attention layers]: the raw index keys
 };

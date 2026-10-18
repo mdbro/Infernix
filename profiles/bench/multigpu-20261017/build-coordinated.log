@@ -1,0 +1,95 @@
+[1/22] Stamping INFERNIX build id from git (build-time)
+-- INFERNIX build id will be marked dirty -- product sources differ from HEAD:
+ M apps/cli/main.cpp
+ M apps/cli/options.cpp
+ M apps/cli/options.h
+ M include/infernix/ops/offloaded_sparse_moe.h
+ M include/infernix/types.h
+ M src/core/arena.cu
+ M src/core/arena.h
+ M src/core/device.h
+ M src/models/qwen4_exp/program/expert_residency.cpp
+ M src/models/qwen4_exp/program/expert_residency.h
+ M src/models/qwen4_exp/program/prefill_walk.cpp
+ M src/models/qwen4_exp/program/program.h
+ M src/models/qwen4_exp/program/program_impl.h
+ M src/models/qwen4_exp/program_sources.cmake
+ M src/ops/offloaded_sparse_moe/cpu/miss_service.cpp
+ M src/ops/offloaded_sparse_moe/cpu/miss_service.h
+ M src/ops/offloaded_sparse_moe/cuda/moe_layer.cu
+ M src/ops/offloaded_sparse_moe/cuda/narrow_expert.cu
+ M src/ops/offloaded_sparse_moe/cuda/narrow_expert.h
+ M src/ops/offloaded_sparse_moe/sources.cmake
+ M src/runtime/engine/model_instance.cpp
+ M src/runtime/engine/qwen4_exp_instance.cpp
+ M src/serve/generation_service.cpp
+ M src/serve/request_log.cpp
+ M src/serve/serve_options.cpp
+ M src/serve/serve_options.h
+?? src/models/qwen4_exp/program/peer_experts.cpp
+?? src/models/qwen4_exp/program/peer_experts.h
+?? src/ops/offloaded_sparse_moe/cpu/peer_executor.cpp
+?? src/ops/offloaded_sparse_moe/cpu/peer_executor.h
+[2/21] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen4_exp/program/peer_experts.cpp.o
+[3/21] Building CXX object src/ops/CMakeFiles/infernix_ops.dir/offloaded_sparse_moe/cpu/miss_service.cpp.o
+[4/21] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen4_exp/program/expert_residency.cpp.o
+FAILED: src/models/CMakeFiles/infernix_model_runtime.dir/qwen4_exp/program/expert_residency.cpp.o 
+/usr/bin/c++ -DUTF8PROC_STATIC -I/home/mdwbr/Infernix/include -I/home/mdwbr/Infernix/src -I/home/mdwbr/Infernix/third_party/xgrammar/cpp -I/home/mdwbr/Infernix/third_party/llama-jinja -I/home/mdwbr/Infernix/third_party/xgrammar/include -isystem /home/mdwbr/Infernix/third_party/xgrammar/3rdparty/picojson -isystem /usr/local/cuda/targets/x86_64-linux/include -isystem /home/mdwbr/Infernix/third_party -isystem /home/mdwbr/Infernix/third_party/xgrammar/3rdparty/dlpack/include -O3 -DNDEBUG -std=gnu++20 -MD -MT src/models/CMakeFiles/infernix_model_runtime.dir/qwen4_exp/program/expert_residency.cpp.o -MF src/models/CMakeFiles/infernix_model_runtime.dir/qwen4_exp/program/expert_residency.cpp.o.d -o src/models/CMakeFiles/infernix_model_runtime.dir/qwen4_exp/program/expert_residency.cpp.o -c /home/mdwbr/Infernix/src/models/qwen4_exp/program/expert_residency.cpp
+/home/mdwbr/Infernix/src/models/qwen4_exp/program/expert_residency.cpp: In member function ‘void infernix::models::qwen4_exp::ExpertResidency::after_round(cudaStream_t, int32_t, std::size_t, std::span<const unsigned char>)’:
+/home/mdwbr/Infernix/src/models/qwen4_exp/program/expert_residency.cpp:470:85: error: ‘eligible’ was not declared in this scope
+  470 |                 if (expert >= 0 && static_cast<std::uint32_t>(expert) < experts_ && eligible(key) &&
+      |                                                                                     ^~~~~~~~
+/home/mdwbr/Infernix/src/models/qwen4_exp/program/expert_residency.cpp:483:116: error: ‘eligible’ was not declared in this scope
+  483 |             controller_->on_route(group_, round_, commands_, budget, tier_ != nullptr || peer_owned_ != nullptr ? &eligible : nullptr,
+      |                                                                                                                    ^~~~~~~~
+[5/21] Building CXX object src/runtime/CMakeFiles/infernix_engine.dir/engine/model_instance.cpp.o
+[6/21] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen4_exp/program/cpu_rates.cpp.o
+[7/21] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen4_exp/program/constraint.cpp.o
+[8/21] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen4_exp/program/vision_program.cpp.o
+[9/21] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen4_exp/program/prefill_walk.cpp.o
+[10/21] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen4_exp/program/prefix/prefix_program.cpp.o
+[11/21] Building CUDA object src/ops/CMakeFiles/infernix_portable_experts.dir/offloaded_sparse_moe/cuda/narrow_expert.cu.o
+[12/21] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen4_exp/program/program.cpp.o
+ninja: build stopped: subcommand failed.
+[1/12] Stamping INFERNIX build id from git (build-time)
+-- INFERNIX build id will be marked dirty -- product sources differ from HEAD:
+ M apps/cli/main.cpp
+ M apps/cli/options.cpp
+ M apps/cli/options.h
+ M include/infernix/ops/offloaded_sparse_moe.h
+ M include/infernix/types.h
+ M src/core/arena.cu
+ M src/core/arena.h
+ M src/core/device.h
+ M src/models/qwen4_exp/program/expert_residency.cpp
+ M src/models/qwen4_exp/program/expert_residency.h
+ M src/models/qwen4_exp/program/prefill_walk.cpp
+ M src/models/qwen4_exp/program/program.h
+ M src/models/qwen4_exp/program/program_impl.h
+ M src/models/qwen4_exp/program_sources.cmake
+ M src/ops/offloaded_sparse_moe/cpu/miss_service.cpp
+ M src/ops/offloaded_sparse_moe/cpu/miss_service.h
+ M src/ops/offloaded_sparse_moe/cuda/moe_layer.cu
+ M src/ops/offloaded_sparse_moe/cuda/narrow_expert.cu
+ M src/ops/offloaded_sparse_moe/cuda/narrow_expert.h
+ M src/ops/offloaded_sparse_moe/sources.cmake
+ M src/runtime/engine/model_instance.cpp
+ M src/runtime/engine/qwen4_exp_instance.cpp
+ M src/serve/generation_service.cpp
+ M src/serve/request_log.cpp
+ M src/serve/serve_options.cpp
+ M src/serve/serve_options.h
+?? src/models/qwen4_exp/program/peer_experts.cpp
+?? src/models/qwen4_exp/program/peer_experts.h
+?? src/ops/offloaded_sparse_moe/cpu/peer_executor.cpp
+?? src/ops/offloaded_sparse_moe/cpu/peer_executor.h
+[2/11] Linking CUDA static library src/ops/libinfernix_portable_experts.a
+[3/11] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen4_exp/program/expert_residency.cpp.o
+[4/11] Linking CXX static library CMakeFiles/infernix_ops.dir/cmake_device_link.o
+[5/11] Linking CXX static library src/ops/libinfernix_ops.a
+[6/11] Linking CXX static library src/models/libinfernix_model_runtime.a
+[7/11] Linking CXX executable tests/infernix_offloaded_moe_cuda_test
+[8/11] Linking CXX static library src/runtime/libinfernix_engine.a
+[9/11] Linking CXX executable tests/infernix_peer_experts_test
+[10/11] Linking CXX executable apps/infernix-serve
+[11/11] Linking CXX executable tests/infernix_offloaded_moe_layer_test

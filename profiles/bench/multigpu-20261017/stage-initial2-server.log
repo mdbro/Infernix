@@ -1,0 +1,37 @@
+2026-10-17 06:33:55.094  INFO  build windows-2026.10.11-14-gbbc2771c-dirty
+2026-10-17 06:33:55.094  INFO  starting engine
+2026-10-17 06:33:55.129  DEBUG initializing CUDA
+2026-10-17 06:33:55.454  DEBUG CUDA initialized | 325 ms
+2026-10-17 06:33:55.454  DEBUG inspecting artifact
+2026-10-17 06:33:55.489  DEBUG artifact inspected | 35.1 ms
+2026-10-17 06:33:55.889  INFO  engine | RAM: 229.6 of 239.9 GiB free; every expert fits in RAM (63.3 GiB)
+2026-10-17 06:33:55.889  DEBUG engine | RAM ledger: available 229.63 GiB of 239.88 (commit 229.63); reserve 2.00; other pins 1.18; later pins 0.25; prefix cache 0.00; caches 0.16; staging 0.26; growth 1.00 -> experts 64.44 GiB of 64.44 needed (banks 63.28 + margin 1.00); full mode (every expert in RAM)
+2026-10-17 06:33:55.919  INFO  loading weights | 70.7 GiB
+2026-10-17 06:34:05.135  DEBUG pinning staging buffers | 256.0 MiB
+2026-10-17 06:34:05.318  DEBUG staging buffers pinned | 256.0 MiB | 183 ms
+2026-10-17 06:34:06.769  INFO    loading weights 91.6% | 64.8 GiB/70.7 GiB | 6.70 GiB/s | ETA 890 ms
+2026-10-17 06:34:07.561  INFO  weights ready | 70.7 GiB | 11.6s | 6.08 GiB/s
+2026-10-17 06:34:07.563  DEBUG initializing frontend
+2026-10-17 06:34:07.567  DEBUG frontend ready | 3.61 ms
+2026-10-17 06:34:07.567  DEBUG initializing runtime
+2026-10-17 06:34:07.783  DEBUG engine | host-to-device link: 56.7 GB/s measured; decode promotes every 2 tokens; prefill CPU split up to 745 columns
+2026-10-17 06:34:07.783  INFO  engine | PCIe link to the GPU: 56.7 GB/s measured
+2026-10-17 06:34:07.887  DEBUG engine | CPU expert team: 6 workers, 20318 experts/s and 89558 expert columns/s (measured); decode misses kept on the link: 1/2
+2026-10-17 06:34:18.380  INFO  engine | secondary decode stage [4,16): 6144 expert frames; state, KV, scratch and frames 16404 MiB
+2026-10-17 06:34:18.381  DEBUG engine | expert cache: 8568 frames of 2.64 MiB at 1 lane; each lane holds 47.9 frames (KV in the fixed --kv-capacity pool; recurrent state, records and workspace 126 MiB)
+2026-10-17 06:34:18.381  DEBUG engine | VRAM ledger: 32579 MiB card, no display, 1653 in use before loading; dense weights 6423 MiB, KV 456, workspace 616, expert staging 168, state and io 135, expert tables 7; reserve 256 (15 graphs); headroom 256 (auto); expert frames 8568 (22.06 GiB); 512 free after startup
+2026-10-17 06:34:18.381  INFO  engine | VRAM: model 6.27 GiB, KV cache 0.45 GiB, expert cache 8568 experts (22.1 GiB)
+2026-10-17 06:34:18.381  DEBUG runtime initialized | 10.8s
+2026-10-17 06:34:18.382  DEBUG finalizing engine
+2026-10-17 06:34:18.382  DEBUG engine finalized | 188 us
+2026-10-17 06:34:18.382  INFO  engine ready | Qwen3.8-Flash-Next-NVIDIA-NVFP4-Infernix | total 23.3s | weights 6.27 GiB | CUDA sync spin
+2026-10-17 06:34:18.382  DEBUG load detail | architecture Qwen4ExpForCausalLM | artifact read 70.8 GiB | H2D 6.27 GiB | staging peak 256.0 MiB | device objects 792 | host objects 4
+2026-10-17 06:34:18.382  DEBUG context cost | transfer generic-default | prefill generic-default | signature 
+2026-10-17 06:34:18.382  INFO  capacity | 32,768 tokens of context across all requests (int8 KV)
+2026-10-17 06:34:18.382  DEBUG capacity | KV 32,768 tokens, int8, explicit | pages 512/512 | runtime 23.4 GiB | free 512.0 MiB
+2026-10-17 06:34:18.382  INFO  prefix cache | off
+2026-10-17 06:34:18.382  DEBUG context | history off | 1 active + 0 snapshot device states | host 0 B
+2026-10-17 06:34:18.382  DEBUG memory ledger | after weights 23.9 GiB | after startup 512.0 MiB | headroom 256.0 MiB | slack 526.5 MiB | CUDA graphs 0 B allowed, 0 B used
+2026-10-17 06:34:18.382  DEBUG context cost | transfer generic-default | prefill generic-default | hardware  | prefill signature 
+2026-10-17 06:34:18.382  DEBUG warming up
+/home/mdwbr/Infernix/src/ops/linear/bf16/bf16_skinny.cuh:111: CUDA_CHECK(cudaGetLastError()) failed: cudaErrorSymbolNotFound: named symbol not found

@@ -12,9 +12,11 @@
 #include "infernix/ops/offloaded_sparse_moe.h"
 
 #include "core/device.h"
+#include "core/device_initialize.h"
 #include "core/pdl.cuh"
 
 #include "ops/common/canonical_math.h"
+#include "ops/offloaded_sparse_moe/cuda/narrow_expert.h"
 #include "ops/offloaded_sparse_moe/cuda/wide_expert.h"
 
 #include <cuda_bf16.h>
@@ -651,6 +653,7 @@ __device__ __forceinline__ ActCodes act_codes_of(const canon::A4Block& a) {
 
 // The four bytes of a word converted from E2M1 pairs to half2 (low nibble in .x).
 __device__ __forceinline__ void e2m1x2_word_to_half2(std::uint32_t word, std::uint32_t (&h)[4]) {
+#if __CUDA_ARCH__ >= 1000
     asm("{\n\t.reg .b8 b0, b1, b2, b3;\n\t"
         "mov.b32 {b0, b1, b2, b3}, %4;\n\t"
         "cvt.rn.f16x2.e2m1x2 %0, b0;\n\t"
@@ -659,6 +662,15 @@ __device__ __forceinline__ void e2m1x2_word_to_half2(std::uint32_t word, std::ui
         "cvt.rn.f16x2.e2m1x2 %3, b3;\n\t}"
         : "=r"(h[0]), "=r"(h[1]), "=r"(h[2]), "=r"(h[3])
         : "r"(word));
+#else
+#pragma unroll
+    for (int j = 0; j < 4; ++j) {
+        const auto codes = word >> (8 * j);
+        const __half2 pair = __floats2half2_rn(0.5F * canon::e2m1_x2(codes & 15),
+                                              0.5F * canon::e2m1_x2((codes >> 4) & 15));
+        h[j] = reinterpret_cast<const std::uint32_t&>(pair);
+    }
+#endif
 }
 
 // Lane l = 8q + i's integer shares (P_q of rows i and i + 8) of one unit against one activation word.
@@ -881,14 +893,14 @@ void launch_expert_pass(const bf16* x, const MoeDispatch& dispatch, const MoeExp
                         const std::uint8_t* const* job_records, const std::int32_t* flags, int base, int jobs,
                         canon::A4Block* h_blocks, int columns_out, bf16* outputs, cudaStream_t stream,
                         PassPhase phase = PassPhase::All) {
-    static const bool configured = [] {
+    const bool configured = initialize_current_device([] {
         cudaFuncSetAttribute(gate_up_kernel, cudaFuncAttributeMaxDynamicSharedMemorySize,
                              static_cast<int>(sizeof(GateUpShared)));
         cudaFuncSetAttribute(down_kernel, cudaFuncAttributeMaxDynamicSharedMemorySize, static_cast<int>(sizeof(DownShared)));
         cudaFuncSetAttribute(gate_up_kernel, cudaFuncAttributePreferredSharedMemoryCarveout, cudaSharedmemCarveoutMaxShared);
         cudaFuncSetAttribute(down_kernel, cudaFuncAttributePreferredSharedMemoryCarveout, cudaSharedmemCarveoutMaxShared);
         return true;
-    }();
+    });
     (void)configured;
     gate_up_kernel<<<dim3(kGateUpCtas, jobs), kThreads, sizeof(GateUpShared), stream>>>(
         x, moe::kHidden, dispatch, source, top_k, job_records, flags, base, h_blocks, phase);
@@ -1250,7 +1262,9 @@ __global__ void __launch_bounds__(kThreads)
     const auto& channel = source.cpu;
     const int jobs      = min(*dispatch.job_count, max_jobs);
     const int max_width = channel.max_job_columns;
-    const int cap = channel.wide_from > 0 && columns >= channel.wide_from ? channel.wide_jobs : channel.max_jobs;
+    const bool wide_call = channel.wide_from > 0 && columns >= channel.wide_from;
+    const int host_cap = wide_call ? channel.wide_jobs : channel.peer_frames ? channel.host_jobs : channel.max_jobs;
+    const int cap = channel.peer_frames ? offloaded_moe::kMaxCpuJobs : host_cap;
     const int lane = threadIdx.x % 32, warp = threadIdx.x / 32;
     for (int j = threadIdx.x; j < max_jobs; j += blockDim.x) { cpu_flags[j] = 0; }
     if (threadIdx.x <= kCats) {
@@ -1266,7 +1280,8 @@ __global__ void __launch_bounds__(kThreads)
         const int expert = dispatch.jobs[j];
         // A streamed record counts as resident: neither staged nor CPU-served.
         if (source.frames[expert] >= 0 || (source.prefetched != nullptr && source.prefetched[expert] >= 0)) { continue; }
-        const bool ssd  = source.host_table != nullptr && source.host_table[expert] == nullptr;
+        const bool ssd  = (source.host_table != nullptr && source.host_table[expert] == nullptr) ||
+                         (channel.peer_frames != nullptr && channel.peer_frames[expert] >= 0);
         own += ssd ? 0 : 1;
         const int count = dispatch.offsets[expert + 1] - dispatch.offsets[expert];
         if (count <= max_width) { atomicAdd(&width_misses[(ssd ? 0 : kWidths) + count], 1); }
@@ -1281,7 +1296,7 @@ __global__ void __launch_bounds__(kThreads)
             take[w]       = min(width_misses[w], cap - n);
             n += take[w];
         }
-        const int want = min(cap - n, channel.pcie_divisor > 0 ? misses - misses / channel.pcie_divisor : misses);
+        const int want = min(min(cap - n, host_cap), channel.pcie_divisor > 0 ? misses - misses / channel.pcie_divisor : misses);
         int m = 0;
         for (int w = 1; w <= kWidths; ++w) {
             first_slot[kWidths + w] = n + m;
@@ -1307,7 +1322,8 @@ __global__ void __launch_bounds__(kThreads)
                 first           = dispatch.offsets[expert];
                 const int count = dispatch.offsets[expert + 1] - first;
                 width           = count <= max_width ? count : 0;
-                const bool ssd  = source.host_table != nullptr && source.host_table[expert] == nullptr;
+                const bool ssd  = (source.host_table != nullptr && source.host_table[expert] == nullptr) ||
+                                 (channel.peer_frames != nullptr && channel.peer_frames[expert] >= 0);
                 cat             = width > 0 ? (ssd ? 0 : kWidths) + width : 0;
             }
         }
@@ -1411,8 +1427,14 @@ __device__ void warm_l2(const MoeL2Warm& warm, int w) {
         std::size_t piece = end - at < static_cast<std::size_t>(kWarmPiece) ? end - at : static_cast<std::size_t>(kWarmPiece);
         piece             = piece < left ? piece : left;
         const auto* address = static_cast<const std::uint8_t*>(warm.ptr[span]) + offset;
+#if __CUDA_ARCH__ >= 900
         asm volatile("cp.async.bulk.prefetch.L2.global [%0], %1;" ::"l"(address), "r"(static_cast<unsigned>(piece))
                      : "memory");
+#else
+        for (std::size_t i = 0; i < piece; i += 128) {
+            asm volatile("prefetch.global.L2 [%0];" :: "l"(address + i));
+        }
+#endif
     }
 }
 
@@ -1524,6 +1546,32 @@ __global__ void combine_kernel(const bf16* __restrict__ outputs, const float* __
     y[static_cast<std::size_t>(t) * hidden + d] = __float2bfloat16_rn(sum);
 }
 
+// Keep dispatch and combination unchanged: only the expert arithmetic implementation differs.
+// Empty and CPU-owned descriptors are explicit zero-column jobs on graph replay.
+__global__ void portable_jobs_kernel(const MoeDispatch dispatch, MoeExpertSource source,
+                                     const std::int32_t* flags, const bf16* x, bf16* y, int top_k,
+                                     int capacity, moe::NarrowJob* jobs, std::int32_t* columns) {
+    const int j = blockIdx.x * blockDim.x + threadIdx.x;
+    if (j >= capacity) { return; }
+    moe::NarrowJob out{};
+    if (j < *dispatch.job_count && (flags == nullptr || flags[j] == 0)) {
+        const int e = dispatch.jobs[j], begin = dispatch.offsets[e];
+        const int frame = source.frames[e];
+        out.record = frame >= 0 ? source.frame_base + std::uint64_t(frame) * source.record_stride
+                                 : source.host_records + std::uint64_t(e) * source.record_stride;
+        out.scales = source.scales[e];
+        out.x = reinterpret_cast<const std::uint16_t*>(x);
+        out.y = reinterpret_cast<std::uint16_t*>(y);
+        out.ncols = dispatch.counts[e];
+        out.columns = columns + j * moe::kMaxColumns;
+        out.output_columns = dispatch.entries + begin;
+        for (int c = 0; c < out.ncols; ++c) {
+            columns[j * moe::kMaxColumns + c] = dispatch.entries[begin + c] / top_k;
+        }
+    }
+    jobs[j] = out;
+}
+
 } // namespace
 
 void moe_route(const Tensor& logits, std::int32_t top_k, MoeRouting& routing, cudaStream_t stream) {
@@ -1587,8 +1635,13 @@ void moe_dispatch(const MoeRouting& routing, std::int32_t experts, MoeDispatch& 
 }
 
 std::size_t moe_experts_workspace_bytes(std::int32_t max_jobs, std::int32_t entries, std::int32_t columns,
-                                        moe::ExpertActivation activation) {
-    return moe::wide::experts_workspace_bytes(max_jobs, entries, columns, activation);
+                                        moe::ExpertActivation activation, bool portable_narrow) {
+    const auto base = moe::wide::experts_workspace_bytes(max_jobs, entries, columns, activation);
+    if (!portable_narrow) { return base; }
+    require(columns <= moe::kMaxColumns && activation == moe::ExpertActivation::kA4,
+            "portable narrow experts require W4A4 and at most eight columns");
+    return ((base + 255) / 256 * 256) + std::size_t(max_jobs) *
+        (sizeof(moe::NarrowJob) + moe::kMaxColumns * sizeof(std::int32_t)) + moe::narrow_workspace_bytes(max_jobs);
 }
 
 namespace {
@@ -1671,6 +1724,23 @@ void moe_experts(const Tensor& x, const MoeDispatch& dispatch, const MoeExpertSo
         cpu_plan_kernel<<<1, kThreads, 0, stream>>>(dispatch, source, static_cast<const bf16*>(x.data), x.ne[1], top_k,
                                                     max_jobs, cpu_flags, cpu_call);
         check_launch("cpu plan");
+    }
+    if (source.portable_narrow) {
+        require(x.ne[1] <= moe::kMaxColumns && source.activation == moe::ExpertActivation::kA4 &&
+                    source.staging_slots == 0 && source.host_records != nullptr && source.host_table == nullptr &&
+                    source.fetch.request == nullptr && source.fork_stream == nullptr && source.overlap_stream == nullptr &&
+                    source.prefetched == nullptr,
+                "portable narrow source requires serial W4A4 device/host records without staging or fetch");
+        const auto base = moe::wide::experts_workspace_bytes(max_jobs, outputs.ne[1], x.ne[1], source.activation);
+        auto* jobs = reinterpret_cast<moe::NarrowJob*>(static_cast<std::byte*>(workspace) + (base + 255) / 256 * 256);
+        auto* columns = reinterpret_cast<std::int32_t*>(jobs + max_jobs);
+        void* scratch = columns + std::size_t(max_jobs) * moe::kMaxColumns;
+        portable_jobs_kernel<<<(max_jobs + 127) / 128, 128, 0, stream>>>(dispatch, source, cpu ? cpu_flags : nullptr,
+            static_cast<const bf16*>(x.data), static_cast<bf16*>(outputs.data), top_k, max_jobs, jobs, columns);
+        check_launch("portable expert plan");
+        moe::launch_narrow_experts(jobs, max_jobs, scratch, stream);
+        if (wait_for_cpu) { moe_experts_cpu_wait(x, dispatch, source, max_jobs, workspace, outputs, stream); }
+        return;
     }
     FetchCall* fetch = nullptr;
     if (fetch_served(source)) {

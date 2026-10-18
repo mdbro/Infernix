@@ -170,7 +170,7 @@ private:
 };
 
 void test_layer(int experts, int columns, int top_k, std::uint32_t seed,
-                moe::ExpertActivation activation = moe::ExpertActivation::kA4) {
+                moe::ExpertActivation activation = moe::ExpertActivation::kA4, bool portable = false) {
     const bool a16 = activation == moe::ExpertActivation::kA16;
     if (a16) { std::printf("--- W4A16 experts\n"); }
     std::mt19937 rng(seed);
@@ -272,7 +272,8 @@ void test_layer(int experts, int columns, int top_k, std::uint32_t seed,
     std::uint8_t* d_staging = nullptr;
     cuda_check(cudaMalloc(&d_staging, stride * 64), "cudaMalloc");
     void* d_workspace = nullptr;
-    cuda_check(cudaMalloc(&d_workspace, infernix::ops::moe_experts_workspace_bytes(max_jobs, top_k * columns, columns, activation)),
+    cuda_check(cudaMalloc(&d_workspace, infernix::ops::moe_experts_workspace_bytes(max_jobs, top_k * columns, columns,
+                                                                               activation, portable)),
                "cudaMalloc");
     std::uint16_t* d_out = nullptr;
     cuda_check(cudaMalloc(&d_out, expected.size() * sizeof(std::uint16_t)), "cudaMalloc");
@@ -457,6 +458,8 @@ void test_layer(int experts, int columns, int top_k, std::uint32_t seed,
                                 Config{.slots = 64, .service = nullptr, .idle = 1},
                                 Config{.slots = 64, .service = &service_eight, .idle = 1},
                                 Config{.slots = 64, .service = &service_eight, .idle = 2}}) {
+        if (portable && (config.slots != 0 || config.fork || config.land || config.streamed || config.table ||
+                         config.overlap || config.fetched || config.idle)) { continue; }
         const int slots = config.slots;
         // A fresh dispatch: a fetch call reorders its jobs (fetch-served last).
         infernix::ops::moe_dispatch(routing, experts, dispatch, nullptr, nullptr);
@@ -472,6 +475,7 @@ void test_layer(int experts, int columns, int top_k, std::uint32_t seed,
                                             .cpu = config.service != nullptr ? config.service->channel(0)
                                                                              : infernix::ops::MoeCpuChannel{}};
         source.activation = activation;
+        source.portable_narrow = portable;
         if (config.service != nullptr) {
             // The CPU wait warms these into L2 while the host works; no output may change.
             source.l2_warm.ptr[0]   = d_frame_base;
@@ -829,12 +833,17 @@ void test_dispatch(int experts, int entries, std::uint32_t seed) {
 
 } // namespace
 
-int main() {
+int main(int argc, char** argv) {
     if (infernix::test::cuda_unavailable()) {
         std::printf("SKIP: no usable CUDA device\n");
         return 77;
     }
     try {
+        if (argc == 2 && std::string_view(argv[1]) == "--stage-only") {
+            for (int width : {1, 2, 4, 5, 8}) { test_layer(24, width, 10, 101 + width, moe::ExpertActivation::kA4, true); }
+            std::printf("portable stage dispatch, expert and combination checks: %d failures\n", g_failures);
+            return g_failures ? 1 : 0;
+        }
         for (const int entries : {1, 10, 1024, 1025, 40960}) { test_dispatch(512, entries, 100U + entries); }
         test_dispatch(1024, 1024, 31); // every expert slot of the one-CTA kernel
         test_dispatch(3, 1000, 37);    // few experts, long runs per expert

@@ -668,6 +668,7 @@ int run_record_fold_rounds() {
                  device_destinations = to_device(destination_steps);
 
     int failures = 0;
+
     const std::vector<std::int32_t> commits =
         kWidth == 64   ? std::vector<std::int32_t>{1, 4, 15, 16, 17, 31, 32, 33, 47, 48, 63, 64}
         : kWidth == 32 ? std::vector<std::int32_t>{1, 4, 15, 16, 17, 31, 32}
@@ -795,6 +796,15 @@ int main(int argc, char** argv) {
     }
 
     int failures = 0;
+    if (argc == 2 && std::string(argv[1]) == "--stage-only") {
+        for (const int layers : {3, 9, 24}) {
+            for (const int accepted : {0, 1, 3, 5}) {
+                failures += run_case({layers, 48, 10240}, 5, 1, {accepted}, 1901U + layers + accepted, true);
+            }
+        }
+        std::cout << (failures == 0 ? "OK" : "FAIL") << " stage gdn_replay_fold\n";
+        return failures == 0 ? 0 : 1;
+    }
     if (argc >= 2 && std::string(argv[1]) == "--wide-only") {
         // The wide sweep splits into independent parts that CTest runs concurrently: every
         // commit of one width (--width 33|48|64) for one profile (--layers 48|30), and the

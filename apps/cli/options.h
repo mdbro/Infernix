@@ -37,6 +37,9 @@ struct Options {
     bool vram_past_budget = false;
     std::uint32_t prefill_chunk  = 1024;
     int device                   = 0;
+    int expert_device = -1;
+    std::size_t expert_device_cache_bytes = 0;
+    std::uint32_t layer_stage_begin = 0, layer_stage_end = 0;
 
     KvCacheStorage kv_cache = KvCacheStorage::BFloat16;
     // INT8 KV prefills with the fast prompt kernel unless the original kernel is selected.

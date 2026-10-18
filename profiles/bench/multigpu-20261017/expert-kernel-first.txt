@@ -1,0 +1,7 @@
+gpu=NVIDIA GeForce RTX 3090 cpu_workers=6 records=256 repeats=3x128 rotation=17*jobs
+cols=1 jobs=1 cpu_us=55.52/55.60/55.99 peer_host_service_us=144.92/146.81/148.17 exact=pass
+cols=1 jobs=4 cpu_us=201.80/201.98/202.32 peer_host_service_us=152.59/154.06/154.39 exact=pass
+cols=1 jobs=10 cpu_us=411.22/413.24/414.02 peer_host_service_us=199.26/201.13/201.22 exact=pass
+cols=5 jobs=1 cpu_us=75.63/75.90/76.92 peer_host_service_us=170.30/170.34/171.53 exact=pass
+cols=5 jobs=4 cpu_us=267.33/268.31/279.38 peer_host_service_us=261.57/262.48/264.84 exact=pass
+cols=5 jobs=10 cpu_us=605.18/606.16/607.43 peer_host_service_us=449.27/451.20/455.39 exact=pass

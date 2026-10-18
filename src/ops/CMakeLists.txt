@@ -37,3 +37,5 @@ include("${CMAKE_CURRENT_LIST_DIR}/rmsnorm_rope/sources.cmake")
 include("${CMAKE_CURRENT_LIST_DIR}/softmax_attention/sources.cmake")
 include("${CMAKE_CURRENT_LIST_DIR}/sparse_moe/sources.cmake")
 include("${CMAKE_CURRENT_LIST_DIR}/speculative_tree/sources.cmake")
+
+include("${CMAKE_CURRENT_LIST_DIR}/ampere_sources.cmake")

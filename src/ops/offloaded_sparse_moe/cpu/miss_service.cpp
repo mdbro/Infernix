@@ -1,4 +1,5 @@
 #include "ops/offloaded_sparse_moe/cpu/miss_service.h"
+#include "ops/offloaded_sparse_moe/cpu/peer_executor.h"
 
 #include <cuda_runtime.h>
 
@@ -59,6 +60,10 @@ CpuMissService::CpuMissService(std::vector<Layer> layers, Options options)
         options_.wide_jobs > kMaxCpuJobs || (options_.wide_from > 0) != (options_.wide_jobs > 0)) {
         throw std::invalid_argument("CPU miss service options are out of range");
     }
+    if (options_.peer && (!options_.peer_frames || options_.experts_per_layer < 1 ||
+                         options_.activation != ExpertActivation::kA4 || options_.records)) {
+        throw std::invalid_argument("peer expert service requires a frame table and full host W4A4 banks");
+    }
     for (const auto& layer : layers_) {
         // Without a bank (the SSD tier) every request is tiered: it carries its records' addresses.
         if ((layer.records == nullptr && options_.records == nullptr) || layer.scales == nullptr ||
@@ -66,16 +71,16 @@ CpuMissService::CpuMissService(std::vector<Layer> layers, Options options)
             throw std::invalid_argument("CPU miss service layer is incomplete");
         }
     }
-    const auto mapped = [](std::size_t bytes) {
+    const auto mapped = [portable = options_.peer != nullptr || options_.portable_channel](std::size_t bytes) {
         void* p = nullptr;
-        cuda_require(cudaHostAlloc(&p, bytes, cudaHostAllocMapped | cudaHostAllocPortable), "cudaHostAlloc");
+        cuda_require(cudaHostAlloc(&p, bytes, cudaHostAllocMapped | (portable ? cudaHostAllocPortable : 0)), "cudaHostAlloc");
         std::memset(p, 0, bytes);
         return p;
     };
     request_ = static_cast<MissRequest*>(mapped(sizeof(MissRequest)));
     // A service that takes prefill calls sizes for every job a call may hand it: a gated call's cap
     // (MoeCpuChannel::wide_jobs, set per call) may rise to kMaxCpuJobs.
-    jobs_    = options_.wide_jobs > 0 ? kMaxCpuJobs : options_.max_jobs;
+    jobs_    = options_.wide_jobs > 0 || options_.peer || options_.portable_channel ? kMaxCpuJobs : options_.max_jobs;
     x_       = static_cast<std::uint16_t*>(mapped(sizeof(std::uint16_t) * kHidden * kMaxCpuXColumns));
     y_       = static_cast<std::uint16_t*>(mapped(sizeof(std::uint16_t) * kHidden * jobs_ * kMaxCpuColumns));
     done_    = static_cast<std::uint32_t*>(mapped(64));
@@ -145,6 +150,11 @@ MoeCpuChannel CpuMissService::channel(int layer) const {
     out.max_job_columns = options_.max_job_columns;
     out.wide_from       = options_.wide_from;
     out.wide_jobs       = options_.wide_jobs;
+    if (options_.peer) {
+        out.peer_frames = options_.peer_frames + static_cast<std::size_t>(layer) * options_.experts_per_layer;
+        out.host_jobs = options_.max_jobs;
+        out.max_jobs = kMaxCpuJobs;
+    }
     return out;
 }
 
@@ -159,6 +169,9 @@ void CpuMissService::serve() {
         std::vector<CpuExpertJob> ready, read;
         std::vector<std::uint32_t> tickets;
         std::vector<int> read_jobs;
+        std::vector<PeerExpertExecutor::Job> peer_jobs;
+        std::vector<CpuExpertJob> peer_fallback;
+        peer_jobs.reserve(kMaxCpuJobs);
         auto* volatile_status = reinterpret_cast<volatile std::uint32_t*>(status_);
         auto* volatile_beat   = reinterpret_cast<volatile std::uint32_t*>(heartbeat_);
         std::uint32_t beat    = 0;
@@ -193,6 +206,8 @@ void CpuMissService::serve() {
             ready.clear();
             read_jobs.clear();
             tickets.clear();
+            peer_jobs.clear();
+            peer_fallback.clear();
             for (int j = 0; j < count; ++j) {
                 CpuExpertJob& job = jobs[static_cast<std::size_t>(j)];
                 const auto expert = static_cast<std::uint64_t>(r.expert[j]);
@@ -204,7 +219,12 @@ void CpuMissService::serve() {
                     job.x[c] = x_ + static_cast<std::size_t>(r.column[j][c]) * kHidden;
                     job.y[c] = y_ + (static_cast<std::size_t>(j) * kMaxCpuColumns + c) * kHidden;
                 }
-                if (job.record != nullptr) {
+                if (options_.peer && options_.peer->resident(r.layer, static_cast<int>(expert))) {
+                    peer_fallback.push_back(job);
+                    peer_jobs.push_back({.expert = static_cast<int>(expert), .scales = job.scales,
+                                         .columns = job.ncols, .input_columns = r.column[j],
+                                         .output = job.y[0]});
+                } else if (job.record != nullptr) {
                     ready.push_back(job);
                 } else if (options_.records != nullptr) { // its read starts now, under the other jobs
                     read_jobs.push_back(j);
@@ -213,6 +233,7 @@ void CpuMissService::serve() {
                     status = ENOENT;
                 }
             }
+            const bool peer_submitted = !peer_jobs.empty() && options_.peer->submit(r.layer, x_, peer_jobs);
             team.run(std::span<const CpuExpertJob>(ready.data(), ready.size()), {volatile_beat, &beat});
             if (!read_jobs.empty()) {
                 read.clear();
@@ -234,11 +255,38 @@ void CpuMissService::serve() {
                 team.run(std::span<const CpuExpertJob>(read.data(), read.size()), {volatile_beat, &beat});
                 for (const std::uint32_t t : tickets) { options_.records->done(t); }
             }
+            const bool peer_completed = peer_submitted && options_.peer->finish(volatile_beat, beat);
+            if (peer_completed && options_.verify_peer_results) {
+                std::vector<std::uint16_t> observed;
+                for (const auto& job : peer_fallback) {
+                    for (int col = 0; col < job.ncols; ++col) {
+                        observed.insert(observed.end(), job.y[col], job.y[col] + kHidden);
+                    }
+                }
+                team.run(peer_fallback, {volatile_beat, &beat});
+                std::size_t offset = 0;
+                for (std::size_t j = 0; j < peer_fallback.size(); ++j) {
+                    const auto& job = peer_fallback[j];
+                    for (int col = 0; col < job.ncols; ++col) {
+                        if (std::memcmp(observed.data() + offset, job.y[col], kHidden * sizeof(std::uint16_t)) != 0) {
+                            throw std::runtime_error("peer expert numerical mismatch at layer " +
+                                std::to_string(r.layer) + " expert " + std::to_string(peer_jobs[j].expert));
+                        }
+                        offset += kHidden;
+                    }
+                }
+                verified_peer_.fetch_add(peer_fallback.size(), std::memory_order_relaxed);
+            }
+            if (!peer_jobs.empty() && !peer_completed) {
+                team.run(peer_fallback, {volatile_beat, &beat});
+            }
+            const std::uint64_t peer_count = peer_completed ? peer_jobs.size() : 0;
+            peer_experts_.fetch_add(peer_count, std::memory_order_relaxed);
             *volatile_status = status;
             std::atomic_thread_fence(std::memory_order_release);
             *volatile_done = sequence;
             served_.fetch_add(1, std::memory_order_relaxed);
-            experts_.fetch_add(static_cast<std::uint64_t>(count), std::memory_order_relaxed);
+            experts_.fetch_add(static_cast<std::uint64_t>(count) - peer_count, std::memory_order_relaxed);
             last  = std::chrono::steady_clock::now();
             polls = 0;
         }

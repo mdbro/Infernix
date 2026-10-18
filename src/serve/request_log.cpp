@@ -545,6 +545,10 @@ std::string format_server_start_json(
         cache.hybrid.device_snapshot_slots.value();
     record["engine"] =
         Json{{"device", engine_options.device},
+             {"expert_device", engine_options.expert_device},
+             {"expert_device_cache_bytes", engine_options.expert_device_cache_bytes},
+             {"layer_stage_begin", engine_options.layer_stage_begin},
+             {"layer_stage_end", engine_options.layer_stage_end},
              {"max_context", engine_options.max_context},
              {"kv_capacity_mode", kv_capacity_mode_name(memory.kv_capacity_mode)},
              {"kv_capacity", memory.kv_capacity},

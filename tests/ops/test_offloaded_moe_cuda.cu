@@ -15,6 +15,7 @@
 #include "ops/offloaded_sparse_moe/cpu/w4a4_expert.h"
 #include "ops/offloaded_sparse_moe/cuda/narrow_expert.h"
 #include "ops/offloaded_moe_fixtures.h"
+#include "ops/offloaded_moe_oracle.h"
 #include "ops/op_tester.h"
 
 #include <cuda_runtime.h>
@@ -152,6 +153,32 @@ void test_cpu_equality() {
     check(mismatches == 0, "GPU narrow route equals the CPU engine bit for bit");
 }
 
+void test_independent_oracle() {
+    std::mt19937 rng(22017);
+    std::vector<Case> cases;
+    for (int c : {1, 5, 8}) {
+        cases.push_back({fixtures::random_expert(rng, c == 5), fixtures::random_activations(rng, c), c, false});
+    }
+    const auto y = gpu_experts(cases);
+    double worst = 0;
+    for (std::size_t i = 0; i < cases.size(); ++i) {
+        const auto ref = fixtures::oracle::expert(cases[i].expert, cases[i].x, cases[i].ncols);
+        double error = 0, energy = 0, maximum_error = 0, maximum = 0;
+        for (std::size_t k = 0; k < ref.size(); ++k) {
+            const double r = fixtures::oracle::bf16(ref[k]), v = fixtures::oracle::bf16(y[i][k]);
+            error += (r-v)*(r-v);
+            energy += r*r;
+            maximum_error = std::max(maximum_error, std::fabs(r-v));
+            maximum = std::max(maximum, std::fabs(r));
+        }
+        const double relative = std::sqrt(error / std::max(energy, 1e-30));
+        worst = std::max(worst, relative);
+        check(relative <= .006 && maximum_error <= .01 * maximum + 1e-30,
+              "GPU expert agrees with independently decoded FP64 oracle at BF16 boundaries");
+    }
+    std::printf("independent FP64 oracle: C=1,5,8 worst relative L2 %.8g\n", worst);
+}
+
 // ---------------------------------------------------------------------------- scalar functions
 
 __global__ void scalar_kernel(const std::uint32_t* in, std::uint32_t* out, std::size_t n) {
@@ -284,6 +311,7 @@ int main() {
         test_e2m1_decode();
         test_golden();
         test_cpu_equality();
+        test_independent_oracle();
     } catch (const std::exception& e) {
         std::fprintf(stderr, "FAIL: %s\n", e.what());
         return 1;

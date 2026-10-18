@@ -24,6 +24,7 @@
 #include "ops/hyper_connection/hyper_connection_mix_fused.h"
 
 #include "core/pdl.cuh"
+#include "core/device_initialize.h"
 #include "ops/common/math.cuh"
 #include "ops/common/memory.cuh"
 
@@ -380,7 +381,7 @@ template <class Codec>
 void launch(const Tensor& residual, const Tensor& norm_weight, typename Codec::Params down,
             typename Codec::Params up, int down_rows, int rank, int streams, float eps, Tensor& x, Tensor* inject,
             void* partials, cudaStream_t stream) {
-    static const bool configured = [] {
+    const bool configured = initialize_current_device([] {
         const cudaError_t error = cudaFuncSetAttribute(hc_down_partials_kernel<Codec>,
                                                        cudaFuncAttributeMaxDynamicSharedMemorySize,
                                                        static_cast<int>(kDownSharedBytes));
@@ -388,7 +389,7 @@ void launch(const Tensor& residual, const Tensor& norm_weight, typename Codec::P
             throw std::runtime_error(std::string("hyper_connection_mix: shared memory: ") + cudaGetErrorString(error));
         }
         return true;
-    }();
+    });
     (void)configured;
     const int columns = residual.ne[1];
     auto* partial     = static_cast<float*>(partials);

@@ -157,6 +157,10 @@ ConstructedQwen4Exp construct_qwen4_exp(const EngineOptions& options, DeviceCont
     plan.set_host_reserve(options.ram_headroom_bytes, demand.later_pinned);
 
     models::qwen4_exp::ProgramOptions program_options;
+    program_options.expert_device = options.expert_device;
+    program_options.expert_device_cache_bytes = options.expert_device_cache_bytes;
+    program_options.layer_stage_begin = options.layer_stage_begin;
+    program_options.layer_stage_end = options.layer_stage_end;
     program_options.max_context     = options.max_context;
     program_options.max_concurrency = options.max_concurrency;
     program_options.prefill_chunk   = options.prefill_chunk;

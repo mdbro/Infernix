@@ -45,9 +45,14 @@ use the same architecture, binding and execution path. It also implements `Qwen4
 the SSD behind a VRAM expert cache. The implementation targets `sm_120a` and is tuned on NVIDIA
 GeForce RTX 5090.
 
-Generation uses one GPU, one resident model, one to eight resident execution lanes fixed at startup,
+Generation normally uses one GPU, one resident model, one to eight resident execution lanes fixed at startup,
 bounded FIFO ingress with finite bypass, resource-pressure preemption with Replay recovery,
 one content-addressed prefix cache, and one compact decode batch per round.
+This fork's explicitly requested Flash-Next multi-GPU experiment adds a secondary expert helper
+and unfinished contiguous layer staging. Its active scope, NVFP4 Dense8 artifact requirement,
+qualification limits and prerequisites before another full-stage run are recorded in
+[Multi-GPU development](docs/maintainer/multi-gpu.md). This experiment does not establish general
+Ampere model support or qualify the current combined source for production use.
 Generation and offline CausalScoring use the same public `.infernix` Engine route. Delivered
 capabilities and commands are documented in `README.md`, the product guides, and executable
 `--help`. New mathematical architectures, execution platforms, large-scale continuous

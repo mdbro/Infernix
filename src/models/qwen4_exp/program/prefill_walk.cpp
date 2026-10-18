@@ -128,6 +128,7 @@ void ProgramImpl::walk_begin(Lane& lane, std::uint32_t index, std::size_t end) {
     };
     if (cpu_service_) { cpu_service_->wake(); }
     residency_->before_round(s);
+    if (peer_experts_) { peer_experts_->before_round(s, residency_->host_table()); }
     expert_stream_->begin(ring_span(), residency_->host_table(), s);
     for (std::size_t c = 0; c < n; ++c) {
         const std::int32_t b = walk_.begins[c], w = walk_.widths[c];
@@ -396,7 +397,7 @@ PrefillProgress ProgramImpl::walk_step(Lane& lane, std::uint32_t index, Clock::t
                                                 static_cast<std::uint64_t>(width));
         // The route log holds the span's last chunk (every chunk routes nearly every expert).
         trace_round(RouteTraceKind::PrefillChunk, 1, width, tokens, 0, static_cast<std::uint32_t>(begin));
-        residency_->after_round(device_.stream, width, 0);
+        settle_experts(width, 0);
         apply_vram_target(false);
     }
     // A walk promotes no experts (its routes still count toward the cache's scores). Between spans

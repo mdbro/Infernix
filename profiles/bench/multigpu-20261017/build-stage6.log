@@ -1,0 +1,76 @@
+[1/25] Stamping INFERNIX build id from git (build-time)
+-- INFERNIX build id will be marked dirty -- product sources differ from HEAD:
+ M apps/cli/main.cpp
+ M apps/cli/options.cpp
+ M apps/cli/options.h
+ M include/infernix/ops/offloaded_sparse_moe.h
+ M include/infernix/types.h
+ M src/core/CMakeLists.txt
+ M src/core/arena.cu
+ M src/core/arena.h
+ M src/core/device.h
+ M src/core/gdn_replay_records.cpp
+ M src/core/gdn_replay_records.h
+ M src/core/pdl.cuh
+ M src/models/qwen4_exp/execution/forward.cpp
+ M src/models/qwen4_exp/execution/forward.h
+ M src/models/qwen4_exp/execution/parameters.cpp
+ M src/models/qwen4_exp/execution/parameters.h
+ M src/models/qwen4_exp/program/expert_residency.cpp
+ M src/models/qwen4_exp/program/expert_residency.h
+ M src/models/qwen4_exp/program/prefill_walk.cpp
+ M src/models/qwen4_exp/program/program.h
+ M src/models/qwen4_exp/program/program_impl.h
+ M src/models/qwen4_exp/program_sources.cmake
+ M src/ops/CMakeLists.txt
+ M src/ops/hyper_connection/hyper_connection_mix_fused.cu
+ M src/ops/linear/bf16/shapes/n96_k2560.cu
+ M src/ops/linear/q8/q8_shared.cuh
+ M src/ops/linear_attention/gated_delta_net/recurrent.cu
+ M src/ops/linear_attention/gated_delta_net/replay.cpp
+ M src/ops/offloaded_sparse_moe/cpu/miss_service.cpp
+ M src/ops/offloaded_sparse_moe/cpu/miss_service.h
+ M src/ops/offloaded_sparse_moe/cuda/moe_layer.cu
+ M src/ops/offloaded_sparse_moe/cuda/narrow_expert.cu
+ M src/ops/offloaded_sparse_moe/cuda/narrow_expert.h
+ M src/ops/offloaded_sparse_moe/sources.cmake
+ M src/ops/qsa/qsa.cu
+ M src/runtime/engine/model_instance.cpp
+ M src/runtime/engine/qwen4_exp_instance.cpp
+ M src/serve/generation_service.cpp
+ M src/serve/request_log.cpp
+ M src/serve/serve_options.cpp
+ M src/serve/serve_options.h
+?? src/core/device_initialize.h
+?? src/core/staged_device_transfer.cpp
+?? src/core/staged_device_transfer.h
+?? src/models/qwen4_exp/program/decode_stage.cpp
+?? src/models/qwen4_exp/program/decode_stage.h
+?? src/models/qwen4_exp/program/peer_experts.cpp
+?? src/models/qwen4_exp/program/peer_experts.h
+?? src/ops/ampere_sources.cmake
+?? src/ops/offloaded_sparse_moe/cpu/peer_executor.cpp
+?? src/ops/offloaded_sparse_moe/cpu/peer_executor.h
+[2/24] Building CXX object tests/CMakeFiles/infernix_staged_device_transfer_test.dir/core/test_staged_device_transfer.cpp.o
+[3/24] Building CXX object tests/CMakeFiles/infernix_linear_swiglu_q8_a16_test.dir/ops/linear_swiglu/test_q8_a16.cpp.o
+[4/24] Building CXX object tests/CMakeFiles/infernix_linear_q8_a16_test.dir/ops/linear/test_q8_a16.cpp.o
+[5/24] Building CXX object tests/CMakeFiles/infernix_gated_delta_net_replay_record_test.dir/ops/test_gated_delta_net_replay_record.cpp.o
+[6/24] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen4_exp/execution/forward.cpp.o
+[7/24] Linking CXX static library CMakeFiles/infernix_ops.dir/cmake_device_link.o
+[8/24] Linking CXX executable tests/infernix_staged_device_transfer_test
+[9/24] Linking CXX static library src/ops/libinfernix_ops.a
+[10/24] Linking CXX static library src/models/libinfernix_model_loading.a
+[11/24] Linking CXX executable tests/infernix_gated_rmsnorm_test
+[12/24] Linking CXX static library src/models/libinfernix_model_runtime.a
+[13/24] Linking CXX executable tests/infernix_causal_conv1d_silu_test
+[14/24] Linking CXX static library src/runtime/libinfernix_engine.a
+[15/24] Linking CXX executable tests/infernix_gdn_gating_test
+[16/24] Linking CXX static library src/serve/libinfernix_serve.a
+[17/24] Linking CXX executable tests/infernix_gated_delta_net_replay_record_test
+[18/24] Linking CXX executable apps/infernix-serve
+[19/24] Linking CXX executable tests/infernix_gdn_replay_fold_test
+[20/24] Linking CXX executable tests/infernix_linear_q8_a16_test
+[21/24] Linking CXX executable tests/infernix_linear_swiglu_q8_a16_test
+[22/24] Linking CXX executable tests/infernix_hyper_connection_test
+[23/24] Linking CXX executable tests/infernix_peer_experts_test
+[24/24] Linking CXX executable tests/infernix_qsa_test

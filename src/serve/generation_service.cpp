@@ -314,6 +314,10 @@ GenerationService::GenerationService(ServeOptions options, StartupObserver start
                                                                                             ".expert-state");
     engine_options.thinking_budget_message  = options_.thinking_budget_message;
     engine_options.device                   = options_.device;
+    engine_options.expert_device = options_.expert_device;
+    engine_options.expert_device_cache_bytes = options_.expert_device_cache_bytes;
+    engine_options.layer_stage_begin = options_.layer_stage_begin;
+    engine_options.layer_stage_end = options_.layer_stage_end;
     engine_options.max_context              = options_.max_context;
     engine_options.rope_yarn_factor          = options_.rope_yarn_factor;
     engine_options.kv_capacity              = options_.kv_capacity;

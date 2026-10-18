@@ -1,0 +1,75 @@
+[0/1] Re-running CMake...
+-- Configuring done (7.0s)
+-- Generating done (0.2s)
+-- Build files have been written to: /home/mdwbr/Infernix/build
+[1/21] Stamping INFERNIX build id from git (build-time)
+-- INFERNIX build id will be marked dirty -- product sources differ from HEAD:
+ M apps/cli/main.cpp
+ M apps/cli/options.cpp
+ M apps/cli/options.h
+ M include/infernix/ops/offloaded_sparse_moe.h
+ M include/infernix/types.h
+ M src/core/CMakeLists.txt
+ M src/core/arena.cu
+ M src/core/arena.h
+ M src/core/device.h
+ M src/core/gdn_replay_records.cpp
+ M src/core/gdn_replay_records.h
+ M src/core/pdl.cuh
+ M src/models/qwen4_exp/execution/forward.cpp
+ M src/models/qwen4_exp/execution/forward.h
+ M src/models/qwen4_exp/execution/parameters.cpp
+ M src/models/qwen4_exp/execution/parameters.h
+ M src/models/qwen4_exp/program/expert_residency.cpp
+ M src/models/qwen4_exp/program/expert_residency.h
+ M src/models/qwen4_exp/program/prefill_walk.cpp
+ M src/models/qwen4_exp/program/program.h
+ M src/models/qwen4_exp/program/program_impl.h
+ M src/models/qwen4_exp/program_sources.cmake
+ M src/ops/CMakeLists.txt
+ M src/ops/hyper_connection/hyper_connection_mix_fused.cu
+ M src/ops/linear/bf16/shapes/n96_k2560.cu
+ M src/ops/linear/q8/q8_shared.cuh
+ M src/ops/linear_attention/gated_delta_net/recurrent.cu
+ M src/ops/linear_attention/gated_delta_net/replay.cpp
+ M src/ops/offloaded_sparse_moe/cpu/miss_service.cpp
+ M src/ops/offloaded_sparse_moe/cpu/miss_service.h
+ M src/ops/offloaded_sparse_moe/cuda/moe_layer.cu
+ M src/ops/offloaded_sparse_moe/cuda/narrow_expert.cu
+ M src/ops/offloaded_sparse_moe/cuda/narrow_expert.h
+ M src/ops/offloaded_sparse_moe/sources.cmake
+ M src/ops/qsa/qsa.cu
+ M src/runtime/engine/model_instance.cpp
+ M src/runtime/engine/qwen4_exp_instance.cpp
+ M src/serve/generation_service.cpp
+ M src/serve/request_log.cpp
+ M src/serve/serve_options.cpp
+ M src/serve/serve_options.h
+?? src/core/device_initialize.h
+?? src/core/staged_device_transfer.cpp
+?? src/core/staged_device_transfer.h
+?? src/models/qwen4_exp/program/decode_stage.cpp
+?? src/models/qwen4_exp/program/decode_stage.h
+?? src/models/qwen4_exp/program/peer_experts.cpp
+?? src/models/qwen4_exp/program/peer_experts.h
+?? src/ops/ampere_sources.cmake
+?? src/ops/offloaded_sparse_moe/cpu/peer_executor.cpp
+?? src/ops/offloaded_sparse_moe/cpu/peer_executor.h
+[2/20] Building CXX object tests/CMakeFiles/infernix_staged_device_transfer_test.dir/core/test_staged_device_transfer.cpp.o
+FAILED: tests/CMakeFiles/infernix_staged_device_transfer_test.dir/core/test_staged_device_transfer.cpp.o 
+/usr/bin/c++  -I/home/mdwbr/Infernix/include -I/home/mdwbr/Infernix/src -I/home/mdwbr/Infernix/tests -isystem /usr/local/cuda/targets/x86_64-linux/include -O3 -DNDEBUG -std=gnu++20 -MD -MT tests/CMakeFiles/infernix_staged_device_transfer_test.dir/core/test_staged_device_transfer.cpp.o -MF tests/CMakeFiles/infernix_staged_device_transfer_test.dir/core/test_staged_device_transfer.cpp.o.d -o tests/CMakeFiles/infernix_staged_device_transfer_test.dir/core/test_staged_device_transfer.cpp.o -c /home/mdwbr/Infernix/tests/core/test_staged_device_transfer.cpp
+/home/mdwbr/Infernix/tests/core/test_staged_device_transfer.cpp: In function ‘int main()’:
+/home/mdwbr/Infernix/tests/core/test_staged_device_transfer.cpp:37:47: error: ‘runtime_error’ is not a member of ‘std’
+   37 |             if (got != expected) { throw std::runtime_error("stage transfer changed bytes"); }
+      |                                               ^~~~~~~~~~~~~
+/home/mdwbr/Infernix/tests/core/test_staged_device_transfer.cpp:5:1: note: ‘std::runtime_error’ is defined in header ‘<stdexcept>’; did you forget to ‘#include <stdexcept>’?
+    4 | #include <cstdio>
+  +++ |+#include <stdexcept>
+    5 | #include <vector>
+[3/20] Building CXX object tests/CMakeFiles/infernix_hyper_connection_test.dir/ops/test_hyper_connection.cpp.o
+[4/20] Building CXX object tests/CMakeFiles/infernix_gdn_replay_fold_test.dir/ops/test_gdn_replay_fold.cpp.o
+[5/20] Building CXX object tests/CMakeFiles/infernix_qsa_test.dir/ops/test_qsa.cpp.o
+[6/20] Building CUDA object src/ops/CMakeFiles/infernix_ops.dir/softmax_attention/dense/causal_cache/fp8/launch.cu.o
+[7/20] Building CUDA object src/ops/CMakeFiles/infernix_ops.dir/softmax_attention/dense/causal_cache/nvfp4/launch.cu.o
+[8/20] Building CUDA object src/ops/CMakeFiles/infernix_ops.dir/softmax_attention/dense/causal_cache/k8v4/launch.cu.o
+ninja: build stopped: subcommand failed.

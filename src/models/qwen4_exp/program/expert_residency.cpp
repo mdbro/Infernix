@@ -429,6 +429,9 @@ void ExpertResidency::enqueue_route_download(cudaStream_t compute, std::int32_t 
 
 void ExpertResidency::after_round(cudaStream_t compute, std::int32_t columns, std::size_t per_layer_budget,
                                   std::span<const std::uint8_t> live) {
+    const expert_cache::LfruPolicy::Admissible eligible = [&](std::uint32_t key) {
+        return (peer_owned_ == nullptr || peer_owned_[key] == 0) && (tier_ == nullptr || admissible_(key));
+    };
     const auto* routes = static_cast<const std::int32_t*>(route_host_.data());
     auto* table        = static_cast<std::int32_t*>(table_host_.data());
     const std::size_t used = static_cast<std::size_t>(top_k_) * static_cast<std::size_t>(columns);
@@ -464,7 +467,7 @@ void ExpertResidency::after_round(cudaStream_t compute, std::int32_t columns, st
                 const std::uint32_t frame = reserved_[layer * landing_per_layer_ + n];
                 const std::int32_t expert = landed[n];
                 const std::uint32_t key   = layer * experts_ + static_cast<std::uint32_t>(expert);
-                if (expert >= 0 && static_cast<std::uint32_t>(expert) < experts_ &&
+                if (expert >= 0 && static_cast<std::uint32_t>(expert) < experts_ && eligible(key) &&
                     controller_->adopt(key, frame, group_, round_, commands_)) {
                     table[key]   = static_cast<std::int32_t>(frame);
                     table_dirty_ = true;
@@ -477,7 +480,7 @@ void ExpertResidency::after_round(cudaStream_t compute, std::int32_t columns, st
             budget = budget > adopted ? budget - adopted : 0;
         }
         if (controller_) {
-            controller_->on_route(group_, round_, commands_, budget, tier_ != nullptr ? &admissible_ : nullptr,
+            controller_->on_route(group_, round_, commands_, budget, tier_ != nullptr || peer_owned_ != nullptr ? &eligible : nullptr,
                                   tier_ != nullptr ? &evictable_ : nullptr);
         }
     }

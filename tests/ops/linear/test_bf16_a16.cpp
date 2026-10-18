@@ -637,6 +637,16 @@ int main(int argc, char** argv) {
     }
 
     try {
+        if (argc == 2 && std::string_view(argv[1]) == "--stage-only") {
+            using namespace infernix::test::linear;
+            const std::array calls{Invocation{1}, Invocation{2}, Invocation{4}, Invocation{5}, Invocation{8},
+                Invocation{5, CallForm::Policy, ops::LinearPolicy::A16Only, true}};
+            int failures = run_shape("BF16_A16 stage control", ActivationCompute::A16, make_bf16_weight,
+                {96, 2560, 1603U, Comparison::Full, true, calls});
+            failures += run_shape("BF16_A16 stage cancellation", ActivationCompute::A16, cancellation_weight,
+                {96, 2560, 1607U, Comparison::Full, true, calls, ActivationPattern::Cancellation});
+            return failures ? 1 : 0;
+        }
         int n = 0, k = 0;
         if (argc == 4 && std::string_view(argv[1]) == "--shape") {
             n = std::stoi(argv[2]);

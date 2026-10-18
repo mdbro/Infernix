@@ -112,6 +112,10 @@ struct MoeCpuChannel {
     // to wide_jobs <= kMaxCpuJobs CPU-served misses.
     std::int32_t wide_from              = 0;
     std::int32_t wide_jobs              = 0;
+    // Secondary-cache hits use this channel before ordinary CPU misses. Return each expert's
+    // BF16 output separately; the primary combine retains its existing arithmetic and order.
+    const std::int32_t* peer_frames = nullptr; // primary device [E], null disables
+    std::int32_t host_jobs = 0; // original CPU cap when peer hits enlarge max_jobs
 };
 
 /// Device memory a call warms into L2 while it waits for its CPU-served misses (design §19.3.3
@@ -197,12 +201,16 @@ struct MoeExpertSource {
     // resident one: never staged and never CPU-served (the CPU takes misses the stream left out).
     const std::int32_t* prefetched     = nullptr;
     const std::uint8_t* prefetch_base  = nullptr;
+    // Ampere stage: the same exact integer narrow implementation used by the peer worker.
+    // At most eight columns; serial device-resident/CPU dispatch without staging or fetch.
+    bool portable_narrow = false;
 };
 
 /// Workspace of one moe_experts call of `columns` (T) columns and `entries` (k*T) routed entries
 /// with the layer's expert arithmetic.
 [[nodiscard]] std::size_t moe_experts_workspace_bytes(std::int32_t max_jobs, std::int32_t entries, std::int32_t columns,
-                                                      offloaded_moe::ExpertActivation activation);
+                                                      offloaded_moe::ExpertActivation activation,
+                                                      bool portable_narrow = false);
 
 /// x: BF16 [H, T]. outputs: BF16 [H, k*T], column t*k + slot receives expert ids[slot, t]'s
 /// output for column t. max_jobs bounds the job count the grid covers (min(E, k*T)).

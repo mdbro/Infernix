@@ -11,6 +11,21 @@ void cuda_check(cudaError_t err, const char* expr, const char* file, int line);
 
 #define CUDA_CHECK(expr) ::infernix::cuda_check((expr), #expr, __FILE__, __LINE__)
 
+// A scoped CUDA ordinal change. Secondary-device resources must not change the caller's
+// current device; service threads explicitly bind their own execution device.
+class ScopedDevice {
+public:
+    explicit ScopedDevice(int device) {
+        CUDA_CHECK(cudaGetDevice(&previous_));
+        if (device != previous_) { CUDA_CHECK(cudaSetDevice(device)); }
+    }
+    ~ScopedDevice() { (void)cudaSetDevice(previous_); }
+    ScopedDevice(const ScopedDevice&) = delete;
+    ScopedDevice& operator=(const ScopedDevice&) = delete;
+private:
+    int previous_ = 0;
+};
+
 // Non-owning execution facts passed to Ops whose launch policy depends on physical device
 // capacity. DeviceContext remains the owner and authoritative source of both values.
 struct DeviceExecutionView {

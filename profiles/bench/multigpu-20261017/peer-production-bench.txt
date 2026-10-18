@@ -1,0 +1,7 @@
+device=NVIDIA GeForce RTX 3090 CPU workers=6, 256 rotating records, 3 x 128 samples; microseconds min/median/max
+columns=1 jobs=1 CPU=54.36/55.74/55.98 peer=47.52/49.77/50.57 exact=pass
+columns=1 jobs=4 CPU=206.72/209.06/214.71 peer=62.49/62.60/63.26 exact=pass
+columns=1 jobs=10 CPU=426.12/427.44/427.57 peer=116.33/116.34/116.69 exact=pass
+columns=5 jobs=1 CPU=76.63/76.88/78.26 peer=83.19/83.45/83.58 exact=pass
+columns=5 jobs=4 CPU=276.62/276.84/276.88 peer=132.71/132.98/133.04 exact=pass
+columns=5 jobs=10 CPU=619.79/619.94/621.71 peer=270.68/271.37/271.50 exact=pass

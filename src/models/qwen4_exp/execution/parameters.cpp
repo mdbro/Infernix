@@ -1,6 +1,7 @@
 #include "models/qwen4_exp/execution/parameters.h"
 
 #include "core/weight_view.h"
+#include "core/device.h"
 
 #include <array>
 #include <limits>
@@ -245,6 +246,74 @@ Parameters::Parameters(const Model& source) : model(source) {
     }
 }
 
-Parameters::~Parameters() = default;
+Parameters::Parameters(const Parameters& source, int source_device, std::uint32_t first, std::uint32_t end)
+    : model(source.model) {
+    CUDA_CHECK(cudaGetDevice(&mirror_device_));
+    if (first >= end || end > source.layers.size() || source_device == mirror_device_) {
+        throw std::invalid_argument("Qwen4Exp stage parameters: invalid range or device");
+    }
+    layers.resize(source.layers.size());
+    const auto copy = [&](const void* data, std::size_t bytes) -> void* {
+        PinnedHostBuffer host(bytes, true);
+        {
+            const ScopedDevice bind(source_device);
+            CUDA_CHECK(cudaMemcpy(host.data(), data, bytes, cudaMemcpyDeviceToHost));
+        }
+        mirrors_.emplace_back(bytes);
+        mirrors_.back().copy_from_host(host.data(), bytes);
+        return mirrors_.back().p;
+    };
+    const auto tensor = [&](Tensor& t) { if (t.data) { t.data = copy(t.data, t.bytes()); } };
+    const auto projection = [&](LinearParameters& p) {
+        auto& w = p.weight;
+        if (w.qtype == QType::BF16) { std::fprintf(stderr, "stage BF16 operand %d x %d\n", w.n, w.k); }
+        if (w.qtype != QType::Q8_G32_FP16 && w.qtype != QType::BF16) {
+            throw std::invalid_argument("Qwen4Exp stage requires Dense8 or BF16 dense operands");
+        }
+        const auto* old = static_cast<const std::byte*>(w.payload);
+        const auto* base = static_cast<const std::byte*>(copy(old, w.payload_bytes));
+        const auto rebase = [&](const void* data) -> const void* {
+            if (!data) { return nullptr; }
+            const auto offset = static_cast<const std::byte*>(data) - old;
+            if (offset < 0 || static_cast<std::size_t>(offset) >= w.payload_bytes) {
+                throw std::logic_error("Qwen4Exp stage: operand is outside its stored parent");
+            }
+            return base + offset;
+        };
+        w.qdata = rebase(w.qdata); w.qhigh = rebase(w.qhigh); w.scales = rebase(w.scales);
+        w.payload = base;
+    };
+    const auto hc = [&](HyperConnectionParameters& p) {
+        tensor(p.norm); projection(p.down); projection(p.up);
+    };
+    for (auto l = first; l < end; ++l) {
+        auto& b = layers[l];
+        b = source.layers[l];
+        if (b.ple) { throw std::invalid_argument("Qwen4Exp stage must start after the PLE layer"); }
+        hc(b.attn_hc); hc(b.mlp_hc);
+        if (auto* a = std::get_if<AttentionParameters>(&b.mixer)) {
+            projection(a->projection);
+            if (a->index_projection) { projection(*a->index_projection); }
+            projection(a->output);
+            tensor(a->query_norm); tensor(a->key_norm);
+            tensor(a->index_query_norm); tensor(a->index_key_norm);
+        } else {
+            auto& g = std::get<GdnParameters>(b.mixer);
+            projection(g.projection); projection(g.control); projection(g.output);
+            tensor(g.a_log); tensor(g.dt_bias); tensor(g.convolution); tensor(g.norm);
+        }
+        tensor(b.moe.router); tensor(b.moe.shared_score);
+        projection(b.moe.shared_gate_up); projection(b.moe.shared_down);
+        b.moe.device_scales = static_cast<const ops::offloaded_moe::ExpertScales*>(
+            copy(b.moe.device_scales, model.config().text.moe.experts * sizeof(ops::offloaded_moe::ExpertScales)));
+    }
+}
+
+Parameters::~Parameters() {
+    if (mirror_device_ >= 0) {
+        const ScopedDevice bind(mirror_device_);
+        mirrors_.clear();
+    }
+}
 
 } // namespace infernix::models::qwen4_exp::execution

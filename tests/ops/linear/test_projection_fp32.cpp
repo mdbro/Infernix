@@ -351,13 +351,15 @@ void bf16_tall_case(std::int32_t n, std::int32_t k, std::uint32_t seed) {
     cudaFree(dw);
 }
 
-int main() {
+int main(int argc, char** argv) {
     if (!cuda_available()) {
         std::cout << "SKIP: no usable CUDA device\n";
         return 77;
     }
     try {
         bf16_case({512, 1}, 2560, 11); // router rows and the shared-expert gate, as Qwen4Exp concatenates them
+        if (argc == 2 && std::string(argv[1]) == "--stage-only") { return g_failures ? 1 : 0; }
+        if (argc != 1) { return 2; }
         bf16_case({1000, 37}, 2560, 13);
         bf16_case({129}, 2560, 14);           // one segment
         bf16_case({7, 300, 1, 64}, 1024, 15); // four segments, one of a single row

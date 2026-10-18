@@ -313,6 +313,13 @@ struct EngineOptions {
     std::string thinking_budget_message;
     EnginePurpose purpose              = EnginePurpose::Generation;
     int device                         = 0;
+    // Flash-Next: optional secondary GPU holding a complementary W4A4 expert cache. Dense
+    // work, KV, recurrent state and MTP stay on device. -1 disables; 0 bytes sizes automatically.
+    int expert_device                  = -1;
+    std::size_t expert_device_cache_bytes = 0;
+    // Experimental contiguous decode stage [begin,end), four-layer aligned and after PLE.
+    // Zero end selects expert-only assistance. Requires one lane, no prefix reuse, int8/bf16 KV.
+    std::uint32_t layer_stage_begin = 0, layer_stage_end = 0;
     std::uint32_t max_context          = 2048; // Logical ceiling of one request or score window.
     // Startup-fixed runtime YaRN override, finite [1,4]; 1 preserves native RoPE.
     // Extends only the allowed ceiling, never max_context itself or artifact metadata.

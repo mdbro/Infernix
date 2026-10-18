@@ -1,0 +1,4 @@
+[1/4] Building CXX object tests/CMakeFiles/infernix_projection_fp32_test.dir/ops/linear/test_projection_fp32.cpp.o
+[2/4] Building CXX object tests/CMakeFiles/infernix_linear_bf16_a16_test.dir/ops/linear/test_bf16_a16.cpp.o
+[3/4] Linking CXX executable tests/infernix_projection_fp32_test
+[4/4] Linking CXX executable tests/infernix_linear_bf16_a16_test

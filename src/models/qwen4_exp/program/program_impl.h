@@ -39,6 +39,8 @@
 #include "models/qwen4_exp/program/vram_monitor.h"
 #include "ops/offloaded_sparse_moe/cpu/fetch_channel.h"
 #include "ops/offloaded_sparse_moe/cpu/miss_service.h"
+#include "models/qwen4_exp/program/peer_experts.h"
+#include "models/qwen4_exp/program/decode_stage.h"
 #include "infernix/ops/argmax.h"
 #include "infernix/ops/cast.h"
 #include "infernix/ops/gdn_replay.h"
@@ -842,6 +844,9 @@ public:
         const std::uint32_t cpu_workers = options_.cpu_expert_workers;
         const std::uint32_t cpu_jobs    = options_.cpu_expert_jobs;
         const std::uint32_t assist_jobs = options_.cpu_assist_jobs;
+        if (options_.expert_device >= 0 && (cpu_workers == 0 || cpu_jobs == 0)) {
+            throw std::invalid_argument("peer experts require an enabled CPU expert service");
+        }
         if (cpu_workers > 0 && cpu_jobs > 0) {
             // The team's rate sets the decode miss split (design §19.3.12).
             measure_cpu_rate(record_stride);
@@ -850,6 +855,26 @@ public:
             const int decode_columns = std::max(ops::offloaded_moe::kMaxCpuColumns, lanes * max_width_);
             const bool assist        = assist_jobs > 0 && decode_columns < kAssistMaxColumns;
             std::vector<ops::offloaded_moe::CpuMissService::Layer> service_layers;
+            if (options_.expert_device >= 0 && options_.layer_stage_end == 0) {
+                if (tier_ || parameters_.layers.front().moe.bank->activation != ops::offloaded_moe::ExpertActivation::kA4) {
+                    throw std::invalid_argument("peer experts require full host-resident W4A4 expert banks");
+                }
+                int devices = 0;
+                CUDA_CHECK(cudaGetDeviceCount(&devices));
+                if (options_.expert_device >= devices || options_.expert_device == device_.device) {
+                    throw std::invalid_argument("invalid secondary expert device");
+                }
+                std::vector<const std::uint8_t*> banks;
+                for (const auto& layer : parameters_.layers) {
+                    banks.push_back(reinterpret_cast<const std::uint8_t*>(layer.moe.bank->planes.records));
+                }
+                peer_experts_ = std::make_unique<PeerExperts>(options_.expert_device, options_.expert_device_cache_bytes,
+                                                              c_, std::move(banks), record_stride);
+                residency_->set_peer_ownership(peer_experts_->ownership());
+                diagnostic("secondary expert device " + std::to_string(options_.expert_device) + ": " +
+                           std::to_string(peer_experts_->frames()) + " complementary frames, " +
+                           std::to_string(peer_experts_->device_bytes() >> 20) + " MiB");
+            }
             for (const auto& layer : parameters_.layers) {
                 service_layers.push_back({.records       = reinterpret_cast<const std::uint8_t*>(layer.moe.bank->planes.records),
                                           .record_stride = layer.moe.bank->planes.record_stride,
@@ -866,7 +891,12 @@ public:
                     .wide_jobs   = assist ? static_cast<int>(std::min<std::uint32_t>(assist_jobs, ops::offloaded_moe::kMaxCpuJobs)) : 0,
                     .cpus        = {},
                     .activation  = parameters_.layers.front().moe.bank->activation,
-                    .records     = tier_.get()}); // tier mode: SSD-only jobs read through the tier
+                    .records     = tier_.get(),
+                    .peer        = peer_experts_ ? peer_experts_->executor() : nullptr,
+                    .peer_frames = peer_experts_ ? peer_experts_->primary_table() : nullptr,
+                    .experts_per_layer = static_cast<int>(c_.moe.experts),
+                    .verify_peer_results = std::getenv("INFERNIX_VERIFY_PEER_EXPERTS") != nullptr,
+                    .portable_channel = options_.layer_stage_end != 0});
             for (std::uint32_t l = 0; l < c_.num_hidden_layers; ++l) {
                 experts.cpu.push_back(cpu_service_->channel(static_cast<int>(l)));
             }
@@ -930,6 +960,19 @@ public:
                                 .mtp_draft_tokens   = static_cast<std::uint32_t>(mtp_k_),
                                 .ngram_draft_tokens = options_.ngram_draft_tokens,
                                 .prefill_chunk      = static_cast<std::uint32_t>(chunk_)});
+        }
+        if (options_.layer_stage_end != 0) {
+            if (options_.prefix_cache || options_.max_concurrency != 1 || tier_ || c_.moe.a16_experts) {
+                throw std::invalid_argument("decode stage requires one lane, host W4A4 experts and no prefix cache");
+            }
+            stage_ = std::make_unique<DecodeStage>(parameters_, device_, DecodeStage::Options{
+                .device = options_.expert_device, .first = options_.layer_stage_begin, .end = options_.layer_stage_end,
+                .max_width = max_width_, .max_context = dim(options_.max_context), .storage = options_.kv_cache,
+                .expert_bytes = options_.expert_device_cache_bytes}, state, kv, experts);
+            residency_->set_peer_ownership(stage_->ownership());
+            diagnostic("secondary decode stage [" + std::to_string(stage_->first()) + "," +
+                std::to_string(stage_->end()) + "): " + std::to_string(stage_->expert_frames()) +
+                " expert frames; state, KV, scratch and frames " + std::to_string(stage_->device_bytes() >> 20) + " MiB");
         }
         forward_ = std::make_unique<execution::Forward>(parameters_, device_, *work_, std::move(state), std::move(kv),
                                                         std::move(experts), dim(options_.max_context));
@@ -1593,7 +1636,7 @@ public:
                                                     static_cast<std::uint64_t>(width));
             trace_round(RouteTraceKind::PrefillChunk, 1, width, static_cast<std::uint32_t>(width), promotions,
                         static_cast<std::uint32_t>(begin));
-            residency_->after_round(device_.stream, width, promotions);
+            settle_experts(width, promotions);
             apply_vram_target(false);
         }
 
@@ -1619,10 +1662,11 @@ public:
             }
             trace_round(RouteTraceKind::PrefillChunk, 1, width, static_cast<std::uint32_t>(width), promotions,
                         static_cast<std::uint32_t>(begin));
-            residency_->after_round(device_.stream, width, promotions);
+            settle_experts(width, promotions);
             apply_vram_target(false);
             lane.replay = false;
             lane.phase  = Phase::Decode;
+            if (stage_) { stage_->prepare(static_cast<int>(lane.state_tokens)); }
             out.timing.submit_host_ns = elapsed_ns(start);
             lane.prefill_ns += out.timing.submit_host_ns;
             return out;
@@ -1637,10 +1681,11 @@ public:
                                                         static_cast<std::uint64_t>(width));
                 trace_round(RouteTraceKind::PrefillChunk, 1, width, static_cast<std::uint32_t>(width), promotions,
                             static_cast<std::uint32_t>(begin));
-                residency_->after_round(device_.stream, width, promotions);
+                settle_experts(width, promotions);
                 apply_vram_target(false);
             }
             const SequenceHandle rows[] = {handle(index)};
+            if (stage_) { stage_->prepare(static_cast<int>(lane.state_tokens)); }
             out.timing.submit_host_ns = elapsed_ns(start);
             lane.prefill_ns += out.timing.submit_host_ns;
             out.pending.emplace(ContractAccess::make_pending(this, ++next_transaction_, rows,
@@ -1822,7 +1867,7 @@ public:
             check_expert_error();
             trace_round(RouteTraceKind::ForcedTokens, 1, static_cast<std::int32_t>(stride), stride,
                         kDecodePromotionsPerLayer, static_cast<std::uint32_t>(begin));
-            residency_->after_round(device_.stream, static_cast<std::int32_t>(stride), kDecodePromotionsPerLayer);
+            settle_experts(static_cast<std::int32_t>(stride), kDecodePromotionsPerLayer);
             apply_vram_target(false);
             lane.state_tokens += stride;
         }
@@ -2111,11 +2156,21 @@ private:
                                                                        static_cast<std::size_t>(deferred_.columns))
                                        : std::span<const std::uint8_t>{});
         }
-        residency_->after_round(device_.stream, deferred_.columns, budget,
+        settle_experts(deferred_.columns, budget,
                                 deferred_.live ? std::span<const std::uint8_t>(live_.data(),
                                                                                static_cast<std::size_t>(deferred_.columns))
                                                : std::span<const std::uint8_t>{});
         apply_vram_target(false);
+    }
+
+    void settle_experts(std::int32_t columns, std::size_t budget,
+                         std::span<const std::uint8_t> live = {}) {
+        residency_->after_round(device_.stream, columns, budget, live);
+        if (peer_experts_) {
+            peer_experts_->after_round(residency_->route_host(), residency_->route_stride(), columns,
+                                       *residency_, live);
+        }
+        if (stage_) { stage_->settle(residency_->route_host(), residency_->route_stride(), columns, live); }
     }
 
     // ---------------------------------------------------------------- VRAM monitor (design §19.3.7)
@@ -2448,6 +2503,12 @@ private:
                           s.routed ? 100.0 * static_cast<double>(s.hits) / static_cast<double>(s.routed) : 0.0,
                           free_vram >> 20);
             diagnostic(text, DiagnosticLevel::Debug);
+            if (peer_experts_ && cpu_service_) {
+                diagnostic("secondary experts since start: " + std::to_string(cpu_service_->peer_experts()) +
+                           " jobs (" + std::to_string(cpu_service_->verified_peer_experts()) + " CPU-verified), " +
+                           std::to_string(peer_experts_->promotions()) + " asynchronous promotions, " +
+                           std::to_string(peer_experts_->assigned_frames()) + " assigned frames", DiagnosticLevel::Debug);
+            }
             if (tier_) {
                 // The tier's counters as of the last round boundary.
                 const auto& t = tier_->stats();
@@ -2672,6 +2733,7 @@ private:
     // Zeroes a slot's recurrent state, PLE convolution history, QSA tails (and exact-window tags) and
     // penalty counts.
     void reset_slot(std::uint32_t slot) {
+        if (stage_) { stage_->invalidate(); }
         const cudaStream_t s = device_.stream;
         for (std::uint32_t l = 0; l < c_.gdn_layers; ++l) {
             Tensor conv      = gdn_->conv_slot(l, static_cast<std::int32_t>(slot));
@@ -2862,10 +2924,14 @@ private:
     void run(std::int32_t batch, std::int32_t width, std::int32_t logit_columns,
              const execution::MtpChunk* chunk = nullptr, const execution::VisionInput* vision = nullptr,
              bool streamed = false) {
+        if (stage_ && stage_->active()) {
+            stage_->restore_primary(*reinterpret_cast<const std::int32_t*>(host_io() + io_layout_.positions));
+        }
         const cudaStream_t s = device_.stream;
         CUDA_CHECK(cudaMemcpyAsync(io_device_.p, io_host_.data(), io_layout_.bytes, cudaMemcpyHostToDevice, s));
         if (cpu_service_) { cpu_service_->wake(); } // its first request comes within this call
         residency_->before_round(s);
+        if (peer_experts_) { peer_experts_->before_round(s, residency_->host_table()); }
         // The ring's copies queue on the copy engine behind the io upload above. A call the CPU can
         // share (design §19.3.12) gates the stream on each layer's routing.
         split_call_ = streamed && split_policy_ && batch * width <= split_columns();
@@ -3056,10 +3122,12 @@ private:
     // first round of a size runs eagerly (it also performs the Ops' one-time setup); the next is
     // captured and later rounds replay it.
     void run_decode(std::int32_t batch) {
+        if (stage_) { stage_->prepare(*reinterpret_cast<const std::int32_t*>(host_io() + io_layout_.positions)); }
         const cudaStream_t s = device_.stream;
         upload_pinned(io_device_.p, io_host_.data(), io_layout_.ngram, s);
         if (cpu_service_) { cpu_service_->wake(); } // its first request comes within this round
         residency_->before_round(s, /*landing=*/true, /*walking=*/walk_.active);
+        if (peer_experts_) { peer_experts_->before_round(s, residency_->host_table()); }
         const execution::NgramRowGate gate = row_gate();
         replay(graphs_[static_cast<std::size_t>(batch - 1)],
                [&] { forward_call(batch, 1, batch, nullptr, nullptr, nullptr, &gate); });
@@ -3148,7 +3216,18 @@ private:
         const std::int32_t cols = batch * width;
         if (mtp_ && chunk == nullptr) { fb.residual_out = Tensor(mtp_residuals_.p, DType::BF16, {width_, cols}); }
         Tensor logits(logits32_.p, DType::FP32, {vocab_, logit_columns});
-        forward_->run(fb, logits);
+        if (stage_ && stage_->active() && chunk == nullptr) {
+            forward_->begin_call(fb, &logits);
+            Tensor residual = work_->alloc(DType::BF16, {width_, cols});
+            forward_->embed(fb, residual);
+            for (std::uint32_t l = 0; l < c_.num_hidden_layers;) {
+                if (l == stage_->first()) { stage_->run(fb, residual); l = stage_->end(); }
+                else { forward_->layer(l++, fb, residual); }
+            }
+            forward_->finish(fb, residual, &logits);
+        } else {
+            forward_->run(fb, logits);
+        }
     }
 
     // A call's inputs as the Forward reads them from a staged io image at `base` (the io, or one
@@ -3179,7 +3258,7 @@ private:
         records_ = GdnReplayRecords(DeviceSpan{records_backing_.p, records_backing_.bytes}, plan_.records);
         allocate(ple_records_, plan_.ple_records, allocated);
         allocate(qsa_records_, plan_.qsa_records, allocated);
-        folds_.resize(static_cast<std::size_t>(max_width_) + 1);
+        folds_.resize((static_cast<std::size_t>(max_width_) + 1) * 2);
         verify_graphs_.resize(static_cast<std::size_t>(lanes) * max_width_);
         const std::size_t cells = static_cast<std::size_t>(lanes) * max_width_;
         spec_layout_ = plan_.spec;
@@ -3201,9 +3280,21 @@ private:
         return v;
     }
 
-    const ops::GdnReplayFoldPlan& fold(std::int32_t width) {
-        auto& plan = folds_.at(static_cast<std::size_t>(width));
-        if (!plan) { plan.emplace(records_.narrowed(width), gdn_->all_layers_view()); }
+    const ops::GdnReplayFoldPlan& fold(std::int32_t width, bool suffix = false) {
+        auto& plan = folds_.at(static_cast<std::size_t>(width) + (suffix ? max_width_ + 1 : 0));
+        if (!plan) {
+            auto records = records_.narrowed(width);
+            auto states = gdn_->all_layers_view();
+            if (stage_) {
+                const auto first = suffix ? stage_->end_gdn() : 0;
+                const auto count = suffix ? c_.gdn_layers - first : stage_->first_gdn();
+                records = records.layer_range(dim(first), dim(count));
+                states.conv_layer0.data = static_cast<std::byte*>(states.conv_layer0.data) + first * states.conv_layer_stride_bytes;
+                states.recurrent_layer0.data = static_cast<std::byte*>(states.recurrent_layer0.data) + first * states.recurrent_layer_stride_bytes;
+                states.spec.layers = count;
+            }
+            plan.emplace(records, states);
+        }
         return *plan;
     }
 
@@ -3220,6 +3311,7 @@ private:
     PendingBatch verify(std::span<const SequenceHandle> sequences, std::span<const std::uint32_t> lanes,
                         std::span<const std::int32_t> positions, std::int32_t width,
                         std::span<const std::int32_t> staged, Clock::time_point start) {
+        if (stage_) { stage_->prepare(positions[0]); }
         const cudaStream_t s = device_.stream;
         const auto batch     = static_cast<std::int32_t>(lanes.size());
         const std::int32_t W = width, K = width - 1;
@@ -3262,6 +3354,7 @@ private:
         upload_pinned(spec_device_.p, spec_host_.data(), 4ULL * spec_layout_.licensed, s);
         if (cpu_service_) { cpu_service_->wake(); } // its first request comes within this round
         residency_->before_round(s, /*landing=*/true, /*walking=*/walk_.active);
+        if (peer_experts_) { peer_experts_->before_round(s, residency_->host_table()); }
         const execution::NgramRowGate gate = row_gate();
         replay(graph, [&] {
             const execution::ForwardVerify view = verify_view(batch, W);
@@ -3415,14 +3508,32 @@ private:
         }
         upload_pinned(spec_device(spec_layout_.commit), commit, 4ULL * batch, s);
         fold(W).execute(std::span<const ops::GdnReplayFoldRow>(fold_rows.data(), static_cast<std::size_t>(batch)), s);
+        if (stage_) {
+            if (stage_->end_gdn() < c_.gdn_layers) {
+                fold(W, true).execute(std::span<const ops::GdnReplayFoldRow>(fold_rows.data(), static_cast<std::size_t>(batch)), s);
+            }
+            stage_->commit(W, std::span<const ops::GdnReplayFoldRow>(fold_rows.data(), static_cast<std::size_t>(batch)));
+        }
         auto* io = static_cast<std::byte*>(io_device_.p);
         const Tensor commit_columns(spec_device(spec_layout_.commit), DType::I32, {batch});
         const Tensor slots(io + io_layout_.slots, DType::I32, {batch});
         const Tensor positions(io + io_layout_.positions, DType::I32, {W, batch});
         const auto layers = dim(c_.attention_layers);
         Tensor tails(tails_backing_.p, DType::BF16, {di_, r_ - 1, dim(options_.max_concurrency), layers});
-        ops::qsa_commit_tails(Tensor(qsa_records_.p, DType::BF16, {di_, W, batch, layers}), positions, commit_columns,
-                              tails, slots, execution::qsa_geometry(c_), s);
+        const Tensor keys(qsa_records_.p, DType::BF16, {di_, W, batch, layers});
+        if (stage_) {
+            const int begin = dim(stage_->first() / 4), end = dim(stage_->end() / 4);
+            if (begin > 0) {
+                auto part = tails.slice(3, 0, begin);
+                ops::qsa_commit_tails(keys.slice(3, 0, begin), positions, commit_columns, part, slots, execution::qsa_geometry(c_), s);
+            }
+            if (end < layers) {
+                auto part = tails.slice(3, end, layers - end);
+                ops::qsa_commit_tails(keys.slice(3, end, layers - end), positions, commit_columns, part, slots, execution::qsa_geometry(c_), s);
+            }
+        } else {
+            ops::qsa_commit_tails(keys, positions, commit_columns, tails, slots, execution::qsa_geometry(c_), s);
+        }
         Tensor ple_states(ple_backing_.p, DType::BF16, {width_, span_, dim(options_.max_concurrency)});
         ops::ple_conv_commit(Tensor(ple_records_.p, DType::BF16, {width_, W, batch}), commit_columns, ple_states,
                              slots, s);
@@ -4245,6 +4356,8 @@ private:
     void walk_enqueue(std::uint32_t to_layer);
     void walk_abandon() noexcept;
     std::unique_ptr<RouteTrace> trace_;
+    std::unique_ptr<PeerExperts> peer_experts_;
+    std::unique_ptr<DecodeStage> stage_;
     std::unique_ptr<ops::offloaded_moe::CpuMissService> cpu_service_;
 
     // ---- prefill CPU split (design §19.3.12) ----

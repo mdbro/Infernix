@@ -2,6 +2,9 @@
 
 Infernix builds from its source tree with CMake 3.28+ and C++/CUDA 20.
 The supported architecture is `sm_120a`; CUDA 13.1 is the validated development toolkit.
+This fork's [experimental multi-GPU work](multi-gpu.md) additionally compiles Core and an explicit
+subset of Flash-Next expert/stage Ops for `sm_86`; it does not provide general Ampere model support.
+Its saved measurements used CUDA 13.4, and the latest combined source awaits build verification.
 Product commands and prerequisites are in the
 [README](../../README.md#quick-start-windows); test and measurement workflows live in
 [tests](../../tests/README.md) and [benchmarks](../../bench/README.md).
@@ -120,8 +123,16 @@ the static archive build. Keep this device-link boundary explicit.
 `infernix_nvfp4_non_rdc` disables separable compilation and device-symbol resolution. It contains
 the warp-specialized Linear, LinearSwiGLU and causal-attention NVFP4 sources that depend on
 `setmaxnreg` register transfer. Their owning family manifests register these sources into the
-non-RDC target; host launchers connect them to the normal Ops. All three CUDA archive targets
+non-RDC target; host launchers connect them to the normal Ops. These CUDA archive targets
 retain `-lineinfo`.
+
+For the experimental secondary device, `infernix_core` targets `86;120a`.
+`infernix_portable_experts` is a separate non-RDC archive for the canonical narrow expert kernel.
+[`src/ops/ampere_sources.cmake`](../../src/ops/ampere_sources.cmake) moves a finite list of stage
+translation units from the main Ops source set into the `infernix_ampere_ops` non-RDC object target
+at `86;120a`, then includes those objects in Ops. Blackwell-only routes remain in their original
+targets. This changes shared 5090 code generation too; the latest stage additions still require
+link completion and numerical/regression checks on both GPUs.
 
 Source-list maintenance must preserve language, architecture, RDC mode, device-link ownership
 and numerical compiler options. Splitting a manifest does not reduce kernel instantiation work

@@ -9,11 +9,20 @@ contract.
 
 ## 1. Product execution model
 
-The Generation Engine uses one GPU, one resident model and a `max_concurrency=1..8` fixed at startup.
+The Generation Engine normally uses one GPU, one resident model and a `max_concurrency=1..8` fixed at startup.
 A bounded wait queue is ordered by submission; resident requests acquire resources incrementally per
 finite execution unit and can be paused and resumed under resource pressure.
 Each round, the decode-ready requests holding an execution permit form one compact batch, and prefill
 and Replay chunks are interleaved.
+
+This fork also contains the explicitly scoped [Flash-Next multi-GPU experiment](multi-gpu.md).
+Its expert-only mode keeps dense work, KV and recurrent state on the primary GPU and serves
+selected misses from a complementary secondary cache alongside CPU work. The unfinished stage
+mode owns selected layers' state and workspace on the secondary, with one lane and prefix reuse
+disabled. Core owns transfer/event primitives, Ops own expert mathematics, and the Flash-Next
+Program owns placement, secondary allocations and finite call composition. Runtime still owns
+scheduling and publication. Stage commit/restore integration and the latest shared-source changes
+are unqualified; the linked development record is the authority for current limits and run prerequisites.
 
 Text, Vision, prefix reuse, MTP, DFlash/DFlash2, the CLI and HTTP serving all go through the public
 `infernix::Engine`. A speculative backend is an execution path internal to the Program and shares request

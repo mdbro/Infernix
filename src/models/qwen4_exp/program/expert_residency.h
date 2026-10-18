@@ -147,6 +147,12 @@ public:
     [[nodiscard]] const std::int32_t* host_table() const noexcept {
         return static_cast<const std::int32_t*>(table_host_.data());
     }
+    // Assignment includes queued/in-flight admissions, not just published device hits. The
+    // complementary cache must exclude those too, or both devices copy the same cold expert.
+    [[nodiscard]] bool assigned(std::uint32_t key) const { return controller_ && controller_->policy().resident(key); }
+    // Stable host [layers][experts] flags owned by the Program's peer cache. Updated only at
+    // quiescent round boundaries; primary admissions and landings respect secondary ownership.
+    void set_peer_ownership(const std::uint8_t* owned) { peer_owned_ = owned; }
     [[nodiscard]] std::int32_t* route_log() noexcept { return static_cast<std::int32_t*>(route_device_.p); }
     [[nodiscard]] std::size_t route_stride() const noexcept { return route_stride_; }
     // The last downloaded route log (valid once its round has completed), as after_round reads it.
@@ -232,6 +238,7 @@ private:
     bool landing_uploaded_           = false; // the device landing table holds frames
 
     std::unique_ptr<expert_cache::CacheController> controller_;
+    const std::uint8_t* peer_owned_ = nullptr;
     std::vector<expert_cache::CacheController::Command> commands_;
     std::vector<std::uint32_t> move_to_, move_from_; // a lend's relocations: destination and source frames
     std::vector<std::uint32_t> group_;

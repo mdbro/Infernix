@@ -62,6 +62,8 @@ infernix_add_op_bench(infernix_prepare_masked_block_bench
 infernix_add_op_bench(infernix_sampling_select_bench SOURCES "${CMAKE_CURRENT_LIST_DIR}/sampling_select_bench.cu")
 infernix_add_op_bench(infernix_sparse_moe_bench SOURCES "${CMAKE_CURRENT_LIST_DIR}/sparse_moe_bench.cu")
 infernix_add_op_bench(infernix_offloaded_moe_wide_bench SOURCES "${CMAKE_CURRENT_LIST_DIR}/offloaded_moe_wide_bench.cu")
+infernix_add_op_bench(infernix_peer_experts_bench SOURCES "${CMAKE_CURRENT_LIST_DIR}/peer_experts_bench.cpp")
+target_include_directories(infernix_peer_experts_bench PRIVATE "${PROJECT_SOURCE_DIR}/tests")
 infernix_add_op_bench(infernix_resident_moe_bench SOURCES "${CMAKE_CURRENT_LIST_DIR}/resident_moe_bench.cu")
 infernix_add_op_bench(infernix_hyper_connection_bench SOURCES "${CMAKE_CURRENT_LIST_DIR}/hyper_connection_bench.cu")
 infernix_add_op_bench(infernix_linear_pair_bench SOURCES "${CMAKE_CURRENT_LIST_DIR}/linear_pair_bench.cu")

@@ -24,6 +24,8 @@
 
 namespace infernix::ops::offloaded_moe {
 
+class PeerExpertExecutor;
+
 class CpuMissService {
 public:
     struct Layer {
@@ -48,6 +50,13 @@ public:
         // heartbeat word changing while it waits for a record and as its team completes work items,
         // so the device waits as long as the request makes progress.
         RecordProvider* records = nullptr;
+        PeerExpertExecutor* peer = nullptr; // borrowed; outlives this service
+        const std::int32_t* peer_frames = nullptr; // primary device [layers][experts]
+        int experts_per_layer = 0;
+        // Qualification only: compare every completed peer output with the canonical CPU Op.
+        // This duplicates compute and is never a performance measurement mode.
+        bool verify_peer_results = false;
+        bool portable_channel = false; // one sequential layer pipeline on multiple devices
     };
 
     CpuMissService(std::vector<Layer> layers, Options options);
@@ -57,7 +66,9 @@ public:
 
     [[nodiscard]] MoeCpuChannel channel(int layer) const;
     [[nodiscard]] std::uint64_t served_requests() const noexcept { return served_.load(std::memory_order_relaxed); }
+    [[nodiscard]] std::uint64_t verified_peer_experts() const noexcept { return verified_peer_.load(std::memory_order_relaxed); }
     [[nodiscard]] std::uint64_t served_experts() const noexcept { return experts_.load(std::memory_order_relaxed); }
+    [[nodiscard]] std::uint64_t peer_experts() const noexcept { return peer_experts_.load(std::memory_order_relaxed); }
     // Why the service thread stopped serving; empty while it serves. The device's wait for an
     // answer then times out (kErrorHostSilent) on every later call, so the caller treats a failed
     // service as fatal and reports this cause.
@@ -88,6 +99,8 @@ private:
     void* wake_event_ = nullptr;             // Windows: auto-reset event wake() signals
     void* idle_timer_ = nullptr;             // Windows: the idle wait's high-resolution timer
     std::atomic<std::uint64_t> served_{0}, experts_{0};
+    std::atomic<std::uint64_t> peer_experts_{0};
+    std::atomic<std::uint64_t> verified_peer_{0};
     mutable std::mutex failure_mutex_;
     std::string failure_;
     std::thread thread_;

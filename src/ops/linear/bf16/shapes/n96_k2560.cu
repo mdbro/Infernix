@@ -21,6 +21,10 @@ using S5 = Bf16ScheduleInstance<
     Bf16A16MmaSchedule<32, 32, 256, 16, 8, 3, 1, Cache::cg, Cache::cg,
                        Bf16MmaFragmentPipeline::PingPong, Bf16MmaRaster::TokenFast>,
     2560>;
+// These narrow instantiations also carry an Ampere image. Keep their host registration distinct
+// from equal schedules instantiated by Blackwell-only shapes in other translation units.
+struct DecodeOne : S0 {};
+struct DecodeMany : S2 {};
 Bf16Launch ninfer_route(std::int32_t tokens) {
     if (tokens <= 1) return launch_bf16_gemv<S0>;
     if (tokens <= 4) return launch_bf16_simt<S1>;
@@ -38,16 +42,20 @@ Bf16Launch ninfer_route(std::int32_t tokens) {
 // seams at the last measured T).
 Bf16Launch select_bf16_n96_k2560(std::int32_t tokens) {
     // NInfer's T = 1 route accumulates a column like its T = 8 route (checked bit for bit): 3.20 us vs 4.74.
-    if (tokens == 1) return ninfer_route(1);
-    if (tokens <= 8) return ninfer_route(8); // decode 33.0 us vs skinny 50.9 us over T = 1..8
+    if (tokens == 1) return launch_bf16_gemv<DecodeOne>;
+    if (tokens <= 8) return launch_bf16_simt<DecodeMany>; // same schedule at every verification width
     if (tokens <= 384) return ninfer_route(tokens);
     if (tokens <= 512) return launch_bf16_sliced_k_mma<Bf16A16SlicedR32T16W4>; // sliced_r32t16w4
     if (tokens <= 768) return launch_bf16_mma<Bf16A16MmaR32T32K256S3>; // mma_r32t32k256s3
     if (tokens <= 1024) return ninfer_route(tokens);
     if (tokens <= 1536) return launch_bf16_mma<Bf16A16MmaR32T32K128S3>; // mma_r32t32k128s3
+#if !defined(__CUDA_ARCH__) || __CUDA_ARCH__ >= 900
     if (tokens <= 2048) return launch_bf16_tma_mma<Bf16A16TmaTailMmaSchedule<64, 32, 32, 16, 3>>; // tail_r64t32s3
     if (tokens <= 3072) return launch_bf16_mma<Bf16A16MmaR32T32K128S3>; // mma_r32t32k128s3
     if (tokens <= 4096) return launch_bf16_tma_mma<Bf16A16TmaTailMmaSchedule<64, 64, 32, 32, 3>>; // tail_r64t64s3
     return launch_bf16_tma_mma<Bf16A16TmaTailMmaSchedule<64, 128, 32, 32, 2, 1, Bf16MmaRaster::RowFast>>; // tail_r64t128s2_rows
+#else
+    return nullptr; // Ampere stages only execute the qualified narrow routes above.
+#endif
 }
 } // namespace infernix::ops::detail

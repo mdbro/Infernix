@@ -6,6 +6,13 @@ implementation selection behind those contracts. Model benchmarks measure Progra
 composition. Correctness lives in the affected test suites; development rules are in
 [`../docs/maintainer/op-development.md`](../docs/maintainer/op-development.md).
 
+The [Flash-Next multi-GPU development record](../docs/maintainer/multi-gpu.md) owns the experimental
+NVIDIA NVFP4 Dense8 comparison on a 5090 plus 3090. `infernix_peer_experts_bench` measures the
+CPU/peer service; `tools/bench/run_flash_next_multi_gpu.py` measures real prompts through HTTP.
+The product benchmark also accepts `--expert-device`, `--expert-device-cache-mib`,
+`--layer-stage-begin` and `--layer-stage-end`. Helper service timing does not qualify whole-model
+speed or quality, and staging must not be rerun before the recorded prerequisites pass.
+
 The [Serve TTFT campaign](../tools/bench/ttft/README.md) measures public-HTTP latency, streaming gaps,
 prefix reuse and preemption. Its frozen request corpus is documented under
 [`fixtures/ttft/`](fixtures/ttft/README.md). That client does not call the benchmark executables or

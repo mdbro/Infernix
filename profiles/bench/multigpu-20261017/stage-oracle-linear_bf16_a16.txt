@@ -1,0 +1,1 @@
+/home/mdwbr/Infernix/src/ops/linear/bf16/bf16_template_launch.cuh:64: CUDA_CHECK(cudaGetLastError()) failed: cudaErrorSymbolNotFound: named symbol not found

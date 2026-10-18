@@ -1,0 +1,329 @@
+[0/1] Re-running CMake...
+-- Configuring done (7.2s)
+-- Generating done (0.2s)
+-- Build files have been written to: /home/mdwbr/Infernix/build
+[1/72] Building CUDA object src/ops/CMakeFiles/infernix_ops.dir/gdn_input_proj/q8/q8_gdn_input_gemm_mma.cu.o
+[2/72] Building CUDA object src/ops/CMakeFiles/infernix_ops.dir/linear_add/q8/q8_linear_add_gemm_grouped.cu.o
+[3/72] Building CUDA object src/ops/CMakeFiles/infernix_ops.dir/linear_pair/q8/q8_pair_gemm_mma.cu.o
+[4/72] Building CUDA object src/ops/CMakeFiles/infernix_ops.dir/context_kv_materialize/materialize.cu.o
+[5/72] Building CUDA object src/ops/CMakeFiles/infernix_ops.dir/linear/q8/q8_sliced_k_mma.cu.o
+[6/72] Building CXX object src/ops/CMakeFiles/infernix_ops.dir/offloaded_sparse_moe/cpu/miss_service.cpp.o
+[7/72] Building CUDA object src/ops/CMakeFiles/infernix_ops.dir/linear/q8/shapes/n248320_k5120.cu.o
+[8/72] Building CUDA object src/ops/CMakeFiles/infernix_ops.dir/linear_topk/q8.cu.o
+[9/72] Building CUDA object src/ops/CMakeFiles/infernix_ops.dir/linear_topk/q8_m64.cu.o
+[10/72] Building CUDA object src/ops/CMakeFiles/infernix_ops.dir/linear/q8/shapes/n2048_k4096.cu.o
+[11/72] Building CUDA object src/ops/CMakeFiles/infernix_ops.dir/attn_input_proj/q8/q8_attn_input_gemm_mma.cu.o
+[12/72] Building CUDA object src/ops/CMakeFiles/infernix_ops.dir/linear_swiglu/q8/q8_dflash2_linear_swiglu.cu.o
+[13/72] Building CUDA object src/ops/CMakeFiles/infernix_ops.dir/linear/q8/q8_mma.cu.o
+[14/72] Building CUDA object src/ops/CMakeFiles/infernix_ampere_ops.dir/hyper_connection/hyper_connection_mix_fused.cu.o
+[15/72] Building CUDA object src/ops/CMakeFiles/infernix_ops.dir/linear/q8/shapes/n12288_k2560.cu.o
+[16/72] Building CUDA object src/ops/CMakeFiles/infernix_ops.dir/linear/q8/shapes/n6144_k2560.cu.o
+[17/72] Building CUDA object src/ops/CMakeFiles/infernix_ops.dir/linear/q8/shapes/n5120_k10240.cu.o
+[18/72] Building CUDA object src/ops/CMakeFiles/infernix_ampere_ops.dir/linear/q8/shapes/n2560_k6144.cu.o
+[19/72] Building CUDA object src/ops/CMakeFiles/infernix_ops.dir/linear/q8/shapes/n2048_k16384.cu.o
+[20/72] Building CUDA object src/ops/CMakeFiles/infernix_ampere_ops.dir/linear/q8/shapes/n12800_k2560.cu.o
+[21/72] Building CUDA object src/ops/CMakeFiles/infernix_ampere_ops.dir/linear/q8/shapes/n13952_k2560.cu.o
+[22/72] Building CUDA object src/ops/CMakeFiles/infernix_ops.dir/linear/q8/shapes/n5120_k25600.cu.o
+[23/72] Building CUDA object src/ops/CMakeFiles/infernix_ampere_ops.dir/linear/q8/shapes/n16384_k2560.cu.o
+[24/72] Building CUDA object src/ops/CMakeFiles/infernix_ops.dir/linear/q8/shapes/n10240_k2560.cu.o
+[25/72] Building CUDA object src/ops/CMakeFiles/infernix_ops.dir/linear_pair/q8/q8_pair_gemm_concat.cu.o
+[26/72] Building CUDA object src/ops/CMakeFiles/infernix_ampere_ops.dir/linear/bf16/shapes/n96_k2560.cu.o
+FAILED: src/ops/CMakeFiles/infernix_ampere_ops.dir/linear/bf16/shapes/n96_k2560.cu.o 
+/usr/local/cuda/bin/nvcc -forward-unknown-to-host-compiler  -I/home/mdwbr/Infernix/include -I/home/mdwbr/Infernix/src -isystem /usr/local/cuda/targets/x86_64-linux/include -O3 -DNDEBUG -std=c++20 "--generate-code=arch=compute_86,code=[compute_86,sm_86]" "--generate-code=arch=compute_120a,code=[compute_120a,sm_120a]" -lineinfo -MD -MT src/ops/CMakeFiles/infernix_ampere_ops.dir/linear/bf16/shapes/n96_k2560.cu.o -MF src/ops/CMakeFiles/infernix_ampere_ops.dir/linear/bf16/shapes/n96_k2560.cu.o.d -x cu -c /home/mdwbr/Infernix/src/ops/linear/bf16/shapes/n96_k2560.cu -o src/ops/CMakeFiles/infernix_ampere_ops.dir/linear/bf16/shapes/n96_k2560.cu.o
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 18710; error   : Feature '.op_restrict' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 18710; error   : Modifier '.mbarrier_init' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 18710; error   : Feature '.cluster scope' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 18777; error   : Feature 'mbarrier.try_wait.parity' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 18793; error   : Feature 'mbarrier.arrive.expect_tx' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 18805; error   : Feature 'cp.async.bulk.tensor' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 18805; error   : Feature '.tile' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 18805; error   : Feature '.mbarrier::complete_tx::bytes' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 18817; error   : Feature 'cp.async.bulk.tensor' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 18817; error   : Feature '.tile' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 18817; error   : Feature '.mbarrier::complete_tx::bytes' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 18840; error   : Feature 'mbarrier.try_wait.parity' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 18851; error   : Feature 'mbarrier.arrive.expect_tx' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 18860; error   : Feature 'cp.async.bulk.tensor' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 18860; error   : Feature '.tile' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 18860; error   : Feature '.mbarrier::complete_tx::bytes' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 18868; error   : Feature 'cp.async.bulk.tensor' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 18868; error   : Feature '.tile' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 18868; error   : Feature '.mbarrier::complete_tx::bytes' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 18891; error   : Feature 'mbarrier.try_wait.parity' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 18902; error   : Feature 'mbarrier.arrive.expect_tx' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 18911; error   : Feature 'cp.async.bulk.tensor' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 18911; error   : Feature '.tile' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 18911; error   : Feature '.mbarrier::complete_tx::bytes' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 18919; error   : Feature 'cp.async.bulk.tensor' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 18919; error   : Feature '.tile' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 18919; error   : Feature '.mbarrier::complete_tx::bytes' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 18942; error   : Feature 'mbarrier.try_wait.parity' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 18953; error   : Feature 'mbarrier.arrive.expect_tx' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 18962; error   : Feature 'cp.async.bulk.tensor' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 18962; error   : Feature '.tile' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 18962; error   : Feature '.mbarrier::complete_tx::bytes' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 18970; error   : Feature 'cp.async.bulk.tensor' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 18970; error   : Feature '.tile' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 18970; error   : Feature '.mbarrier::complete_tx::bytes' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 19011; error   : Feature 'mbarrier.try_wait.parity' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 19023; error   : Feature 'mbarrier.arrive.expect_tx' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 19032; error   : Feature 'cp.async.bulk.tensor' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 19032; error   : Feature '.tile' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 19032; error   : Feature '.mbarrier::complete_tx::bytes' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 19041; error   : Feature 'cp.async.bulk.tensor' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 19041; error   : Feature '.tile' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 19041; error   : Feature '.mbarrier::complete_tx::bytes' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 19314; error   : Feature 'mbarrier.try_wait.parity' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 19975; error   : Feature '.op_restrict' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 19975; error   : Modifier '.mbarrier_init' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 19975; error   : Feature '.cluster scope' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 20042; error   : Feature 'mbarrier.try_wait.parity' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 20058; error   : Feature 'mbarrier.arrive.expect_tx' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 20070; error   : Feature 'cp.async.bulk.tensor' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 20070; error   : Feature '.tile' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 20070; error   : Feature '.mbarrier::complete_tx::bytes' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 20082; error   : Feature 'cp.async.bulk.tensor' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 20082; error   : Feature '.tile' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 20082; error   : Feature '.mbarrier::complete_tx::bytes' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 20105; error   : Feature 'mbarrier.try_wait.parity' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 20116; error   : Feature 'mbarrier.arrive.expect_tx' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 20125; error   : Feature 'cp.async.bulk.tensor' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 20125; error   : Feature '.tile' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 20125; error   : Feature '.mbarrier::complete_tx::bytes' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 20133; error   : Feature 'cp.async.bulk.tensor' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 20133; error   : Feature '.tile' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 20133; error   : Feature '.mbarrier::complete_tx::bytes' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 20156; error   : Feature 'mbarrier.try_wait.parity' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 20167; error   : Feature 'mbarrier.arrive.expect_tx' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 20176; error   : Feature 'cp.async.bulk.tensor' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 20176; error   : Feature '.tile' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 20176; error   : Feature '.mbarrier::complete_tx::bytes' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 20184; error   : Feature 'cp.async.bulk.tensor' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 20184; error   : Feature '.tile' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 20184; error   : Feature '.mbarrier::complete_tx::bytes' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 20207; error   : Feature 'mbarrier.try_wait.parity' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 20218; error   : Feature 'mbarrier.arrive.expect_tx' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 20227; error   : Feature 'cp.async.bulk.tensor' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 20227; error   : Feature '.tile' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 20227; error   : Feature '.mbarrier::complete_tx::bytes' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 20235; error   : Feature 'cp.async.bulk.tensor' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 20235; error   : Feature '.tile' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 20235; error   : Feature '.mbarrier::complete_tx::bytes' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 20276; error   : Feature 'mbarrier.try_wait.parity' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 20288; error   : Feature 'mbarrier.arrive.expect_tx' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 20297; error   : Feature 'cp.async.bulk.tensor' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 20297; error   : Feature '.tile' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 20297; error   : Feature '.mbarrier::complete_tx::bytes' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 20306; error   : Feature 'cp.async.bulk.tensor' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 20306; error   : Feature '.tile' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 20306; error   : Feature '.mbarrier::complete_tx::bytes' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 20579; error   : Feature 'mbarrier.try_wait.parity' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 21304; error   : Feature '.op_restrict' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 21304; error   : Modifier '.mbarrier_init' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 21304; error   : Feature '.cluster scope' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 21371; error   : Feature 'mbarrier.try_wait.parity' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 21387; error   : Feature 'mbarrier.arrive.expect_tx' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 21399; error   : Feature 'cp.async.bulk.tensor' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 21399; error   : Feature '.tile' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 21399; error   : Feature '.mbarrier::complete_tx::bytes' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 21409; error   : Feature 'cp.async.bulk.tensor' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 21409; error   : Feature '.tile' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 21409; error   : Feature '.mbarrier::complete_tx::bytes' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 21432; error   : Feature 'mbarrier.try_wait.parity' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 21443; error   : Feature 'mbarrier.arrive.expect_tx' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 21452; error   : Feature 'cp.async.bulk.tensor' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 21452; error   : Feature '.tile' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 21452; error   : Feature '.mbarrier::complete_tx::bytes' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 21458; error   : Feature 'cp.async.bulk.tensor' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 21458; error   : Feature '.tile' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 21458; error   : Feature '.mbarrier::complete_tx::bytes' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 21481; error   : Feature 'mbarrier.try_wait.parity' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 21492; error   : Feature 'mbarrier.arrive.expect_tx' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 21501; error   : Feature 'cp.async.bulk.tensor' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 21501; error   : Feature '.tile' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 21501; error   : Feature '.mbarrier::complete_tx::bytes' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 21507; error   : Feature 'cp.async.bulk.tensor' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 21507; error   : Feature '.tile' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 21507; error   : Feature '.mbarrier::complete_tx::bytes' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 21530; error   : Feature 'mbarrier.try_wait.parity' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 21541; error   : Feature 'mbarrier.arrive.expect_tx' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 21550; error   : Feature 'cp.async.bulk.tensor' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 21550; error   : Feature '.tile' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 21550; error   : Feature '.mbarrier::complete_tx::bytes' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 21556; error   : Feature 'cp.async.bulk.tensor' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 21556; error   : Feature '.tile' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 21556; error   : Feature '.mbarrier::complete_tx::bytes' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 21606; error   : Feature 'mbarrier.try_wait.parity' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 21618; error   : Feature 'mbarrier.arrive.expect_tx' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 21624; error   : Feature 'cp.async.bulk.tensor' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 21624; error   : Feature '.tile' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 21624; error   : Feature '.mbarrier::complete_tx::bytes' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 21630; error   : Feature 'cp.async.bulk.tensor' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 21630; error   : Feature '.tile' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 21630; error   : Feature '.mbarrier::complete_tx::bytes' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 21994; error   : Feature 'mbarrier.try_wait.parity' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 23028; error   : Feature '.op_restrict' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 23028; error   : Modifier '.mbarrier_init' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 23028; error   : Feature '.cluster scope' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 23095; error   : Feature 'mbarrier.try_wait.parity' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 23111; error   : Feature 'mbarrier.arrive.expect_tx' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 23123; error   : Feature 'cp.async.bulk.tensor' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 23123; error   : Feature '.tile' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 23123; error   : Feature '.mbarrier::complete_tx::bytes' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 23133; error   : Feature 'cp.async.bulk.tensor' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 23133; error   : Feature '.tile' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 23133; error   : Feature '.mbarrier::complete_tx::bytes' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 23156; error   : Feature 'mbarrier.try_wait.parity' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 23167; error   : Feature 'mbarrier.arrive.expect_tx' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 23176; error   : Feature 'cp.async.bulk.tensor' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 23176; error   : Feature '.tile' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 23176; error   : Feature '.mbarrier::complete_tx::bytes' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 23182; error   : Feature 'cp.async.bulk.tensor' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 23182; error   : Feature '.tile' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 23182; error   : Feature '.mbarrier::complete_tx::bytes' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 23205; error   : Feature 'mbarrier.try_wait.parity' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 23216; error   : Feature 'mbarrier.arrive.expect_tx' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 23225; error   : Feature 'cp.async.bulk.tensor' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 23225; error   : Feature '.tile' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 23225; error   : Feature '.mbarrier::complete_tx::bytes' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 23231; error   : Feature 'cp.async.bulk.tensor' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 23231; error   : Feature '.tile' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 23231; error   : Feature '.mbarrier::complete_tx::bytes' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 23254; error   : Feature 'mbarrier.try_wait.parity' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 23265; error   : Feature 'mbarrier.arrive.expect_tx' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 23274; error   : Feature 'cp.async.bulk.tensor' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 23274; error   : Feature '.tile' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 23274; error   : Feature '.mbarrier::complete_tx::bytes' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 23280; error   : Feature 'cp.async.bulk.tensor' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 23280; error   : Feature '.tile' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 23280; error   : Feature '.mbarrier::complete_tx::bytes' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 23330; error   : Feature 'mbarrier.try_wait.parity' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 23342; error   : Feature 'mbarrier.arrive.expect_tx' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 23348; error   : Feature 'cp.async.bulk.tensor' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 23348; error   : Feature '.tile' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 23348; error   : Feature '.mbarrier::complete_tx::bytes' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 23354; error   : Feature 'cp.async.bulk.tensor' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 23354; error   : Feature '.tile' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 23354; error   : Feature '.mbarrier::complete_tx::bytes' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 23718; error   : Feature 'mbarrier.try_wait.parity' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 24895; error   : Feature '.op_restrict' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 24895; error   : Modifier '.mbarrier_init' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 24895; error   : Feature '.cluster scope' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 24948; error   : Feature 'mbarrier.try_wait.parity' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 24960; error   : Feature 'mbarrier.arrive.expect_tx' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 24967; error   : Feature 'cp.async.bulk.tensor' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 24967; error   : Feature '.tile' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 24967; error   : Feature '.mbarrier::complete_tx::bytes' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 24973; error   : Feature 'cp.async.bulk.tensor' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 24973; error   : Feature '.tile' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 24973; error   : Feature '.mbarrier::complete_tx::bytes' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 24981; error   : Feature 'mbarrier.try_wait.parity' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 24991; error   : Feature 'mbarrier.arrive.expect_tx' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 24998; error   : Feature 'cp.async.bulk.tensor' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 24998; error   : Feature '.tile' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 24998; error   : Feature '.mbarrier::complete_tx::bytes' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 25003; error   : Feature 'cp.async.bulk.tensor' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 25003; error   : Feature '.tile' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 25003; error   : Feature '.mbarrier::complete_tx::bytes' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 25010; error   : Feature 'mbarrier.try_wait.parity' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 25019; error   : Feature 'mbarrier.arrive.expect_tx' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 25025; error   : Feature 'cp.async.bulk.tensor' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 25025; error   : Feature '.tile' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 25025; error   : Feature '.mbarrier::complete_tx::bytes' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 25029; error   : Feature 'cp.async.bulk.tensor' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 25029; error   : Feature '.tile' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 25029; error   : Feature '.mbarrier::complete_tx::bytes' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 25036; error   : Feature 'mbarrier.try_wait.parity' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 25045; error   : Feature 'mbarrier.arrive.expect_tx' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 25051; error   : Feature 'cp.async.bulk.tensor' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 25051; error   : Feature '.tile' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 25051; error   : Feature '.mbarrier::complete_tx::bytes' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 25055; error   : Feature 'cp.async.bulk.tensor' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 25055; error   : Feature '.tile' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 25055; error   : Feature '.mbarrier::complete_tx::bytes' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 25092; error   : Feature 'mbarrier.try_wait.parity' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 25106; error   : Feature 'mbarrier.arrive.expect_tx' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 25116; error   : Feature 'cp.async.bulk.tensor' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 25116; error   : Feature '.tile' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 25116; error   : Feature '.mbarrier::complete_tx::bytes' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 25127; error   : Feature 'cp.async.bulk.tensor' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 25127; error   : Feature '.tile' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 25127; error   : Feature '.mbarrier::complete_tx::bytes' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 25410; error   : Feature 'mbarrier.try_wait.parity' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 26504; error   : Feature '.op_restrict' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 26504; error   : Modifier '.mbarrier_init' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 26504; error   : Feature '.cluster scope' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 26557; error   : Feature 'mbarrier.try_wait.parity' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 26569; error   : Feature 'mbarrier.arrive.expect_tx' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 26576; error   : Feature 'cp.async.bulk.tensor' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 26576; error   : Feature '.tile' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 26576; error   : Feature '.mbarrier::complete_tx::bytes' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 26582; error   : Feature 'cp.async.bulk.tensor' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 26582; error   : Feature '.tile' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 26582; error   : Feature '.mbarrier::complete_tx::bytes' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 26590; error   : Feature 'mbarrier.try_wait.parity' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 26600; error   : Feature 'mbarrier.arrive.expect_tx' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 26607; error   : Feature 'cp.async.bulk.tensor' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 26607; error   : Feature '.tile' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 26607; error   : Feature '.mbarrier::complete_tx::bytes' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 26612; error   : Feature 'cp.async.bulk.tensor' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 26612; error   : Feature '.tile' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 26612; error   : Feature '.mbarrier::complete_tx::bytes' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 26619; error   : Feature 'mbarrier.try_wait.parity' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 26628; error   : Feature 'mbarrier.arrive.expect_tx' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 26634; error   : Feature 'cp.async.bulk.tensor' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 26634; error   : Feature '.tile' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 26634; error   : Feature '.mbarrier::complete_tx::bytes' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 26638; error   : Feature 'cp.async.bulk.tensor' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 26638; error   : Feature '.tile' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 26638; error   : Feature '.mbarrier::complete_tx::bytes' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 26645; error   : Feature 'mbarrier.try_wait.parity' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 26654; error   : Feature 'mbarrier.arrive.expect_tx' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 26660; error   : Feature 'cp.async.bulk.tensor' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 26660; error   : Feature '.tile' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 26660; error   : Feature '.mbarrier::complete_tx::bytes' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 26664; error   : Feature 'cp.async.bulk.tensor' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 26664; error   : Feature '.tile' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 26664; error   : Feature '.mbarrier::complete_tx::bytes' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 26701; error   : Feature 'mbarrier.try_wait.parity' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 26715; error   : Feature 'mbarrier.arrive.expect_tx' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 26725; error   : Feature 'cp.async.bulk.tensor' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 26725; error   : Feature '.tile' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 26725; error   : Feature '.mbarrier::complete_tx::bytes' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 26736; error   : Feature 'cp.async.bulk.tensor' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 26736; error   : Feature '.tile' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 26736; error   : Feature '.mbarrier::complete_tx::bytes' requires .target sm_90 or higher
+ptxas /tmp/tmpxft_000d99d3_00000000-7_n96_k2560.compute_86.ptx, line 27019; error   : Feature 'mbarrier.try_wait.parity' requires .target sm_90 or higher
+ptxas fatal   : Ptx assembly aborted due to errors
+[27/72] Building CUDA object src/ops/CMakeFiles/infernix_ampere_ops.dir/linear/q8/shapes/n10240_k320.cu.o
+[28/72] Building CUDA object src/ops/CMakeFiles/infernix_ampere_ops.dir/offloaded_sparse_moe/cuda/moe_layer.cu.o
+[29/72] Building CUDA object src/ops/CMakeFiles/infernix_ampere_ops.dir/linear/q8/shapes/n2560_k2560.cu.o
+[30/72] Building CUDA object src/ops/CMakeFiles/infernix_ampere_ops.dir/linear/q8/shapes/n324_k10240.cu.o
+[31/72] Building CUDA object src/ops/CMakeFiles/infernix_ops.dir/linear/q8/shapes/n6144_k5120.cu.o
+[32/72] Building CUDA object src/ops/CMakeFiles/infernix_ampere_ops.dir/linear/q8/shapes/n320_k10240.cu.o
+[33/72] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen4_exp/execution/forward.cpp.o
+[34/72] Building CUDA object src/ops/CMakeFiles/infernix_ops.dir/linear_swiglu/q8/q8_linear_swiglu_gemm_mma.cu.o
+[35/72] Building CUDA object src/ops/CMakeFiles/infernix_ampere_ops.dir/linear/q8/shapes/n2560_k640.cu.o
+[36/72] Building CUDA object src/ops/CMakeFiles/infernix_ampere_ops.dir/linear_swiglu/q8/q8_linear_swiglu_stream_pair.cu.o
+[37/72] Building CUDA object src/ops/CMakeFiles/infernix_ops.dir/linear/q8/shapes/n17408_k5120.cu.o
+[38/72] Building CUDA object src/ops/CMakeFiles/infernix_ampere_ops.dir/linear/q8/shapes/n1280_k2560.cu.o
+[39/72] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen4_exp/execution/parameters.cpp.o
+[40/72] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen4_exp/program/decode_stage.cpp.o
+[41/72] Building CUDA object src/ops/CMakeFiles/infernix_ops.dir/linear/q8/shapes/n14336_k5120.cu.o
+[42/72] Building CUDA object src/ops/CMakeFiles/infernix_ops.dir/linear_add/q8/q8_linear_add_gemm_mma.cu.o
+[43/72] Building CUDA object src/ops/CMakeFiles/infernix_ampere_ops.dir/kv_cache/append/launch.cu.o
+[44/72] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen4_exp/program/vision_program.cpp.o
+[45/72] Building CUDA object src/ops/CMakeFiles/infernix_ops.dir/linear/q8/shapes/n5120_k6144.cu.o
+[46/72] Building CUDA object src/ops/CMakeFiles/infernix_ops.dir/attn_input_proj/q8/q8_dflash2_attn_input.cu.o
+[47/72] Building CUDA object src/ops/CMakeFiles/infernix_ops.dir/linear/q8/shapes/n5120_k17408.cu.o
+[48/72] Building CXX object src/models/CMakeFiles/infernix_model_runtime.dir/qwen4_exp/program/program.cpp.o
+[49/72] Building CUDA object src/ops/CMakeFiles/infernix_ops.dir/linear/q8/shapes/n34816_k5120.cu.o
+[50/72] Building CUDA object src/ops/CMakeFiles/infernix_ops.dir/linear_add/q8/q8_linear_add_gemm_capacity.cu.o
+[51/72] Building CUDA object src/ops/CMakeFiles/infernix_ops.dir/linear_pair/q8/q8_pair_gemm_splitk.cu.o
+[52/72] Building CUDA object src/ops/CMakeFiles/infernix_ops.dir/gdn_input_proj/q8/q8_gdn_input_gemm_splitk.cu.o
+[53/72] Building CUDA object src/ops/CMakeFiles/infernix_ampere_ops.dir/qsa/qsa.cu.o
+[54/72] Building CUDA object src/ops/CMakeFiles/infernix_ops.dir/linear_swiglu/q8/q8_linear_swiglu_gemm_splitk.cu.o
+[55/72] Building CUDA object src/ops/CMakeFiles/infernix_ops.dir/dynamic_grouped_conv/q8/q8_dynamic_grouped_conv_add_materialized.cu.o
+[56/72] Building CUDA object src/ops/CMakeFiles/infernix_ops.dir/attn_input_proj/q8/q8_attn_input_gemm_splitk.cu.o
+[57/72] Building CUDA object src/ops/CMakeFiles/infernix_ops.dir/linear_add/q8/q8_linear_add_gemm_splitk.cu.o
+ninja: build stopped: subcommand failed.

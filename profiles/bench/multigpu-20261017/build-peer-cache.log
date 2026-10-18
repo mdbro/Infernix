@@ -1,0 +1,2 @@
+[1/2] Building CXX object tests/CMakeFiles/infernix_qwen4_exp_peer_cache_test.dir/models/qwen4_exp/test_peer_cache.cpp.o
+[2/2] Linking CXX executable tests/infernix_qwen4_exp_peer_cache_test

@@ -185,6 +185,10 @@ int main(int argc, char** argv) {
         infernix::EngineOptions engine_options;
         engine_options.artifact_path   = options.artifact_path;
         engine_options.device          = options.device;
+        engine_options.expert_device = options.expert_device;
+        engine_options.expert_device_cache_bytes = options.expert_device_cache_bytes;
+        engine_options.layer_stage_begin = options.layer_stage_begin;
+        engine_options.layer_stage_end = options.layer_stage_end;
         engine_options.max_context     = max_context;
         engine_options.max_concurrency = options.concurrency;
         const std::uint64_t kv_capacity =
@@ -212,6 +216,10 @@ int main(int argc, char** argv) {
         engine_options.use_cuda_graph                    = options.use_cuda_graph;
 
         infernix::bench::BenchEnvironment env;
+        env.expert_device = options.expert_device;
+        env.expert_device_cache_bytes = options.expert_device_cache_bytes;
+        env.layer_stage_begin = options.layer_stage_begin;
+        env.layer_stage_end = options.layer_stage_end;
         env.artifact_path            = options.artifact_path;
         env.artifact_file_size_bytes = infernix::bench::file_size_or_zero(options.artifact_path);
         env.max_context              = max_context;

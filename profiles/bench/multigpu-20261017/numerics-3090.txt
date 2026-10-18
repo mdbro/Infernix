@@ -1,0 +1,5 @@
+canonical scalar functions: 6601923 inputs, 0 mismatches
+E2M1 decode: 16 codes, 65536 code quads, 0 mismatches
+GPU vs CPU: 16 jobs in one launch, 0 mismatching outputs
+independent FP64 oracle: C=1,5,8 worst relative L2 0
+all offloaded_moe GPU checks passed

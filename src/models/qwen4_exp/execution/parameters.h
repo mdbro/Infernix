@@ -90,6 +90,9 @@ struct BlockParameters {
 class Parameters {
 public:
     explicit Parameters(const Model& model);
+    // Unchanged device representations of a contiguous decode stage. Called with the destination
+    // device bound; only [first, end) block operands are copied. No repacking or precision change.
+    Parameters(const Parameters& source, int source_device, std::uint32_t first, std::uint32_t end);
     ~Parameters();
     Parameters(const Parameters&)            = delete;
     Parameters& operator=(const Parameters&) = delete;
@@ -108,6 +111,8 @@ public:
 private:
     // Device copy of every layer's ExpertScales, [layers][E].
     DeviceBuffer scales_;
+    int mirror_device_ = -1;
+    std::vector<DeviceBuffer> mirrors_;
 };
 
 } // namespace infernix::models::qwen4_exp::execution

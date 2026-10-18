@@ -323,7 +323,9 @@ void compare(const Result& got, const Reference& ref, bool fused, bool inject, c
 
 } // namespace
 
-int main() {
+int main(int argc, char** argv) {
+    const bool stage = argc == 2 && std::string(argv[1]) == "--stage-only";
+    if (argc != 1 && !stage) { return 2; }
     try {
         if (!t::linear::cuda_available()) {
             std::printf("SKIP: no CUDA device\n");
@@ -333,12 +335,14 @@ int main() {
         t::cuda_check(cudaStreamCreate(&stream), "stream");
         for (const Codec codec : {Codec::Q8, Codec::Bf16})
         for (const bool inject : {true, false}) {
+            if (stage && codec != Codec::Q8) { continue; }
             Problem p = make_problem(inject, codec);
             const std::size_t capacity = infernix::ops::hyper_connection_mix_workspace_capacity_bytes(
                 p.down_w, p.up_w, infernix::ops::LinearPolicy::A16Only, kS, kRank, 64);
             infernix::WorkspaceArena ws(capacity);
             const std::string tag = std::string(codec == Codec::Q8 ? "q8 " : "bf16 ") + (inject ? "inject" : "no inject");
             for (const int T : {1, 4, 5, 8, 9, 16, 17, 64}) {
+                if (stage && T > 8) { continue; }
                 const auto r     = residual(T, 1000U + static_cast<std::uint32_t>(T));
                 const Result got = run(p, r, T, inject, ws, stream);
                 compare(got, oracle(r, p.norm, p.down_values, p.down_rows, p.up_values, T), T <= 16, inject,

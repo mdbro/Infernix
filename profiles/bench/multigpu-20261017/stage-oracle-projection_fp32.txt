@@ -1,0 +1,10 @@
+bf16 N=512+1 K=2560 T=1: worst error 6.22908e-05 of the bound, 0 outside
+bf16 N=512+1 K=2560 T=2: worst error 6.22908e-05 of the bound, 0 outside
+bf16 N=512+1 K=2560 T=3: worst error 6.22908e-05 of the bound, 0 outside
+bf16 N=512+1 K=2560 T=4: worst error 6.22908e-05 of the bound, 0 outside
+bf16 N=512+1 K=2560 T=5: worst error 6.22908e-05 of the bound, 0 outside
+bf16 N=512+1 K=2560 T=6: worst error 6.22908e-05 of the bound, 0 outside
+bf16 N=512+1 K=2560 T=7: worst error 6.22908e-05 of the bound, 0 outside
+bf16 N=512+1 K=2560 T=8: worst error 8.52272e-05 of the bound, 0 outside
+bf16 N=512+1 K=2560 T=9: worst error 8.52272e-05 of the bound, 0 outside
+bf16 N=512+1 K=2560 T=17: worst error 8.52272e-05 of the bound, 0 outside

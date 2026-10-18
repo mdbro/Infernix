@@ -15,12 +15,18 @@ target_link_libraries(infernix_offloaded_moe_cpu PUBLIC Threads::Threads)
 target_link_libraries(infernix_ops PUBLIC infernix_offloaded_moe_cpu)
 
 # GPU narrow route: the same canonical arithmetic, compiled for the device.
-target_sources(infernix_ops PRIVATE "${CMAKE_CURRENT_LIST_DIR}/cuda/narrow_expert.cu")
+add_library(infernix_portable_experts STATIC "${CMAKE_CURRENT_LIST_DIR}/cuda/narrow_expert.cu")
+infernix_internal_includes(infernix_portable_experts)
+infernix_cuda_non_rdc_archive(infernix_portable_experts)
+set_target_properties(infernix_portable_experts PROPERTIES CUDA_ARCHITECTURES "86;120a")
+target_link_libraries(infernix_portable_experts PRIVATE infernix_cuda_runtime)
+target_link_libraries(infernix_ops PUBLIC infernix_portable_experts)
 # A whole MoE layer: routing, device-side dispatch, the exact expert kernels and the combine.
 target_sources(infernix_ops PRIVATE "${CMAKE_CURRENT_LIST_DIR}/cuda/moe_layer.cu")
 # The wide route: experts with more than eight columns on block-scaled tensor cores.
 target_sources(infernix_ops PRIVATE "${CMAKE_CURRENT_LIST_DIR}/cuda/wide_expert.cu")
 # The host side of CPU-served misses: mapped channel buffers and the service thread.
 target_sources(infernix_ops PRIVATE "${CMAKE_CURRENT_LIST_DIR}/cpu/miss_service.cpp")
+target_sources(infernix_ops PRIVATE "${CMAKE_CURRENT_LIST_DIR}/cpu/peer_executor.cpp")
 # The host side of the SSD tier's fetch channel: mapped request/response words and the responder.
 target_sources(infernix_ops PRIVATE "${CMAKE_CURRENT_LIST_DIR}/cpu/fetch_channel.cpp")

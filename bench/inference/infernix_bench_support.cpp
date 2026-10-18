@@ -388,6 +388,10 @@ std::string usage_text(std::string_view program) {
         << "  --draft-tree-paths <n>     most branches per tree 2..8 (default: 8)\n"
         << "  --lm-head-draft             use the optimized proposal head; requires a speculative "
            "backend\n"
+        << "  --layer-stage-begin N    experimental stage first layer (4-aligned, >=4)\n"
+        << "  --layer-stage-end N      exclusive end (4-aligned, <=48; 0 expert helper)\n"
+        << "  --expert-device N        Flash-Next secondary expert GPU (default off)\n"
+        << "  --expert-device-cache-mib N  secondary cache MiB (0 auto, leaves 1 GiB free)\n"
         << "  --device <id>               CUDA device ordinal (default: 0)\n"
         << "  --no-cuda-graph             use eager decode\n"
         << "  --profile-measured          bracket one measured repetition with CUDA profiler API\n"
@@ -537,6 +541,14 @@ BenchOptions parse_args(int argc, char** argv) {
         } else if (arg == "--draft-tree-paths") {
             options.speculative.draft_tree_paths =
                 parse_u32(value("--draft-tree-paths"), "draft-tree-paths");
+        } else if (arg == "--layer-stage-begin") {
+            options.layer_stage_begin = parse_u32(value("--layer-stage-begin"), "layer-stage", true);
+        } else if (arg == "--layer-stage-end") {
+            options.layer_stage_end = parse_u32(value("--layer-stage-end"), "layer-stage", true);
+        } else if (arg == "--expert-device") {
+            options.expert_device = parse_nonnegative(value("--expert-device"), "expert-device");
+        } else if (arg == "--expert-device-cache-mib") {
+            options.expert_device_cache_bytes = static_cast<std::size_t>(parse_u32(value("--expert-device-cache-mib"), "expert-device-cache-mib", true)) << 20;
         } else if (arg == "--device") {
             options.device = parse_nonnegative(value("--device"), "device");
         } else if (arg == "--no-cuda-graph") {
@@ -925,6 +937,10 @@ std::string format_json(const BenchEnvironment& env, const std::string& command,
         << "    \"kv_payload_bytes\": " << env.memory.kv_payload_bytes << "\n"
         << "  },\n"
         << "  \"config\": {\n"
+        << "    \"expert_device\": " << env.expert_device << ",\n"
+        << "    \"expert_device_cache_bytes\": " << env.expert_device_cache_bytes << ",\n"
+        << "    \"layer_stage_begin\": " << env.layer_stage_begin << ",\n"
+        << "    \"layer_stage_end\": " << env.layer_stage_end << ",\n"
         << "    \"concurrency\": " << env.concurrency << ",\n"
         << "    \"constraint_file\": \"" << json_escape(env.constraint_file) << "\",\n"
         << "    \"constraint_type\": \"" << constraint_name(env.constraint) << "\",\n"

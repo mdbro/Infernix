@@ -5,6 +5,10 @@ Choose a model below for its detailed results, run conditions, output limitation
 commands. These are recorded measurements; a model/backend being supported does not
 mean every workload or concurrency has a published measurement.
 
+This fork's [experimental Flash-Next multi-GPU results](maintainer/multi-gpu.md#measurements-and-numerical-evidence)
+are recorded separately, including output mismatches, slower cases and unsuccessful stage startup.
+They do not qualify a multi-GPU default or extend the single-GPU coverage below.
+
 Read the [measurement and publication rules](performance/methodology.md) for workload definitions,
 metric formulas, statistics, comparison requirements, and the standard result-page format.
 

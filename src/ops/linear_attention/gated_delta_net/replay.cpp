@@ -152,7 +152,8 @@ void validate_replay_record(const Tensor& q, const Tensor& k, const Tensor& v, c
 }
 
 bool is_registered_fold_geometry(const GdnReplayRecordSpec& spec) {
-    const bool geometry_48 = spec.layers == 48 && spec.qk_heads == 16 && spec.value_heads == 48 &&
+    // A contiguous physical stage owns a nonempty subset of the model's recurrent layers.
+    const bool geometry_48 = spec.layers >= 1 && spec.layers <= 48 && spec.qk_heads == 16 && spec.value_heads == 48 &&
                              spec.conv_channels == 10240;
     const bool geometry_30 = spec.layers == 30 && spec.qk_heads == 16 && spec.value_heads == 32 &&
                              spec.conv_channels == 8192;
@@ -179,7 +180,7 @@ void validate_fold_records(const GdnReplayRecords& records) {
                    kOp, "key records");
     require_tensor(records.value, DType::BF16, {kStateDim, spec.value_heads, spec.width, outer},
                    256, kOp, "value records");
-    require_tensor(records.gate, DType::FP32, {2, spec.value_heads, spec.width, outer}, 256, kOp,
+    require_tensor(records.gate, DType::FP32, {2, spec.value_heads, spec.width, outer}, 8, kOp,
                    "gate records");
 
     const std::array<MemoryRange, 4> record_ranges{

@@ -183,6 +183,23 @@ EngineOptions normalize_engine_options(EngineOptions options, models::Architectu
     }
     const std::uint32_t concurrency = options.max_concurrency;
     const bool qwen4_exp            = architecture == models::Architecture::Qwen4Exp;
+    if (options.expert_device < -1 || (options.expert_device >= 0 &&
+        (!qwen4_exp || options.expert_device == options.device))) {
+        throw std::invalid_argument("expert_device requires Flash-Next and a distinct nonnegative CUDA ordinal");
+    }
+    if (options.expert_device < 0 && options.expert_device_cache_bytes != 0) {
+        throw std::invalid_argument("expert_device_cache_bytes requires expert_device");
+    }
+    if (options.layer_stage_begin != 0 || options.layer_stage_end != 0) {
+        if (options.expert_device < 0 || !qwen4_exp || options.layer_stage_begin < 4 ||
+            options.layer_stage_end <= options.layer_stage_begin || options.layer_stage_end > 48 ||
+            options.layer_stage_begin % 4 || options.layer_stage_end % 4 || concurrency != 1 ||
+            cache.enabled || options.enable_vision || options.purpose != EnginePurpose::Generation ||
+            !(options.kv_cache == KvCacheStorage::Int8Group64 || options.kv_cache == KvCacheStorage::BFloat16)) {
+            throw std::invalid_argument("layer stage requires Flash-Next generation, a secondary device, "
+                "a four-layer-aligned range within [4,48), concurrency one, text, prefix reuse off and bf16/int8 KV");
+        }
+    }
     if (cache.enabled) {
         // One pinned Host slab pool serves blocks and snapshots alike; its size is the only
         // capacity a deployment has to choose (docs/maintainer/hybrid-prefix-cache-spec.md §5.4).

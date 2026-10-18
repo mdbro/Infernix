@@ -3,6 +3,11 @@ infernix_add_test(infernix_qwen4_exp_expert_cache_test
   LIBRARIES infernix_qwen4_exp_expert_cache
   NEEDS_SOURCE_DIR)
 
+infernix_add_test(infernix_qwen4_exp_peer_cache_test
+  SOURCES "${CMAKE_CURRENT_LIST_DIR}/test_peer_cache.cpp"
+  LIBRARIES infernix_model_runtime)
+set_tests_properties(infernix_qwen4_exp_peer_cache_test PROPERTIES SKIP_RETURN_CODE 77 RUN_SERIAL TRUE LABELS "gpu")
+
 # The SSD tier's host level (design §19.3.7, R10 host part): slots, read agent, admission. CPU and disk.
 infernix_add_test(infernix_qwen4_exp_host_expert_tier_test
   SOURCES "${CMAKE_CURRENT_LIST_DIR}/test_host_expert_tier.cpp"

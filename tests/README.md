@@ -5,6 +5,16 @@ benchmark-report, and external protocol behavior. Op qualification and CUDA impl
 are defined in [Op development](../docs/maintainer/op-development.md); product execution and
 ownership contracts are defined in [Engine architecture](../docs/maintainer/engine-architecture.md).
 
+The [Flash-Next multi-GPU development record](../docs/maintainer/multi-gpu.md) distinguishes saved
+passing tests from the latest unbuilt stage edits. Focused targets are
+`infernix_offloaded_moe_cuda_test` (canonical arithmetic and independent FP64 oracle),
+`infernix_peer_experts_test` (mixed CPU/GPU execution, graphs and fallback),
+`infernix_qwen4_exp_peer_cache_test` (complementary ownership/publication), and
+`infernix_staged_device_transfer_test` (Host stage links). Stage-specific cases also live in the
+affected Linear, QSA, GDN, HC and MoE suites. These tests do not yet establish complete stage
+kernel coverage or real-model commit/rollback correctness. Complete the recorded coverage and
+failure-handling prerequisites before another full-stage run.
+
 ## Organization
 
 - `artifact/` — v3 framing, directory/binding records, codecs, sharding, selected-object

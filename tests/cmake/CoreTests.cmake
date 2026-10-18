@@ -9,6 +9,9 @@ add_test(NAME infernix_public_api_test COMMAND infernix_public_api_test)
 
 infernix_add_test(infernix_device_test       SOURCES "${CMAKE_CURRENT_LIST_DIR}/../test_device.cpp"
   LIBRARIES infernix_core)
+infernix_add_test(infernix_staged_device_transfer_test
+  SOURCES "${CMAKE_CURRENT_LIST_DIR}/../core/test_staged_device_transfer.cpp" LIBRARIES infernix_core)
+set_tests_properties(infernix_staged_device_transfer_test PROPERTIES SKIP_RETURN_CODE 77 RUN_SERIAL TRUE)
 
 # Asynchronous unbuffered reads for the SSD expert tier (CPU and disk only).
 infernix_add_test(infernix_direct_read_queue_test SOURCES "${CMAKE_CURRENT_LIST_DIR}/../test_direct_read_queue.cpp"

@@ -8,6 +8,11 @@ CPU computes part of each layer's misses. The 52 GB PLE n-gram table lives on an
 design, measurements and open work are in the
 [design document](maintainer/qwen3_8-flash-next-design.md) (§16.5, §19.2).
 
+This fork's separate [multi-GPU development record](maintainer/multi-gpu.md) covers the experimental
+RTX 3090 expert helper and unfinished contiguous staging beside the 5090. That work always uses
+NVIDIA NVFP4 Dense8. Its measured scope and unresolved quality/failure issues are distinct from
+the established single-GPU route described here.
+
 Generation works through `infernix`, `infernix-serve` and `infernix_bench`, with the model's MTP
 drafter (`--spec mtp`), n-gram copy proposals, images and video (`--vision`), and in
 `infernix-serve` the hybrid prefix cache. Not yet supported: CausalScoring (perplexity).

@@ -7,6 +7,7 @@
 
 #include "core/paged_kv_storage.h"
 #include "core/pdl.cuh"
+#include "core/device_initialize.h"
 #include "ops/common/memory.cuh"
 #include "ops/kernel/paged_kv_address.cuh"
 #include "ops/kv_cache/append/launch.h"
@@ -29,6 +30,12 @@
 #include <string>
 
 namespace infernix::ops {
+#ifndef __CUDACC_RDC__
+// This translation unit also ships as a self-contained Ampere/Blackwell fat binary.
+static __device__ std::int8_t g_kv_cache_vq2_codebook[kKVCacheVq2Patterns * 8] = {
+#include "ops/kv_cache/vq2_codebook.inc"
+};
+#endif
 namespace {
 
 using bf16 = __nv_bfloat16;
@@ -1157,11 +1164,11 @@ void qsa_attention(const Tensor& q, const Tensor& index_q, const QsaKVLayer& lay
         using Shared                = AttentionShared<Storage, Group, Stages>;
         constexpr std::size_t bytes = Shared::kBytes;
         constexpr auto kernel       = attention_kernel<Storage, Group, Exact, Stages>;
-        static const bool reserved  = [] {
+        const bool reserved = initialize_current_device([] {
             return cudaFuncSetAttribute(attention_kernel<Storage, Group, Exact, Stages>,
                                         cudaFuncAttributeMaxDynamicSharedMemorySize,
                                         static_cast<int>(Shared::kBytes)) == cudaSuccess;
-        }();
+        });
         require(reserved, "attention shared memory cannot be reserved");
         const cudaError_t error = pdl::launch_consumer(
             {grid, dim3(kAttentionThreads), bytes, stream}, kernel, static_cast<const bf16*>(q.data), geometry.heads,

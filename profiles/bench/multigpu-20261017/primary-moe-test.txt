@@ -1,0 +1,1094 @@
+dispatch E=512 entries=1 (eager): exact
+dispatch E=512 entries=1 (graph replay 1): exact
+dispatch E=512 entries=1 (graph replay 2): exact
+dispatch E=512 entries=10 (eager): exact
+dispatch E=512 entries=10 (graph replay 1): exact
+dispatch E=512 entries=10 (graph replay 2): exact
+dispatch E=512 entries=1024 (eager): exact
+dispatch E=512 entries=1024 (graph replay 1): exact
+dispatch E=512 entries=1024 (graph replay 2): exact
+dispatch E=512 entries=1025 (eager): exact
+dispatch E=512 entries=1025 (graph replay 1): exact
+dispatch E=512 entries=1025 (graph replay 2): exact
+dispatch E=512 entries=40960 (eager): exact
+dispatch E=512 entries=40960 (graph replay 1): exact
+dispatch E=512 entries=40960 (graph replay 2): exact
+dispatch E=1024 entries=1024 (eager): exact
+dispatch E=1024 entries=1024 (graph replay 1): exact
+dispatch E=1024 entries=1024 (graph replay 2): exact
+dispatch E=3 entries=1000 (eager): exact
+dispatch E=3 entries=1000 (graph replay 1): exact
+dispatch E=3 entries=1000 (graph replay 2): exact
+E=12 T=1 k=10 staging slots  0, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots  1, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots  3, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots 64, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots  3, CPU jobs 2 (served 2): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots 64, CPU jobs 8 (served 4): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots  0, CPU jobs 8 (served 8): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots 64 (fork), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots 64 (fork), CPU jobs 2 (served 4): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots  3 (fork), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots  3, CPU jobs 512 (served 6): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots 64 (fork), CPU jobs 512 (served 12): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots 64, CPU jobs 24 (served 3): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots 64 (fork), CPU jobs 24 (served 6): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots 64 (fork), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+  landing: 6 staged misses, landed 1 -1 7 8
+E=12 T=1 k=10 staging slots 64 (fork), CPU jobs 24 (served 9): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+  landing: 3 staged misses, landed 8 -1 11 -1
+E=12 T=1 k=10 staging slots  3, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+  landing: 6 staged misses, landed -1 -1 -1 -1
+E=12 T=1 k=10 staging slots 64, CPU jobs 8 (served 5): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots  3, CPU jobs 8 (served 10): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots  0, CPU jobs 8 (served 15): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots 64 (fork), CPU jobs 8 (served 20): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots  0 (streamed), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots  3 (streamed), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots 64 (streamed), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots 64 (fork) (streamed), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots 64, CPU jobs 8 (served 6): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots  0, CPU jobs 8 (served 12): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots 64 (streamed), CPU jobs 8 (served 15): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots  0 (host table), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots  3 (host table), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots 64 (fork) (host table), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots 64 (fork) (host table), CPU jobs 2 (served 6): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots  3 (host table), CPU jobs 512 (served 18): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots 64 (host table), CPU jobs 8 (served 25): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots  3 (host table, SSD-only experts), CPU jobs 512 (served 6): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots 64 (fork) (host table, SSD-only experts), CPU jobs 512 (served 12): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots  0 (host table, SSD-only experts), CPU jobs 512 (served 18): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots  3 (host table, SSD-only experts), CPU jobs 8 (served 6): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots 64 (fork) (host table, SSD-only experts), CPU jobs 8 (served 12): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots  3 (SSD-only experts), 4 unserved: error word 0xff01
+  fetch: 4 records requested, 4 consumed
+E=12 T=1 k=10 staging slots  3 (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+  fetch: 4 records requested, 4 consumed
+E=12 T=1 k=10 staging slots  1 (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+  fetch: 4 records requested, 4 consumed
+E=12 T=1 k=10 staging slots 16 (host table, SSD-only experts fetched, overlap), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+  fetch: 4 records requested, 4 consumed
+E=12 T=1 k=10 staging slots 64 (fork) (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+  fetch: 4 records requested, 4 consumed
+E=12 T=1 k=10 staging slots 64 (fork) (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+  landing: 6 staged misses, landed 8 -1 1 4
+E=12 T=1 k=10 staging slots  3 (host table, SSD-only experts fetched), CPU jobs 8 (served 18): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots 64 (fork) (host table, SSD-only experts fetched), CPU jobs 8 (served 24): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots 16 (host table, SSD-only experts fetched, overlap), CPU jobs 512 (served 24): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots  3 (fetch, failing host): 4 records requested, error word 0
+E=12 T=1 k=10 staging slots  3 (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots  3 (fetch, silent host): 4 records requested, error word 0x5ff02
+E=12 T=1 k=10 idle GPU only: call 0.43 ms busy, +0.13 ms idle (median of 5, max +0.15)
+E=12 T=1 k=10 staging slots 64, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 idle service: call 0.37 ms busy, +0.80 ms idle (median of 5, max +0.99)
+E=12 T=1 k=10 staging slots 64, CPU jobs 8 (served 40): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 idle service after wake(): call 0.32 ms busy, +0.75 ms idle (median of 5, max +0.86)
+E=12 T=1 k=10 staging slots 64, CPU jobs 8 (served 72): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+silent CPU host: no error after 1.00 s, error word 0x7ff02
+E=24 T=8 k=10 staging slots  0, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots  1, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots  3, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots 64, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots  3, CPU jobs 2 (served 2): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots 64, CPU jobs 8 (served 8): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots  0, CPU jobs 8 (served 16): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots 64 (fork), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots 64 (fork), CPU jobs 2 (served 4): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots  3 (fork), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots  3, CPU jobs 512 (served 16): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots 64 (fork), CPU jobs 512 (served 32): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots 64, CPU jobs 24 (served 5): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots 64 (fork), CPU jobs 24 (served 10): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots 64 (fork), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+  landing: 16 staged misses, landed 1 -1 4 5
+E=24 T=8 k=10 staging slots 64 (fork), CPU jobs 24 (served 15): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+  landing: 11 staged misses, landed 1 -1 7 8
+E=24 T=8 k=10 staging slots  3, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+  landing: 16 staged misses, landed -1 -1 -1 -1
+E=24 T=8 k=10 staging slots 64, CPU jobs 8 (served 8): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots  3, CPU jobs 8 (served 16): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots  0, CPU jobs 8 (served 24): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots 64 (fork), CPU jobs 8 (served 32): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots  0 (streamed), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots  3 (streamed), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots 64 (streamed), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots 64 (fork) (streamed), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots 64, CPU jobs 8 (served 8): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots  0, CPU jobs 8 (served 16): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots 64 (streamed), CPU jobs 8 (served 24): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots  0 (host table), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots  3 (host table), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots 64 (fork) (host table), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots 64 (fork) (host table), CPU jobs 2 (served 6): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots  3 (host table), CPU jobs 512 (served 48): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots 64 (host table), CPU jobs 8 (served 40): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots  3 (host table, SSD-only experts), CPU jobs 512 (served 16): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots 64 (fork) (host table, SSD-only experts), CPU jobs 512 (served 32): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots  0 (host table, SSD-only experts), CPU jobs 512 (served 48): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots  3 (host table, SSD-only experts), CPU jobs 8 (served 8): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots 64 (fork) (host table, SSD-only experts), CPU jobs 8 (served 16): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots  3 (SSD-only experts), 8 unserved: error word 0xff01
+  fetch: 8 records requested, 8 consumed
+E=24 T=8 k=10 staging slots  3 (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+  fetch: 8 records requested, 8 consumed
+E=24 T=8 k=10 staging slots  1 (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+  fetch: 8 records requested, 8 consumed
+E=24 T=8 k=10 staging slots 16 (host table, SSD-only experts fetched, overlap), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+  fetch: 8 records requested, 8 consumed
+E=24 T=8 k=10 staging slots 64 (fork) (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+  fetch: 8 records requested, 8 consumed
+E=24 T=8 k=10 staging slots 64 (fork) (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+  landing: 16 staged misses, landed 2 -1 8 11
+E=24 T=8 k=10 staging slots  3 (host table, SSD-only experts fetched), CPU jobs 8 (served 24): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots 64 (fork) (host table, SSD-only experts fetched), CPU jobs 8 (served 32): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots 16 (host table, SSD-only experts fetched, overlap), CPU jobs 512 (served 64): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots  3 (fetch, failing host): 8 records requested, error word 0x50005
+E=24 T=8 k=10 staging slots  3 (fetch, silent host): 8 records requested, error word 0x5ff02
+E=24 T=8 k=10 idle GPU only: call 1.05 ms busy, +0.13 ms idle (median of 5, max +0.13)
+E=24 T=8 k=10 staging slots 64, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 idle service: call 0.77 ms busy, +0.76 ms idle (median of 5, max +0.89)
+E=24 T=8 k=10 staging slots 64, CPU jobs 8 (served 80): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 idle service after wake(): call 0.70 ms busy, +0.84 ms idle (median of 5, max +1.13)
+E=24 T=8 k=10 staging slots 64, CPU jobs 8 (served 144): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=9 T=5 k=3 staging slots  0, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots  1, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots  3, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots 64, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots  3, CPU jobs 2 (served 2): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots 64, CPU jobs 8 (served 4): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots  0, CPU jobs 8 (served 8): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots 64 (fork), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots 64 (fork), CPU jobs 2 (served 4): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots  3 (fork), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots  3, CPU jobs 512 (served 5): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots 64 (fork), CPU jobs 512 (served 10): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots 64, CPU jobs 24 (served 3): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots 64 (fork), CPU jobs 24 (served 6): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots 64 (fork), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+  landing: 5 staged misses, landed 1 -1 4 5
+E=9 T=5 k=3 staging slots 64 (fork), CPU jobs 24 (served 9): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+  landing: 2 staged misses, landed 2 -1 -1 -1
+E=9 T=5 k=3 staging slots  3, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+  landing: 5 staged misses, landed -1 -1 -1 -1
+E=9 T=5 k=3 staging slots 64, CPU jobs 8 (served 4): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots  3, CPU jobs 8 (served 8): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots  0, CPU jobs 8 (served 12): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots 64 (fork), CPU jobs 8 (served 16): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots  0 (streamed), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots  3 (streamed), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots 64 (streamed), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots 64 (fork) (streamed), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots 64, CPU jobs 8 (served 5): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots  0, CPU jobs 8 (served 10): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots 64 (streamed), CPU jobs 8 (served 13): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots  0 (host table), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots  3 (host table), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots 64 (fork) (host table), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots 64 (fork) (host table), CPU jobs 2 (served 6): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots  3 (host table), CPU jobs 512 (served 15): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots 64 (host table), CPU jobs 8 (served 20): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots  3 (host table, SSD-only experts), CPU jobs 512 (served 5): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots 64 (fork) (host table, SSD-only experts), CPU jobs 512 (served 10): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots  0 (host table, SSD-only experts), CPU jobs 512 (served 15): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots  3 (host table, SSD-only experts), CPU jobs 8 (served 4): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots 64 (fork) (host table, SSD-only experts), CPU jobs 8 (served 8): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots  3 (SSD-only experts), 2 unserved: error word 0xff01
+  fetch: 2 records requested, 2 consumed
+E=9 T=5 k=3 staging slots  3 (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+  fetch: 2 records requested, 2 consumed
+E=9 T=5 k=3 staging slots  1 (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+  fetch: 2 records requested, 2 consumed
+E=9 T=5 k=3 staging slots 16 (host table, SSD-only experts fetched, overlap), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+  fetch: 2 records requested, 2 consumed
+E=9 T=5 k=3 staging slots 64 (fork) (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+  fetch: 2 records requested, 2 consumed
+E=9 T=5 k=3 staging slots 64 (fork) (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+  landing: 5 staged misses, landed 2 -1 8 1
+E=9 T=5 k=3 staging slots  3 (host table, SSD-only experts fetched), CPU jobs 8 (served 12): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots 64 (fork) (host table, SSD-only experts fetched), CPU jobs 8 (served 16): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots 16 (host table, SSD-only experts fetched, overlap), CPU jobs 512 (served 20): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots  3 (fetch, failing host): 2 records requested, error word 0
+E=9 T=5 k=3 staging slots  3 (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots  3 (fetch, silent host): 2 records requested, error word 0x5ff02
+E=9 T=5 k=3 idle GPU only: call 0.38 ms busy, +0.08 ms idle (median of 5, max +0.13)
+E=9 T=5 k=3 staging slots 64, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 idle service: call 0.32 ms busy, +0.88 ms idle (median of 5, max +0.92)
+E=9 T=5 k=3 staging slots 64, CPU jobs 8 (served 40): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 idle service after wake(): call 0.26 ms busy, +0.89 ms idle (median of 5, max +1.14)
+E=9 T=5 k=3 staging slots 64, CPU jobs 8 (served 72): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=4 k=3 staging slots  0, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots  1, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots  3, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots 64, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots  3, CPU jobs 2 (served 2): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots 64, CPU jobs 8 (served 4): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots  0, CPU jobs 8 (served 8): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots 64 (fork), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots 64 (fork), CPU jobs 2 (served 4): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots  3 (fork), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots  3, CPU jobs 512 (served 5): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots 64 (fork), CPU jobs 512 (served 10): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots 64, CPU jobs 24 (served 3): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots 64 (fork), CPU jobs 24 (served 6): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots 64 (fork), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+  landing: 5 staged misses, landed 1 -1 5 7
+E=9 T=4 k=3 staging slots 64 (fork), CPU jobs 24 (served 9): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+  landing: 2 staged misses, landed 5 -1 -1 -1
+E=9 T=4 k=3 staging slots  3, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+  landing: 5 staged misses, landed -1 -1 -1 -1
+E=9 T=4 k=3 staging slots 64, CPU jobs 8 (served 4): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots  3, CPU jobs 8 (served 8): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots  0, CPU jobs 8 (served 12): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots 64 (fork), CPU jobs 8 (served 16): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots  0 (streamed), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots  3 (streamed), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots 64 (streamed), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots 64 (fork) (streamed), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots 64, CPU jobs 8 (served 5): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots  0, CPU jobs 8 (served 10): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots 64 (streamed), CPU jobs 8 (served 12): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots  0 (host table), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots  3 (host table), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots 64 (fork) (host table), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots 64 (fork) (host table), CPU jobs 2 (served 6): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots  3 (host table), CPU jobs 512 (served 15): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots 64 (host table), CPU jobs 8 (served 20): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots  3 (host table, SSD-only experts), CPU jobs 512 (served 5): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots 64 (fork) (host table, SSD-only experts), CPU jobs 512 (served 10): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots  0 (host table, SSD-only experts), CPU jobs 512 (served 15): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots  3 (host table, SSD-only experts), CPU jobs 8 (served 4): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots 64 (fork) (host table, SSD-only experts), CPU jobs 8 (served 8): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots  3 (SSD-only experts), 2 unserved: error word 0xff01
+  fetch: 2 records requested, 2 consumed
+E=9 T=4 k=3 staging slots  3 (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+  fetch: 2 records requested, 2 consumed
+E=9 T=4 k=3 staging slots  1 (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+  fetch: 2 records requested, 2 consumed
+E=9 T=4 k=3 staging slots 16 (host table, SSD-only experts fetched, overlap), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+  fetch: 2 records requested, 2 consumed
+E=9 T=4 k=3 staging slots 64 (fork) (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+  fetch: 2 records requested, 2 consumed
+E=9 T=4 k=3 staging slots 64 (fork) (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+  landing: 5 staged misses, landed 2 -1 8 1
+E=9 T=4 k=3 staging slots  3 (host table, SSD-only experts fetched), CPU jobs 8 (served 12): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots 64 (fork) (host table, SSD-only experts fetched), CPU jobs 8 (served 16): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots 16 (host table, SSD-only experts fetched, overlap), CPU jobs 512 (served 20): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots  3 (fetch, failing host): 2 records requested, error word 0
+E=9 T=4 k=3 staging slots  3 (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots  3 (fetch, silent host): 2 records requested, error word 0x5ff02
+E=9 T=4 k=3 idle GPU only: call 0.38 ms busy, +0.13 ms idle (median of 5, max +0.15)
+E=9 T=4 k=3 staging slots 64, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 idle service: call 0.34 ms busy, +0.72 ms idle (median of 5, max +0.79)
+E=9 T=4 k=3 staging slots 64, CPU jobs 8 (served 40): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 idle service after wake(): call 0.25 ms busy, +0.92 ms idle (median of 5, max +0.96)
+E=9 T=4 k=3 staging slots 64, CPU jobs 8 (served 72): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=12 k=3 staging slots  0, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots  1, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots  3, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots 64, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots  3, CPU jobs 2 (served 2): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots 64, CPU jobs 8 (served 4): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots  0, CPU jobs 8 (served 8): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots 64 (fork), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots 64 (fork), CPU jobs 2 (served 4): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots  3 (fork), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots  3, CPU jobs 512 (served 6): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots 64 (fork), CPU jobs 512 (served 12): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots 64, CPU jobs 24 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots 64 (fork), CPU jobs 24 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots 64 (fork), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+  landing: 6 staged misses, landed -1 -1 -1 -1
+E=9 T=12 k=3 staging slots 64 (fork), CPU jobs 24 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+  landing: 6 staged misses, landed -1 -1 -1 -1
+E=9 T=12 k=3 staging slots  3, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+  landing: 6 staged misses, landed -1 -1 -1 -1
+E=9 T=12 k=3 staging slots 64, CPU jobs 8 (served 5): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots  3, CPU jobs 8 (served 10): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots  0, CPU jobs 8 (served 15): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots 64 (fork), CPU jobs 8 (served 20): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots  0 (streamed), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots  3 (streamed), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots 64 (streamed), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots 64 (fork) (streamed), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots 64, CPU jobs 8 (served 6): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots  0, CPU jobs 8 (served 12): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots 64 (streamed), CPU jobs 8 (served 15): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots  0 (host table), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots  3 (host table), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots 64 (fork) (host table), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots 64 (fork) (host table), CPU jobs 2 (served 6): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots  3 (host table), CPU jobs 512 (served 18): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots 64 (host table), CPU jobs 8 (served 25): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots  3 (host table, SSD-only experts), CPU jobs 512 (served 6): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots 64 (fork) (host table, SSD-only experts), CPU jobs 512 (served 12): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots  0 (host table, SSD-only experts), CPU jobs 512 (served 18): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots  3 (host table, SSD-only experts), CPU jobs 8 (served 5): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots 64 (fork) (host table, SSD-only experts), CPU jobs 8 (served 10): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots  3 (SSD-only experts), 3 unserved: error word 0xff01
+  fetch: 3 records requested, 3 consumed
+E=9 T=12 k=3 staging slots  3 (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+  fetch: 3 records requested, 3 consumed
+E=9 T=12 k=3 staging slots  1 (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+  fetch: 3 records requested, 3 consumed
+E=9 T=12 k=3 staging slots 16 (host table, SSD-only experts fetched, overlap), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+  fetch: 3 records requested, 3 consumed
+E=9 T=12 k=3 staging slots 64 (fork) (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+  fetch: 3 records requested, 3 consumed
+E=9 T=12 k=3 staging slots 64 (fork) (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+  landing: 6 staged misses, landed -1 -1 -1 -1
+E=9 T=12 k=3 staging slots  3 (host table, SSD-only experts fetched), CPU jobs 8 (served 15): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots 64 (fork) (host table, SSD-only experts fetched), CPU jobs 8 (served 20): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots 16 (host table, SSD-only experts fetched, overlap), CPU jobs 512 (served 24): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots  3 (fetch, failing host): 3 records requested, error word 0
+E=9 T=12 k=3 staging slots  3 (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots  3 (fetch, silent host): 3 records requested, error word 0x5ff02
+E=9 T=12 k=3 idle GPU only: call 0.52 ms busy, +0.10 ms idle (median of 5, max +0.12)
+E=9 T=12 k=3 staging slots 64, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 idle service: call 0.47 ms busy, +0.75 ms idle (median of 5, max +0.84)
+E=9 T=12 k=3 staging slots 64, CPU jobs 8 (served 40): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 idle service after wake(): call 0.47 ms busy, +0.75 ms idle (median of 5, max +0.78)
+E=9 T=12 k=3 staging slots 64, CPU jobs 8 (served 72): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=96 T=10 k=10 staging slots  0, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots  1, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots  3, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots 64, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots  3, CPU jobs 2 (served 2): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots 64, CPU jobs 8 (served 8): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots  0, CPU jobs 8 (served 16): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots 64 (fork), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots 64 (fork), CPU jobs 2 (served 4): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots  3 (fork), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots  3, CPU jobs 512 (served 42): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots 64 (fork), CPU jobs 512 (served 84): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots 64, CPU jobs 24 (served 21): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots 64 (fork), CPU jobs 24 (served 42): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots 64 (fork), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+  landing: 42 staged misses, landed -1 -1 -1 -1
+E=96 T=10 k=10 staging slots 64 (fork), CPU jobs 24 (served 63): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+  landing: 21 staged misses, landed -1 -1 -1 -1
+E=96 T=10 k=10 staging slots  3, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+  landing: 42 staged misses, landed -1 -1 -1 -1
+E=96 T=10 k=10 staging slots 64, CPU jobs 8 (served 32): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots  3, CPU jobs 8 (served 64): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots  0, CPU jobs 8 (served 96): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots 64 (fork), CPU jobs 8 (served 128): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots  0 (streamed), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots  3 (streamed), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots 64 (streamed), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots 64 (fork) (streamed), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots 64, CPU jobs 8 (served 8): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots  0, CPU jobs 8 (served 16): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots 64 (streamed), CPU jobs 8 (served 24): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots  0 (host table), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots  3 (host table), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots 64 (fork) (host table), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots 64 (fork) (host table), CPU jobs 2 (served 6): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots  3 (host table), CPU jobs 512 (served 126): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots 64 (host table), CPU jobs 8 (served 160): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots  3 (host table, SSD-only experts), CPU jobs 512 (served 42): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots 64 (fork) (host table, SSD-only experts), CPU jobs 512 (served 84): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots  0 (host table, SSD-only experts), CPU jobs 512 (served 126): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots  3 (SSD-only experts), 10 unserved: error word 0xff01
+E=96 T=10 k=10 staging slots 64 (SSD-only experts), 10 unserved: error word 0xff01
+E=96 T=10 k=10 staging slots  3 (SSD-only experts), 18 unserved: error word 0xff01
+  fetch: 18 records requested, 18 consumed
+E=96 T=10 k=10 staging slots  3 (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+  fetch: 18 records requested, 18 consumed
+E=96 T=10 k=10 staging slots  1 (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+  fetch: 18 records requested, 18 consumed
+E=96 T=10 k=10 staging slots 16 (host table, SSD-only experts fetched, overlap), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+  fetch: 18 records requested, 18 consumed
+E=96 T=10 k=10 staging slots 64 (fork) (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+  fetch: 18 records requested, 18 consumed
+E=96 T=10 k=10 staging slots 64 (fork) (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+  landing: 42 staged misses, landed -1 -1 -1 -1
+  fetch: 10 records requested, 10 consumed
+E=96 T=10 k=10 staging slots  3 (host table, SSD-only experts fetched), CPU jobs 8 (served 24): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+  fetch: 10 records requested, 10 consumed
+E=96 T=10 k=10 staging slots 64 (fork) (host table, SSD-only experts fetched), CPU jobs 8 (served 32): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots 16 (host table, SSD-only experts fetched, overlap), CPU jobs 512 (served 168): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots  3 (fetch, failing host): 18 records requested, error word 0x50005
+E=96 T=10 k=10 staging slots  3 (fetch, silent host): 18 records requested, error word 0x5ff02
+E=96 T=10 k=10 idle GPU only: call 2.46 ms busy, +0.17 ms idle (median of 5, max +0.22)
+E=96 T=10 k=10 staging slots 64, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 idle service: call 2.34 ms busy, +1.36 ms idle (median of 5, max +1.55)
+E=96 T=10 k=10 staging slots 64, CPU jobs 8 (served 80): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 idle service after wake(): call 2.13 ms busy, +0.33 ms idle (median of 5, max +0.50)
+E=96 T=10 k=10 staging slots 64, CPU jobs 8 (served 144): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=400 T=64 k=10 staging slots  0, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 1638400
+E=400 T=64 k=10 staging slots  1, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 1638400
+E=400 T=64 k=10 staging slots  3, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 1638400
+E=400 T=64 k=10 staging slots 64, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 1638400
+E=400 T=64 k=10 staging slots  3, CPU jobs 2 (served 2): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 1638400
+E=400 T=64 k=10 staging slots 64, CPU jobs 8 (served 8): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 1638400
+E=400 T=64 k=10 staging slots  0, CPU jobs 8 (served 16): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 1638400
+E=400 T=64 k=10 staging slots 64 (fork), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 1638400
+E=400 T=64 k=10 staging slots 64 (fork), CPU jobs 2 (served 4): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 1638400
+E=400 T=64 k=10 staging slots  3 (fork), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 1638400
+E=400 T=64 k=10 staging slots  3, CPU jobs 512 (served 214): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 1638400
+E=400 T=64 k=10 staging slots 64 (fork), CPU jobs 512 (served 428): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 1638400
+E=400 T=64 k=10 staging slots 64, CPU jobs 24 (served 24): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 1638400
+E=400 T=64 k=10 staging slots 64 (fork), CPU jobs 24 (served 48): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 1638400
+E=400 T=64 k=10 staging slots 64 (fork), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 1638400
+  landing: 214 staged misses, landed -1 -1 -1 -1
+E=400 T=64 k=10 staging slots 64 (fork), CPU jobs 24 (served 72): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 1638400
+  landing: 190 staged misses, landed -1 -1 -1 -1
+E=400 T=64 k=10 staging slots  3, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 1638400
+  landing: 214 staged misses, landed -1 -1 -1 -1
+E=400 T=64 k=10 staging slots 64, CPU jobs 8 (served 161): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 1638400
+E=400 T=64 k=10 staging slots  3, CPU jobs 8 (served 322): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 1638400
+E=400 T=64 k=10 staging slots  0, CPU jobs 8 (served 483): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 1638400
+E=400 T=64 k=10 staging slots 64 (fork), CPU jobs 8 (served 644): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 1638400
+E=400 T=64 k=10 staging slots  0 (streamed), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 1638400
+E=400 T=64 k=10 staging slots  3 (streamed), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 1638400
+E=400 T=64 k=10 staging slots 64 (streamed), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 1638400
+E=400 T=64 k=10 staging slots 64 (fork) (streamed), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 1638400
+E=400 T=64 k=10 staging slots 64, CPU jobs 8 (served 8): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 1638400
+E=400 T=64 k=10 staging slots  0, CPU jobs 8 (served 16): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 1638400
+E=400 T=64 k=10 staging slots 64 (streamed), CPU jobs 8 (served 24): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 1638400
+E=400 T=64 k=10 staging slots  0 (host table), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 1638400
+E=400 T=64 k=10 staging slots  3 (host table), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 1638400
+E=400 T=64 k=10 staging slots 64 (fork) (host table), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 1638400
+E=400 T=64 k=10 staging slots 64 (fork) (host table), CPU jobs 2 (served 6): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 1638400
+E=400 T=64 k=10 staging slots  3 (host table), CPU jobs 512 (served 642): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 1638400
+E=400 T=64 k=10 staging slots 64 (host table), CPU jobs 8 (served 805): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 1638400
+E=400 T=64 k=10 staging slots  3 (host table, SSD-only experts), CPU jobs 512 (served 214): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 1638400
+E=400 T=64 k=10 staging slots 64 (fork) (host table, SSD-only experts), CPU jobs 512 (served 428): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 1638400
+E=400 T=64 k=10 staging slots  0 (host table, SSD-only experts), CPU jobs 512 (served 642): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 1638400
+E=400 T=64 k=10 staging slots  3 (SSD-only experts), 100 unserved: error word 0xff01
+E=400 T=64 k=10 staging slots 64 (SSD-only experts), 100 unserved: error word 0xff01
+E=400 T=64 k=10 staging slots  3 (SSD-only experts), 108 unserved: error word 0xff01
+  fetch: 108 records requested, 108 consumed
+E=400 T=64 k=10 staging slots  3 (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 1638400
+  fetch: 108 records requested, 108 consumed
+E=400 T=64 k=10 staging slots  1 (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 1638400
+  fetch: 108 records requested, 108 consumed
+E=400 T=64 k=10 staging slots 16 (host table, SSD-only experts fetched, overlap), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 1638400
+  fetch: 108 records requested, 108 consumed
+E=400 T=64 k=10 staging slots 64 (fork) (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 1638400
+  fetch: 108 records requested, 108 consumed
+E=400 T=64 k=10 staging slots 64 (fork) (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 1638400
+  landing: 214 staged misses, landed -1 -1 -1 -1
+  fetch: 100 records requested, 100 consumed
+E=400 T=64 k=10 staging slots  3 (host table, SSD-only experts fetched), CPU jobs 8 (served 24): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 1638400
+  fetch: 100 records requested, 100 consumed
+E=400 T=64 k=10 staging slots 64 (fork) (host table, SSD-only experts fetched), CPU jobs 8 (served 32): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 1638400
+E=400 T=64 k=10 staging slots 16 (host table, SSD-only experts fetched, overlap), CPU jobs 512 (served 856): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 1638400
+E=400 T=64 k=10 staging slots  3 (fetch, failing host): 108 records requested, error word 0x50005
+E=400 T=64 k=10 staging slots  3 (fetch, silent host): 108 records requested, error word 0x5ff02
+E=400 T=64 k=10 idle GPU only: call 12.50 ms busy, +0.08 ms idle (median of 5, max +0.18)
+E=400 T=64 k=10 staging slots 64, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 1638400
+E=400 T=64 k=10 idle service: call 12.59 ms busy, +3.25 ms idle (median of 5, max +7.42)
+E=400 T=64 k=10 staging slots 64, CPU jobs 8 (served 80): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 1638400
+E=400 T=64 k=10 idle service after wake(): call 12.56 ms busy, +0.02 ms idle (median of 5, max +0.24)
+E=400 T=64 k=10 staging slots 64, CPU jobs 8 (served 144): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 1638400
+E=512 T=512 k=10 staging slots  0, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+E=512 T=512 k=10 staging slots  1, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+E=512 T=512 k=10 staging slots  3, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+E=512 T=512 k=10 staging slots 64, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+E=512 T=512 k=10 staging slots  3, CPU jobs 2 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+E=512 T=512 k=10 staging slots 64, CPU jobs 8 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+E=512 T=512 k=10 staging slots  0, CPU jobs 8 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+E=512 T=512 k=10 staging slots 64 (fork), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+E=512 T=512 k=10 staging slots 64 (fork), CPU jobs 2 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+E=512 T=512 k=10 staging slots  3 (fork), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+E=512 T=512 k=10 staging slots  3, CPU jobs 512 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+E=512 T=512 k=10 staging slots 64 (fork), CPU jobs 512 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+E=512 T=512 k=10 staging slots 64, CPU jobs 24 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+E=512 T=512 k=10 staging slots 64 (fork), CPU jobs 24 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+E=512 T=512 k=10 staging slots 64 (fork), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+  landing: 341 staged misses, landed -1 -1 -1 -1
+E=512 T=512 k=10 staging slots 64 (fork), CPU jobs 24 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+  landing: 341 staged misses, landed -1 -1 -1 -1
+E=512 T=512 k=10 staging slots  3, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+  landing: 341 staged misses, landed -1 -1 -1 -1
+E=512 T=512 k=10 staging slots 64, CPU jobs 8 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+E=512 T=512 k=10 staging slots  3, CPU jobs 8 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+E=512 T=512 k=10 staging slots  0, CPU jobs 8 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+E=512 T=512 k=10 staging slots 64 (fork), CPU jobs 8 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+E=512 T=512 k=10 staging slots  0 (streamed), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+E=512 T=512 k=10 staging slots  3 (streamed), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+E=512 T=512 k=10 staging slots 64 (streamed), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+E=512 T=512 k=10 staging slots 64 (fork) (streamed), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+E=512 T=512 k=10 staging slots 64, CPU jobs 8 (served 108): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+E=512 T=512 k=10 staging slots  0, CPU jobs 8 (served 216): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+E=512 T=512 k=10 staging slots 64 (streamed), CPU jobs 8 (served 277): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+E=512 T=512 k=10 staging slots  0 (host table), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+E=512 T=512 k=10 staging slots  3 (host table), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+E=512 T=512 k=10 staging slots 64 (fork) (host table), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+E=512 T=512 k=10 staging slots 64 (fork) (host table), CPU jobs 2 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+E=512 T=512 k=10 staging slots  3 (host table), CPU jobs 512 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+E=512 T=512 k=10 staging slots 64 (host table), CPU jobs 8 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+E=512 T=512 k=10 staging slots  3 (SSD-only experts), 50 unserved: error word 0xff01
+E=512 T=512 k=10 staging slots 64 (SSD-only experts), 50 unserved: error word 0xff01
+E=512 T=512 k=10 staging slots  0 (SSD-only experts), 50 unserved: error word 0xff01
+E=512 T=512 k=10 staging slots  3 (SSD-only experts), 50 unserved: error word 0xff01
+E=512 T=512 k=10 staging slots 64 (SSD-only experts), 50 unserved: error word 0xff01
+E=512 T=512 k=10 staging slots  3 (SSD-only experts), 50 unserved: error word 0xff01
+  fetch: 171 records requested, 171 consumed
+E=512 T=512 k=10 staging slots  3 (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+  fetch: 171 records requested, 171 consumed
+E=512 T=512 k=10 staging slots  1 (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+  fetch: 171 records requested, 171 consumed
+E=512 T=512 k=10 staging slots 16 (host table, SSD-only experts fetched, overlap), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+  fetch: 171 records requested, 171 consumed
+E=512 T=512 k=10 staging slots 64 (fork) (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+  fetch: 171 records requested, 171 consumed
+E=512 T=512 k=10 staging slots 64 (fork) (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+  landing: 341 staged misses, landed -1 -1 -1 -1
+  fetch: 171 records requested, 171 consumed
+E=512 T=512 k=10 staging slots  3 (host table, SSD-only experts fetched), CPU jobs 8 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+  fetch: 171 records requested, 171 consumed
+E=512 T=512 k=10 staging slots 64 (fork) (host table, SSD-only experts fetched), CPU jobs 8 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+  fetch: 171 records requested, 171 consumed
+E=512 T=512 k=10 staging slots 16 (host table, SSD-only experts fetched, overlap), CPU jobs 512 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+E=512 T=512 k=10 staging slots  3 (fetch, failing host): 171 records requested, error word 0x50005
+E=512 T=512 k=10 staging slots  3 (fetch, silent host): 171 records requested, error word 0x5ff02
+E=512 T=512 k=10 idle GPU only: call 22.83 ms busy, +0.05 ms idle (median of 5, max +0.12)
+E=512 T=512 k=10 staging slots 64, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+E=512 T=512 k=10 idle service: call 22.88 ms busy, +-0.00 ms idle (median of 5, max +0.08)
+E=512 T=512 k=10 staging slots 64, CPU jobs 8 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+E=512 T=512 k=10 idle service after wake(): call 22.83 ms busy, +0.06 ms idle (median of 5, max +0.08)
+E=512 T=512 k=10 staging slots 64, CPU jobs 8 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+E=512 T=2048 k=10 staging slots  0, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 52428800
+E=512 T=2048 k=10 staging slots  1, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 52428800
+E=512 T=2048 k=10 staging slots  3, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 52428800
+E=512 T=2048 k=10 staging slots 64, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 52428800
+E=512 T=2048 k=10 staging slots  3, CPU jobs 2 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 52428800
+E=512 T=2048 k=10 staging slots 64, CPU jobs 8 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 52428800
+E=512 T=2048 k=10 staging slots  0, CPU jobs 8 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 52428800
+E=512 T=2048 k=10 staging slots 64 (fork), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 52428800
+E=512 T=2048 k=10 staging slots 64 (fork), CPU jobs 2 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 52428800
+E=512 T=2048 k=10 staging slots  3 (fork), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 52428800
+E=512 T=2048 k=10 staging slots  3, CPU jobs 512 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 52428800
+E=512 T=2048 k=10 staging slots 64 (fork), CPU jobs 512 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 52428800
+E=512 T=2048 k=10 staging slots 64, CPU jobs 24 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 52428800
+E=512 T=2048 k=10 staging slots 64 (fork), CPU jobs 24 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 52428800
+E=512 T=2048 k=10 staging slots 64 (fork), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 52428800
+  landing: 341 staged misses, landed -1 -1 -1 -1
+E=512 T=2048 k=10 staging slots 64 (fork), CPU jobs 24 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 52428800
+  landing: 341 staged misses, landed -1 -1 -1 -1
+E=512 T=2048 k=10 staging slots  3, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 52428800
+  landing: 341 staged misses, landed -1 -1 -1 -1
+E=512 T=2048 k=10 staging slots 64, CPU jobs 8 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 52428800
+E=512 T=2048 k=10 staging slots  3, CPU jobs 8 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 52428800
+E=512 T=2048 k=10 staging slots  0, CPU jobs 8 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 52428800
+E=512 T=2048 k=10 staging slots 64 (fork), CPU jobs 8 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 52428800
+E=512 T=2048 k=10 staging slots  0 (streamed), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 52428800
+E=512 T=2048 k=10 staging slots  3 (streamed), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 52428800
+E=512 T=2048 k=10 staging slots 64 (streamed), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 52428800
+E=512 T=2048 k=10 staging slots 64 (fork) (streamed), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 52428800
+E=512 T=2048 k=10 staging slots 64, CPU jobs 8 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 52428800
+E=512 T=2048 k=10 staging slots  0, CPU jobs 8 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 52428800
+E=512 T=2048 k=10 staging slots 64 (streamed), CPU jobs 8 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 52428800
+E=512 T=2048 k=10 staging slots  0 (host table), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 52428800
+E=512 T=2048 k=10 staging slots  3 (host table), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 52428800
+E=512 T=2048 k=10 staging slots 64 (fork) (host table), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 52428800
+E=512 T=2048 k=10 staging slots 64 (fork) (host table), CPU jobs 2 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 52428800
+E=512 T=2048 k=10 staging slots  3 (host table), CPU jobs 512 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 52428800
+E=512 T=2048 k=10 staging slots 64 (host table), CPU jobs 8 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 52428800
+E=512 T=2048 k=10 staging slots  3 (host table, SSD-only experts), CPU jobs 512 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 52428800
+E=512 T=2048 k=10 staging slots 64 (fork) (host table, SSD-only experts), CPU jobs 512 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 52428800
+E=512 T=2048 k=10 staging slots  0 (host table, SSD-only experts), CPU jobs 512 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 52428800
+E=512 T=2048 k=10 staging slots  3 (host table, SSD-only experts), CPU jobs 8 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 52428800
+E=512 T=2048 k=10 staging slots 64 (fork) (host table, SSD-only experts), CPU jobs 8 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 52428800
+E=512 T=2048 k=10 staging slots  3 (host table, SSD-only experts), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 52428800
+  fetch: 171 records requested, 171 consumed
+E=512 T=2048 k=10 staging slots  3 (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 52428800
+  fetch: 171 records requested, 171 consumed
+E=512 T=2048 k=10 staging slots  1 (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 52428800
+  fetch: 171 records requested, 171 consumed
+E=512 T=2048 k=10 staging slots 16 (host table, SSD-only experts fetched, overlap), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 52428800
+  fetch: 171 records requested, 171 consumed
+E=512 T=2048 k=10 staging slots 64 (fork) (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 52428800
+  fetch: 171 records requested, 171 consumed
+E=512 T=2048 k=10 staging slots 64 (fork) (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 52428800
+  landing: 341 staged misses, landed -1 -1 -1 -1
+  fetch: 171 records requested, 171 consumed
+E=512 T=2048 k=10 staging slots  3 (host table, SSD-only experts fetched), CPU jobs 8 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 52428800
+  fetch: 171 records requested, 171 consumed
+E=512 T=2048 k=10 staging slots 64 (fork) (host table, SSD-only experts fetched), CPU jobs 8 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 52428800
+  fetch: 171 records requested, 171 consumed
+E=512 T=2048 k=10 staging slots 16 (host table, SSD-only experts fetched, overlap), CPU jobs 512 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 52428800
+E=512 T=2048 k=10 staging slots  3 (fetch, failing host): 171 records requested, error word 0x50005
+E=512 T=2048 k=10 staging slots  3 (fetch, silent host): 171 records requested, error word 0x5ff02
+E=512 T=2048 k=10 idle GPU only: call 32.01 ms busy, +0.16 ms idle (median of 5, max +0.31)
+E=512 T=2048 k=10 staging slots 64, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 52428800
+E=512 T=2048 k=10 idle service: call 32.20 ms busy, +-0.04 ms idle (median of 5, max +0.04)
+E=512 T=2048 k=10 staging slots 64, CPU jobs 8 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 52428800
+E=512 T=2048 k=10 idle service after wake(): call 32.13 ms busy, +0.06 ms idle (median of 5, max +0.09)
+E=512 T=2048 k=10 staging slots 64, CPU jobs 8 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 52428800
+--- W4A16 experts
+E=12 T=1 k=10 staging slots  0, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots  1, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots  3, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots 64, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots  3, CPU jobs 2 (served 2): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots 64, CPU jobs 8 (served 4): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots  0, CPU jobs 8 (served 8): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots 64 (fork), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots 64 (fork), CPU jobs 2 (served 4): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots  3 (fork), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots  3, CPU jobs 512 (served 6): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots 64 (fork), CPU jobs 512 (served 12): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots 64, CPU jobs 24 (served 3): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots 64 (fork), CPU jobs 24 (served 6): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots 64 (fork), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+  landing: 6 staged misses, landed 2 -1 5 7
+E=12 T=1 k=10 staging slots 64 (fork), CPU jobs 24 (served 9): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+  landing: 3 staged misses, landed 7 -1 10 -1
+E=12 T=1 k=10 staging slots  3, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+  landing: 6 staged misses, landed -1 -1 -1 -1
+E=12 T=1 k=10 staging slots 64, CPU jobs 8 (served 5): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots  3, CPU jobs 8 (served 10): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots  0, CPU jobs 8 (served 15): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots 64 (fork), CPU jobs 8 (served 20): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots  0 (streamed), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots  3 (streamed), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots 64 (streamed), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots 64 (fork) (streamed), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots 64, CPU jobs 8 (served 6): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots  0, CPU jobs 8 (served 12): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots 64 (streamed), CPU jobs 8 (served 16): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots  0 (host table), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots  3 (host table), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots 64 (fork) (host table), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots 64 (fork) (host table), CPU jobs 2 (served 6): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots  3 (host table), CPU jobs 512 (served 18): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots 64 (host table), CPU jobs 8 (served 25): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots  3 (host table, SSD-only experts), CPU jobs 512 (served 6): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots 64 (fork) (host table, SSD-only experts), CPU jobs 512 (served 12): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots  0 (host table, SSD-only experts), CPU jobs 512 (served 18): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots  3 (host table, SSD-only experts), CPU jobs 8 (served 5): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots 64 (fork) (host table, SSD-only experts), CPU jobs 8 (served 10): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots  3 (SSD-only experts), 3 unserved: error word 0xff01
+  fetch: 3 records requested, 3 consumed
+E=12 T=1 k=10 staging slots  3 (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+  fetch: 3 records requested, 3 consumed
+E=12 T=1 k=10 staging slots  1 (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+  fetch: 3 records requested, 3 consumed
+E=12 T=1 k=10 staging slots 16 (host table, SSD-only experts fetched, overlap), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+  fetch: 3 records requested, 3 consumed
+E=12 T=1 k=10 staging slots 64 (fork) (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+  fetch: 3 records requested, 3 consumed
+E=12 T=1 k=10 staging slots 64 (fork) (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+  landing: 6 staged misses, landed 2 -1 8 4
+E=12 T=1 k=10 staging slots  3 (host table, SSD-only experts fetched), CPU jobs 8 (served 15): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots 64 (fork) (host table, SSD-only experts fetched), CPU jobs 8 (served 20): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots 16 (host table, SSD-only experts fetched, overlap), CPU jobs 512 (served 24): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots  3 (fetch, failing host): 3 records requested, error word 0
+E=12 T=1 k=10 staging slots  3 (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 staging slots  3 (fetch, silent host): 3 records requested, error word 0x5ff02
+E=12 T=1 k=10 idle GPU only: call 0.43 ms busy, +0.10 ms idle (median of 5, max +0.11)
+E=12 T=1 k=10 staging slots 64, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 idle service: call 0.26 ms busy, +0.53 ms idle (median of 5, max +1.08)
+E=12 T=1 k=10 staging slots 64, CPU jobs 8 (served 40): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+E=12 T=1 k=10 idle service after wake(): call 0.22 ms busy, +0.51 ms idle (median of 5, max +0.54)
+E=12 T=1 k=10 staging slots 64, CPU jobs 8 (served 72): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 25600
+silent CPU host: no error after 1.00 s, error word 0x7ff02
+--- W4A16 experts
+E=24 T=8 k=10 staging slots  0, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots  1, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots  3, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots 64, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots  3, CPU jobs 2 (served 2): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots 64, CPU jobs 8 (served 8): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots  0, CPU jobs 8 (served 16): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots 64 (fork), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots 64 (fork), CPU jobs 2 (served 4): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots  3 (fork), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots  3, CPU jobs 512 (served 16): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots 64 (fork), CPU jobs 512 (served 32): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots 64, CPU jobs 24 (served 4): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots 64 (fork), CPU jobs 24 (served 8): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots 64 (fork), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+  landing: 16 staged misses, landed 1 -1 4 5
+E=24 T=8 k=10 staging slots 64 (fork), CPU jobs 24 (served 12): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+  landing: 12 staged misses, landed 1 -1 4 5
+E=24 T=8 k=10 staging slots  3, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+  landing: 16 staged misses, landed -1 -1 -1 -1
+E=24 T=8 k=10 staging slots 64, CPU jobs 8 (served 8): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots  3, CPU jobs 8 (served 16): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots  0, CPU jobs 8 (served 24): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots 64 (fork), CPU jobs 8 (served 32): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots  0 (streamed), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots  3 (streamed), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots 64 (streamed), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots 64 (fork) (streamed), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots 64, CPU jobs 8 (served 8): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots  0, CPU jobs 8 (served 16): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots 64 (streamed), CPU jobs 8 (served 24): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots  0 (host table), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots  3 (host table), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots 64 (fork) (host table), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots 64 (fork) (host table), CPU jobs 2 (served 6): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots  3 (host table), CPU jobs 512 (served 48): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots 64 (host table), CPU jobs 8 (served 40): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots  3 (host table, SSD-only experts), CPU jobs 512 (served 16): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots 64 (fork) (host table, SSD-only experts), CPU jobs 512 (served 32): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots  0 (host table, SSD-only experts), CPU jobs 512 (served 48): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots  3 (host table, SSD-only experts), CPU jobs 8 (served 8): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots 64 (fork) (host table, SSD-only experts), CPU jobs 8 (served 16): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots  3 (SSD-only experts), 8 unserved: error word 0xff01
+  fetch: 8 records requested, 8 consumed
+E=24 T=8 k=10 staging slots  3 (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+  fetch: 8 records requested, 8 consumed
+E=24 T=8 k=10 staging slots  1 (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+  fetch: 8 records requested, 8 consumed
+E=24 T=8 k=10 staging slots 16 (host table, SSD-only experts fetched, overlap), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+  fetch: 8 records requested, 8 consumed
+E=24 T=8 k=10 staging slots 64 (fork) (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+  fetch: 8 records requested, 8 consumed
+E=24 T=8 k=10 staging slots 64 (fork) (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+  landing: 16 staged misses, landed 2 -1 8 11
+E=24 T=8 k=10 staging slots  3 (host table, SSD-only experts fetched), CPU jobs 8 (served 24): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots 64 (fork) (host table, SSD-only experts fetched), CPU jobs 8 (served 32): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots 16 (host table, SSD-only experts fetched, overlap), CPU jobs 512 (served 64): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 staging slots  3 (fetch, failing host): 8 records requested, error word 0x50005
+E=24 T=8 k=10 staging slots  3 (fetch, silent host): 8 records requested, error word 0x5ff02
+E=24 T=8 k=10 idle GPU only: call 1.06 ms busy, +0.04 ms idle (median of 5, max +0.06)
+E=24 T=8 k=10 staging slots 64, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 idle service: call 0.82 ms busy, +0.49 ms idle (median of 5, max +0.65)
+E=24 T=8 k=10 staging slots 64, CPU jobs 8 (served 80): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+E=24 T=8 k=10 idle service after wake(): call 0.68 ms busy, +0.51 ms idle (median of 5, max +0.67)
+E=24 T=8 k=10 staging slots 64, CPU jobs 8 (served 144): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 204800
+--- W4A16 experts
+E=9 T=5 k=3 staging slots  0, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots  1, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots  3, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots 64, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots  3, CPU jobs 2 (served 2): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots 64, CPU jobs 8 (served 4): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots  0, CPU jobs 8 (served 8): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots 64 (fork), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots 64 (fork), CPU jobs 2 (served 4): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots  3 (fork), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots  3, CPU jobs 512 (served 5): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots 64 (fork), CPU jobs 512 (served 10): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots 64, CPU jobs 24 (served 3): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots 64 (fork), CPU jobs 24 (served 6): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots 64 (fork), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+  landing: 5 staged misses, landed 1 -1 5 7
+E=9 T=5 k=3 staging slots 64 (fork), CPU jobs 24 (served 9): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+  landing: 2 staged misses, landed 1 -1 -1 -1
+E=9 T=5 k=3 staging slots  3, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+  landing: 5 staged misses, landed -1 -1 -1 -1
+E=9 T=5 k=3 staging slots 64, CPU jobs 8 (served 4): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots  3, CPU jobs 8 (served 8): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots  0, CPU jobs 8 (served 12): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots 64 (fork), CPU jobs 8 (served 16): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots  0 (streamed), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots  3 (streamed), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots 64 (streamed), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots 64 (fork) (streamed), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots 64, CPU jobs 8 (served 5): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots  0, CPU jobs 8 (served 10): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots 64 (streamed), CPU jobs 8 (served 12): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots  0 (host table), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots  3 (host table), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots 64 (fork) (host table), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots 64 (fork) (host table), CPU jobs 2 (served 6): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots  3 (host table), CPU jobs 512 (served 15): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots 64 (host table), CPU jobs 8 (served 20): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots  3 (host table, SSD-only experts), CPU jobs 512 (served 5): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots 64 (fork) (host table, SSD-only experts), CPU jobs 512 (served 10): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots  0 (host table, SSD-only experts), CPU jobs 512 (served 15): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots  3 (host table, SSD-only experts), CPU jobs 8 (served 4): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots 64 (fork) (host table, SSD-only experts), CPU jobs 8 (served 8): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots  3 (SSD-only experts), 2 unserved: error word 0xff01
+  fetch: 2 records requested, 2 consumed
+E=9 T=5 k=3 staging slots  3 (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+  fetch: 2 records requested, 2 consumed
+E=9 T=5 k=3 staging slots  1 (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+  fetch: 2 records requested, 2 consumed
+E=9 T=5 k=3 staging slots 16 (host table, SSD-only experts fetched, overlap), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+  fetch: 2 records requested, 2 consumed
+E=9 T=5 k=3 staging slots 64 (fork) (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+  fetch: 2 records requested, 2 consumed
+E=9 T=5 k=3 staging slots 64 (fork) (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+  landing: 5 staged misses, landed 2 -1 8 1
+E=9 T=5 k=3 staging slots  3 (host table, SSD-only experts fetched), CPU jobs 8 (served 12): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots 64 (fork) (host table, SSD-only experts fetched), CPU jobs 8 (served 16): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots 16 (host table, SSD-only experts fetched, overlap), CPU jobs 512 (served 20): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots  3 (fetch, failing host): 2 records requested, error word 0
+E=9 T=5 k=3 staging slots  3 (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 staging slots  3 (fetch, silent host): 2 records requested, error word 0x5ff02
+E=9 T=5 k=3 idle GPU only: call 0.38 ms busy, +0.06 ms idle (median of 5, max +0.08)
+E=9 T=5 k=3 staging slots 64, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 idle service: call 0.31 ms busy, +0.50 ms idle (median of 5, max +0.72)
+E=9 T=5 k=3 staging slots 64, CPU jobs 8 (served 40): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+E=9 T=5 k=3 idle service after wake(): call 0.21 ms busy, +0.71 ms idle (median of 5, max +0.86)
+E=9 T=5 k=3 staging slots 64, CPU jobs 8 (served 72): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 38400
+--- W4A16 experts
+E=9 T=4 k=3 staging slots  0, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots  1, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots  3, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots 64, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots  3, CPU jobs 2 (served 2): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots 64, CPU jobs 8 (served 4): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots  0, CPU jobs 8 (served 8): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots 64 (fork), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots 64 (fork), CPU jobs 2 (served 4): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots  3 (fork), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots  3, CPU jobs 512 (served 5): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots 64 (fork), CPU jobs 512 (served 10): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots 64, CPU jobs 24 (served 3): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots 64 (fork), CPU jobs 24 (served 6): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots 64 (fork), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+  landing: 5 staged misses, landed 1 -1 5 7
+E=9 T=4 k=3 staging slots 64 (fork), CPU jobs 24 (served 9): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+  landing: 2 staged misses, landed 5 -1 -1 -1
+E=9 T=4 k=3 staging slots  3, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+  landing: 5 staged misses, landed -1 -1 -1 -1
+E=9 T=4 k=3 staging slots 64, CPU jobs 8 (served 4): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots  3, CPU jobs 8 (served 8): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots  0, CPU jobs 8 (served 12): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots 64 (fork), CPU jobs 8 (served 16): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots  0 (streamed), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots  3 (streamed), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots 64 (streamed), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots 64 (fork) (streamed), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots 64, CPU jobs 8 (served 5): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots  0, CPU jobs 8 (served 10): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots 64 (streamed), CPU jobs 8 (served 12): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots  0 (host table), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots  3 (host table), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots 64 (fork) (host table), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots 64 (fork) (host table), CPU jobs 2 (served 6): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots  3 (host table), CPU jobs 512 (served 15): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots 64 (host table), CPU jobs 8 (served 20): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots  3 (host table, SSD-only experts), CPU jobs 512 (served 5): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots 64 (fork) (host table, SSD-only experts), CPU jobs 512 (served 10): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots  0 (host table, SSD-only experts), CPU jobs 512 (served 15): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots  3 (host table, SSD-only experts), CPU jobs 8 (served 5): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots 64 (fork) (host table, SSD-only experts), CPU jobs 8 (served 10): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots  3 (SSD-only experts), 3 unserved: error word 0xff01
+  fetch: 3 records requested, 3 consumed
+E=9 T=4 k=3 staging slots  3 (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+  fetch: 3 records requested, 3 consumed
+E=9 T=4 k=3 staging slots  1 (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+  fetch: 3 records requested, 3 consumed
+E=9 T=4 k=3 staging slots 16 (host table, SSD-only experts fetched, overlap), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+  fetch: 3 records requested, 3 consumed
+E=9 T=4 k=3 staging slots 64 (fork) (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+  fetch: 3 records requested, 3 consumed
+E=9 T=4 k=3 staging slots 64 (fork) (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+  landing: 5 staged misses, landed 5 -1 1 4
+E=9 T=4 k=3 staging slots  3 (host table, SSD-only experts fetched), CPU jobs 8 (served 15): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots 64 (fork) (host table, SSD-only experts fetched), CPU jobs 8 (served 20): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots 16 (host table, SSD-only experts fetched, overlap), CPU jobs 512 (served 20): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots  3 (fetch, failing host): 3 records requested, error word 0
+E=9 T=4 k=3 staging slots  3 (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 staging slots  3 (fetch, silent host): 3 records requested, error word 0x5ff02
+E=9 T=4 k=3 idle GPU only: call 0.40 ms busy, +0.05 ms idle (median of 5, max +0.06)
+E=9 T=4 k=3 staging slots 64, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 idle service: call 0.38 ms busy, +0.55 ms idle (median of 5, max +0.78)
+E=9 T=4 k=3 staging slots 64, CPU jobs 8 (served 40): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+E=9 T=4 k=3 idle service after wake(): call 0.24 ms busy, +0.59 ms idle (median of 5, max +0.65)
+E=9 T=4 k=3 staging slots 64, CPU jobs 8 (served 72): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 30720
+--- W4A16 experts
+E=9 T=12 k=3 staging slots  0, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots  1, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots  3, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots 64, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots  3, CPU jobs 2 (served 2): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots 64, CPU jobs 8 (served 4): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots  0, CPU jobs 8 (served 8): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots 64 (fork), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots 64 (fork), CPU jobs 2 (served 4): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots  3 (fork), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots  3, CPU jobs 512 (served 6): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots 64 (fork), CPU jobs 512 (served 12): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots 64, CPU jobs 24 (served 2): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots 64 (fork), CPU jobs 24 (served 4): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots 64 (fork), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+  landing: 6 staged misses, landed -1 -1 -1 -1
+E=9 T=12 k=3 staging slots 64 (fork), CPU jobs 24 (served 6): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+  landing: 4 staged misses, landed -1 -1 -1 -1
+E=9 T=12 k=3 staging slots  3, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+  landing: 6 staged misses, landed -1 -1 -1 -1
+E=9 T=12 k=3 staging slots 64, CPU jobs 8 (served 5): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots  3, CPU jobs 8 (served 10): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots  0, CPU jobs 8 (served 15): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots 64 (fork), CPU jobs 8 (served 20): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots  0 (streamed), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots  3 (streamed), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots 64 (streamed), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots 64 (fork) (streamed), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots 64, CPU jobs 8 (served 6): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots  0, CPU jobs 8 (served 12): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots 64 (streamed), CPU jobs 8 (served 15): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots  0 (host table), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots  3 (host table), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots 64 (fork) (host table), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots 64 (fork) (host table), CPU jobs 2 (served 6): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots  3 (host table), CPU jobs 512 (served 18): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots 64 (host table), CPU jobs 8 (served 25): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots  3 (host table, SSD-only experts), CPU jobs 512 (served 6): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots 64 (fork) (host table, SSD-only experts), CPU jobs 512 (served 12): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots  0 (host table, SSD-only experts), CPU jobs 512 (served 18): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots  3 (host table, SSD-only experts), CPU jobs 8 (served 5): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots 64 (fork) (host table, SSD-only experts), CPU jobs 8 (served 10): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots  3 (SSD-only experts), 3 unserved: error word 0xff01
+  fetch: 3 records requested, 3 consumed
+E=9 T=12 k=3 staging slots  3 (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+  fetch: 3 records requested, 3 consumed
+E=9 T=12 k=3 staging slots  1 (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+  fetch: 3 records requested, 3 consumed
+E=9 T=12 k=3 staging slots 16 (host table, SSD-only experts fetched, overlap), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+  fetch: 3 records requested, 3 consumed
+E=9 T=12 k=3 staging slots 64 (fork) (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+  fetch: 3 records requested, 3 consumed
+E=9 T=12 k=3 staging slots 64 (fork) (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+  landing: 6 staged misses, landed -1 -1 -1 -1
+E=9 T=12 k=3 staging slots  3 (host table, SSD-only experts fetched), CPU jobs 8 (served 15): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots 64 (fork) (host table, SSD-only experts fetched), CPU jobs 8 (served 20): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots 16 (host table, SSD-only experts fetched, overlap), CPU jobs 512 (served 24): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots  3 (fetch, failing host): 3 records requested, error word 0
+E=9 T=12 k=3 staging slots  3 (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 staging slots  3 (fetch, silent host): 3 records requested, error word 0x5ff02
+E=9 T=12 k=3 idle GPU only: call 0.50 ms busy, +0.07 ms idle (median of 5, max +0.13)
+E=9 T=12 k=3 staging slots 64, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 idle service: call 0.41 ms busy, +0.68 ms idle (median of 5, max +0.74)
+E=9 T=12 k=3 staging slots 64, CPU jobs 8 (served 40): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+E=9 T=12 k=3 idle service after wake(): call 0.33 ms busy, +0.75 ms idle (median of 5, max +0.77)
+E=9 T=12 k=3 staging slots 64, CPU jobs 8 (served 72): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 92160
+--- W4A16 experts
+E=96 T=10 k=10 staging slots  0, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots  1, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots  3, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots 64, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots  3, CPU jobs 2 (served 2): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots 64, CPU jobs 8 (served 8): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots  0, CPU jobs 8 (served 16): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots 64 (fork), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots 64 (fork), CPU jobs 2 (served 4): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots  3 (fork), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots  3, CPU jobs 512 (served 41): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots 64 (fork), CPU jobs 512 (served 82): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots 64, CPU jobs 24 (served 21): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots 64 (fork), CPU jobs 24 (served 42): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots 64 (fork), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+  landing: 41 staged misses, landed -1 -1 -1 -1
+E=96 T=10 k=10 staging slots 64 (fork), CPU jobs 24 (served 63): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+  landing: 20 staged misses, landed -1 -1 -1 -1
+E=96 T=10 k=10 staging slots  3, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+  landing: 41 staged misses, landed -1 -1 -1 -1
+E=96 T=10 k=10 staging slots 64, CPU jobs 8 (served 31): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots  3, CPU jobs 8 (served 62): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots  0, CPU jobs 8 (served 93): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots 64 (fork), CPU jobs 8 (served 124): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots  0 (streamed), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots  3 (streamed), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots 64 (streamed), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots 64 (fork) (streamed), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots 64, CPU jobs 8 (served 8): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots  0, CPU jobs 8 (served 16): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots 64 (streamed), CPU jobs 8 (served 24): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots  0 (host table), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots  3 (host table), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots 64 (fork) (host table), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots 64 (fork) (host table), CPU jobs 2 (served 6): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots  3 (host table), CPU jobs 512 (served 123): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots 64 (host table), CPU jobs 8 (served 155): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots  3 (host table, SSD-only experts), CPU jobs 512 (served 41): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots 64 (fork) (host table, SSD-only experts), CPU jobs 512 (served 82): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots  0 (host table, SSD-only experts), CPU jobs 512 (served 123): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots  3 (SSD-only experts), 11 unserved: error word 0xff01
+E=96 T=10 k=10 staging slots 64 (SSD-only experts), 11 unserved: error word 0xff01
+E=96 T=10 k=10 staging slots  3 (SSD-only experts), 19 unserved: error word 0xff01
+  fetch: 19 records requested, 19 consumed
+E=96 T=10 k=10 staging slots  3 (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+  fetch: 19 records requested, 19 consumed
+E=96 T=10 k=10 staging slots  1 (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+  fetch: 19 records requested, 19 consumed
+E=96 T=10 k=10 staging slots 16 (host table, SSD-only experts fetched, overlap), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+  fetch: 19 records requested, 19 consumed
+E=96 T=10 k=10 staging slots 64 (fork) (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+  fetch: 19 records requested, 19 consumed
+E=96 T=10 k=10 staging slots 64 (fork) (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+  landing: 41 staged misses, landed -1 -1 -1 -1
+  fetch: 11 records requested, 11 consumed
+E=96 T=10 k=10 staging slots  3 (host table, SSD-only experts fetched), CPU jobs 8 (served 24): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+  fetch: 11 records requested, 11 consumed
+E=96 T=10 k=10 staging slots 64 (fork) (host table, SSD-only experts fetched), CPU jobs 8 (served 32): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots 16 (host table, SSD-only experts fetched, overlap), CPU jobs 512 (served 164): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 staging slots  3 (fetch, failing host): 19 records requested, error word 0x50005
+E=96 T=10 k=10 staging slots  3 (fetch, silent host): 19 records requested, error word 0x5ff02
+E=96 T=10 k=10 idle GPU only: call 2.52 ms busy, +0.07 ms idle (median of 5, max +0.15)
+E=96 T=10 k=10 staging slots 64, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 idle service: call 2.28 ms busy, +0.12 ms idle (median of 5, max +0.18)
+E=96 T=10 k=10 staging slots 64, CPU jobs 8 (served 80): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+E=96 T=10 k=10 idle service after wake(): call 2.19 ms busy, +0.22 ms idle (median of 5, max +0.26)
+E=96 T=10 k=10 staging slots 64, CPU jobs 8 (served 144): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 256000
+--- W4A16 experts
+E=512 T=512 k=10 staging slots  0, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+E=512 T=512 k=10 staging slots  1, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+E=512 T=512 k=10 staging slots  3, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+E=512 T=512 k=10 staging slots 64, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+E=512 T=512 k=10 staging slots  3, CPU jobs 2 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+E=512 T=512 k=10 staging slots 64, CPU jobs 8 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+E=512 T=512 k=10 staging slots  0, CPU jobs 8 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+E=512 T=512 k=10 staging slots 64 (fork), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+E=512 T=512 k=10 staging slots 64 (fork), CPU jobs 2 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+E=512 T=512 k=10 staging slots  3 (fork), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+E=512 T=512 k=10 staging slots  3, CPU jobs 512 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+E=512 T=512 k=10 staging slots 64 (fork), CPU jobs 512 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+E=512 T=512 k=10 staging slots 64, CPU jobs 24 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+E=512 T=512 k=10 staging slots 64 (fork), CPU jobs 24 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+E=512 T=512 k=10 staging slots 64 (fork), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+  landing: 341 staged misses, landed -1 -1 -1 -1
+E=512 T=512 k=10 staging slots 64 (fork), CPU jobs 24 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+  landing: 341 staged misses, landed -1 -1 -1 -1
+E=512 T=512 k=10 staging slots  3, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+  landing: 341 staged misses, landed -1 -1 -1 -1
+E=512 T=512 k=10 staging slots 64, CPU jobs 8 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+E=512 T=512 k=10 staging slots  3, CPU jobs 8 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+E=512 T=512 k=10 staging slots  0, CPU jobs 8 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+E=512 T=512 k=10 staging slots 64 (fork), CPU jobs 8 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+E=512 T=512 k=10 staging slots  0 (streamed), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+E=512 T=512 k=10 staging slots  3 (streamed), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+E=512 T=512 k=10 staging slots 64 (streamed), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+E=512 T=512 k=10 staging slots 64 (fork) (streamed), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+E=512 T=512 k=10 staging slots 64, CPU jobs 8 (served 122): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+E=512 T=512 k=10 staging slots  0, CPU jobs 8 (served 244): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+E=512 T=512 k=10 staging slots 64 (streamed), CPU jobs 8 (served 305): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+E=512 T=512 k=10 staging slots  0 (host table), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+E=512 T=512 k=10 staging slots  3 (host table), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+E=512 T=512 k=10 staging slots 64 (fork) (host table), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+E=512 T=512 k=10 staging slots 64 (fork) (host table), CPU jobs 2 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+E=512 T=512 k=10 staging slots  3 (host table), CPU jobs 512 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+E=512 T=512 k=10 staging slots 64 (host table), CPU jobs 8 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+E=512 T=512 k=10 staging slots  3 (SSD-only experts), 59 unserved: error word 0xff01
+E=512 T=512 k=10 staging slots 64 (SSD-only experts), 59 unserved: error word 0xff01
+E=512 T=512 k=10 staging slots  0 (SSD-only experts), 59 unserved: error word 0xff01
+E=512 T=512 k=10 staging slots  3 (SSD-only experts), 59 unserved: error word 0xff01
+E=512 T=512 k=10 staging slots 64 (SSD-only experts), 59 unserved: error word 0xff01
+E=512 T=512 k=10 staging slots  3 (SSD-only experts), 59 unserved: error word 0xff01
+  fetch: 171 records requested, 171 consumed
+E=512 T=512 k=10 staging slots  3 (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+  fetch: 171 records requested, 171 consumed
+E=512 T=512 k=10 staging slots  1 (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+  fetch: 171 records requested, 171 consumed
+E=512 T=512 k=10 staging slots 16 (host table, SSD-only experts fetched, overlap), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+  fetch: 171 records requested, 171 consumed
+E=512 T=512 k=10 staging slots 64 (fork) (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+  fetch: 171 records requested, 171 consumed
+E=512 T=512 k=10 staging slots 64 (fork) (host table, SSD-only experts fetched), CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+  landing: 341 staged misses, landed -1 -1 -1 -1
+  fetch: 171 records requested, 171 consumed
+E=512 T=512 k=10 staging slots  3 (host table, SSD-only experts fetched), CPU jobs 8 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+  fetch: 171 records requested, 171 consumed
+E=512 T=512 k=10 staging slots 64 (fork) (host table, SSD-only experts fetched), CPU jobs 8 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+  fetch: 171 records requested, 171 consumed
+E=512 T=512 k=10 staging slots 16 (host table, SSD-only experts fetched, overlap), CPU jobs 512 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+E=512 T=512 k=10 staging slots  3 (fetch, failing host): 171 records requested, error word 0x50005
+E=512 T=512 k=10 staging slots  3 (fetch, silent host): 171 records requested, error word 0x5ff02
+E=512 T=512 k=10 idle GPU only: call 22.12 ms busy, +0.02 ms idle (median of 5, max +0.04)
+E=512 T=512 k=10 staging slots 64, CPU jobs 0 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+E=512 T=512 k=10 idle service: call 22.13 ms busy, +0.03 ms idle (median of 5, max +0.12)
+E=512 T=512 k=10 staging slots 64, CPU jobs 8 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+E=512 T=512 k=10 idle service after wake(): call 22.12 ms busy, +0.03 ms idle (median of 5, max +0.11)
+E=512 T=512 k=10 staging slots 64, CPU jobs 8 (served 0): 0 narrow-route outputs differ from the CPU engine, 0 outputs from the first placement, of 13107200
+all offloaded_moe layer checks passed

@@ -143,6 +143,20 @@ GdnReplayRecords GdnReplayRecords::narrowed(std::int32_t width) const {
     return result;
 }
 
+GdnReplayRecords GdnReplayRecords::layer_range(std::int32_t first, std::int32_t count) const {
+    if (first < 0 || count <= 0 || first > spec.layers - count) {
+        throw std::out_of_range("GDN replay layer range");
+    }
+    GdnReplayRecords result = *this;
+    result.spec.layers = count;
+    const int offset = first * spec.record_capacity, extent = count * spec.record_capacity;
+    result.conv = conv.slice(2, offset, extent);
+    result.key = key.slice(3, offset, extent);
+    result.value = value.slice(3, offset, extent);
+    result.gate = gate.slice(3, offset, extent);
+    return result;
+}
+
 GdnReplayRecordLayer GdnReplayRecordLayer::single_row_prefix(std::int32_t width) const {
     if (width <= 0 || width > conv.ne[1] || conv.ne[2] != 1 || conv.ne[3] != 1 ||
         !conv.is_contiguous()) {

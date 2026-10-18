@@ -1368,12 +1368,25 @@ void test_attention(KvCacheStorage storage, const AttentionCase& c, std::uint32_
 
 } // namespace
 
-int main() {
+int main(int argc, char** argv) {
     if (t::cuda_unavailable()) {
         std::printf("SKIP: no usable CUDA device\n");
         return 77;
     }
     try {
+        if (argc == 2 && std::string(argv[1]) == "--stage-only") {
+            for (const int columns : {1, 5, 8}) { test_index_query(columns, 100U + columns); }
+            test_pool(7);
+            const AttentionCase cases[] = {{"stage decode", 1, {2051}}, {"stage verify", 5, {4093}},
+                                            {"stage boundary", 8, {2048}}};
+            for (const auto storage : {KvCacheStorage::BFloat16, KvCacheStorage::Int8Group64}) {
+                std::uint32_t seed = 31;
+                for (const auto& c : cases) { test_attention(storage, c, seed++); }
+            }
+            std::printf("stage qsa: %d failures\n", g_failures);
+            return g_failures ? 1 : 0;
+        }
+        if (argc != 1) { return 2; }
         for (const int columns : {1, 5, 64, 1024}) { test_index_query(columns, 100U + columns); }
         test_pool(7);
         // Under YaRN (factor 4 over an original span of 4096, so the ramp falls inside the rotary

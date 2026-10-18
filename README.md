@@ -10,6 +10,12 @@ RTX 50-series GPU (tuned on the RTX 5090). It began as a fork of
 [NInfer](https://github.com/Neroued/ninfer) by [Neroued](https://github.com/Neroued) and has grown
 into its own engine; it reads NInfer's `.ninfer` artifacts as well as its own `.infernix` files.
 
+This fork also contains an [experimental RTX 3090 helper and layer-stage implementation](docs/maintainer/multi-gpu.md)
+for **Flash-Next NVIDIA NVFP4 Dense8** beside the RTX 5090. The helper has measurements with
+unresolved full-model output differences; staging has not completed a request. The latest source
+awaits build verification, and kernel coverage/failure safeguards must pass before another full-stage run.
+The single-GPU benchmarks below do not qualify this experimental addition.
+
 ## Why Infernix
 
 ### Qwen3.8-Flash-Next on one RTX 5090

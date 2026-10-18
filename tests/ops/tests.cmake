@@ -227,6 +227,10 @@ infernix_add_op_test(infernix_offloaded_moe_team_test
 infernix_add_op_test(infernix_offloaded_moe_cuda_test
   SOURCES "${CMAKE_CURRENT_LIST_DIR}/test_offloaded_moe_cuda.cu"
   LIBRARIES infernix_ops)
+set_target_properties(infernix_offloaded_moe_cuda_test PROPERTIES CUDA_ARCHITECTURES "86;120a")
+infernix_add_op_test(infernix_peer_experts_test
+  SOURCES "${CMAKE_CURRENT_LIST_DIR}/test_peer_experts.cpp"
+  LIBRARIES infernix_ops)
 
 # The layer route (routing, dispatch, staged or zero-copy misses) against the CPU engine.
 # Speculative verification's state Ops against their committing forms, bit for bit.

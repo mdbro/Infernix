@@ -64,6 +64,9 @@ struct ServeOptions {
     std::size_t response_store_max_records = kDefaultResponseStoreRecords;
     std::size_t response_store_max_bytes   = kDefaultResponseStoreBytes;
     int device                             = 0;
+    int expert_device = -1;
+    std::size_t expert_device_cache_bytes = 0;
+    std::uint32_t layer_stage_begin = 0, layer_stage_end = 0;
     KvCacheStorage kv_cache                = KvCacheStorage::BFloat16;
     SpeculativeOptions speculative;
     bool ngram_native_sessions = false;

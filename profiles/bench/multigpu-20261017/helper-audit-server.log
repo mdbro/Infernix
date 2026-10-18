@@ -1,0 +1,125 @@
+2026-10-17 06:26:12.593  INFO  build windows-2026.10.11-14-gbbc2771c-dirty
+2026-10-17 06:26:12.593  INFO  starting engine
+2026-10-17 06:26:12.628  DEBUG initializing CUDA
+2026-10-17 06:26:12.903  DEBUG CUDA initialized | 275 ms
+2026-10-17 06:26:12.903  DEBUG inspecting artifact
+2026-10-17 06:26:12.937  DEBUG artifact inspected | 34.0 ms
+2026-10-17 06:26:13.351  INFO  engine | RAM: 228.2 of 239.9 GiB free; every expert fits in RAM (63.3 GiB)
+2026-10-17 06:26:13.351  DEBUG engine | RAM ledger: available 228.19 GiB of 239.88 (commit 228.19); reserve 2.00; other pins 1.18; later pins 0.25; prefix cache 0.00; caches 0.16; staging 0.26; growth 1.00 -> experts 64.44 GiB of 64.44 needed (banks 63.28 + margin 1.00); full mode (every expert in RAM)
+2026-10-17 06:26:13.380  INFO  loading weights | 70.7 GiB
+2026-10-17 06:26:22.896  DEBUG pinning staging buffers | 256.0 MiB
+2026-10-17 06:26:23.089  DEBUG staging buffers pinned | 256.0 MiB | 194 ms
+2026-10-17 06:26:24.706  INFO    loading weights 91.6% | 64.8 GiB/70.7 GiB | 6.78 GiB/s | ETA 880 ms
+2026-10-17 06:26:25.597  INFO  weights ready | 70.7 GiB | 12.2s | 5.79 GiB/s
+2026-10-17 06:26:25.599  DEBUG initializing frontend
+2026-10-17 06:26:25.603  DEBUG frontend ready | 3.56 ms
+2026-10-17 06:26:25.603  DEBUG initializing runtime
+2026-10-17 06:26:25.787  DEBUG engine | host-to-device link: 56.4 GB/s measured; decode promotes every 2 tokens; prefill CPU split up to 748 columns
+2026-10-17 06:26:25.787  INFO  engine | PCIe link to the GPU: 56.4 GB/s measured
+2026-10-17 06:26:25.891  DEBUG engine | CPU expert team: 6 workers, 20066 experts/s and 89567 expert columns/s (measured); decode misses kept on the link: 1/2
+2026-10-17 06:26:30.746  INFO  engine | secondary expert device 1: 7767 complementary frames, 20518 MiB
+2026-10-17 06:26:32.263  DEBUG engine | expert cache: 8568 frames of 2.64 MiB at 1 lane; each lane holds 47.9 frames (KV in the fixed --kv-capacity pool; recurrent state, records and workspace 126 MiB)
+2026-10-17 06:26:32.263  DEBUG engine | VRAM ledger: 32579 MiB card, no display, 1653 in use before loading; dense weights 6423 MiB, KV 456, workspace 616, expert staging 168, state and io 135, expert tables 7; reserve 256 (15 graphs); headroom 256 (auto); expert frames 8568 (22.06 GiB); 512 free after startup
+2026-10-17 06:26:32.263  INFO  engine | VRAM: model 6.27 GiB, KV cache 0.45 GiB, expert cache 8568 experts (22.1 GiB)
+2026-10-17 06:26:32.263  DEBUG runtime initialized | 6.7s
+2026-10-17 06:26:32.264  DEBUG finalizing engine
+2026-10-17 06:26:32.264  DEBUG engine finalized | 204 us
+2026-10-17 06:26:32.264  INFO  engine ready | Qwen3.8-Flash-Next-NVIDIA-NVFP4-Infernix | total 19.7s | weights 6.27 GiB | CUDA sync spin
+2026-10-17 06:26:32.264  DEBUG load detail | architecture Qwen4ExpForCausalLM | artifact read 70.8 GiB | H2D 6.27 GiB | staging peak 256.0 MiB | device objects 792 | host objects 4
+2026-10-17 06:26:32.264  DEBUG context cost | transfer generic-default | prefill generic-default | signature 
+2026-10-17 06:26:32.264  INFO  capacity | 32,768 tokens of context across all requests (int8 KV)
+2026-10-17 06:26:32.264  DEBUG capacity | KV 32,768 tokens, int8, explicit | pages 512/512 | runtime 23.4 GiB | free 512.0 MiB
+2026-10-17 06:26:32.264  INFO  prefix cache | off
+2026-10-17 06:26:32.264  DEBUG context | history off | 1 active + 0 snapshot device states | host 0 B
+2026-10-17 06:26:32.264  DEBUG memory ledger | after weights 23.9 GiB | after startup 512.0 MiB | headroom 256.0 MiB | slack 526.5 MiB | CUDA graphs 0 B allowed, 0 B used
+2026-10-17 06:26:32.264  DEBUG context cost | transfer generic-default | prefill generic-default | hardware  | prefill signature 
+2026-10-17 06:26:32.264  DEBUG warming up
+2026-10-17 06:26:35.448  DEBUG engine | expert cache: 8568 frames; request 0.0% of 2998 routed experts hit, 0 promotions, 414 landed, 1523 misses CPU-served; since start 0.0%; VRAM free 508 MiB
+2026-10-17 06:26:35.448  DEBUG engine | secondary experts since start: 0 jobs (0 CPU-verified), 48 asynchronous promotions, 48 assigned frames
+2026-10-17 06:26:35.448  DEBUG engine | n-gram rows: 256 requested, 0.0% host-cache hits, 256 NVMe reads, 4.2 ms of reads
+2026-10-17 06:26:35.448  INFO  warmup complete | 3.2s
+2026-10-17 06:26:35.449  INFO  listening on http://127.0.0.1:18087 | model Qwen3.8-Flash-Next-NVIDIA-NVFP4-Infernix | auth disabled
+2026-10-17 06:27:08.239  INFO  req#1 started | openai-chat non-stream | 1 message | max output 768 | thinking off
+2026-10-17 06:27:10.449  INFO  throughput | 5.0s | prefill 12.2 tok/s (61 tok) | decode 29.6 tok/s (148 tok) | running 1 (decode-ready 1) | batch 1.00 | host 44.1% (2.2s)
+2026-10-17 06:27:11.014  DEBUG engine | expert cache: 8568 frames; request 71.5% of 90739 routed experts hit, 1818 promotions, 5808 landed, 11831 misses CPU-served; since start 69.2%; VRAM free 490 MiB
+2026-10-17 06:27:11.014  DEBUG engine | secondary experts since start: 8274 jobs (8274 CPU-verified), 847 asynchronous promotions, 847 assigned frames
+2026-10-17 06:27:11.014  DEBUG engine | n-gram rows: 5568 requested, 13.8% host-cache hits, 4801 NVMe reads, 88.7 ms of reads; 91 gated rounds: 2065 NVMe reads (37.7 ms) behind the gate, the GPU waited in 7 (mean 49.1 us)
+2026-10-17 06:27:11.015  INFO  req#1 done | openai-chat | stop token | prompt 61 | output 209 | cache 0 (0.0%) | TTFT 575 ms | total 2.8s | prefill 106.3 tok/s | decode 96.5 tok/s | mtp accepted 91/149 (61.1%) | expert cache 71.5% hit
+2026-10-17 06:27:11.018  INFO  req#2 started | openai-chat non-stream | 1 message | max output 768 | thinking off
+2026-10-17 06:27:11.666  DEBUG engine | prefill expert stream: 17671 experts (45.50 GiB) in 4846 copies through 1664 lent frames; CPU split: 0 experts on the CPU, 0 gated copies; n-gram rows of 0 walk chunks read during the previous span
+2026-10-17 06:27:15.118  DEBUG engine | expert cache: 8568 frames; request 75.2% of 143232 routed experts hit, 2720 promotions, 1177 landed, 5998 misses CPU-served; since start 72.8%; VRAM free 490 MiB
+2026-10-17 06:27:15.118  DEBUG engine | secondary experts since start: 22745 jobs (22745 CPU-verified), 1741 asynchronous promotions, 1741 assigned frames
+2026-10-17 06:27:15.119  DEBUG engine | n-gram rows: 68896 requested, 2.6% host-cache hits, 30145 NVMe reads, 175.0 ms of reads; 130 gated rounds: 2815 NVMe reads (51.2 ms) behind the gate, the GPU waited in 19 (mean 104.8 us)
+2026-10-17 06:27:15.119  INFO  req#2 done | openai-chat | stop token | prompt 3,893 | output 311 | cache 0 (0.0%) | TTFT 1.2s | total 4.1s | prefill 3.23k tok/s | decode 110.2 tok/s | mtp accepted 144/207 (69.6%) | expert cache 75.2% hit
+2026-10-17 06:27:15.124  INFO  req#3 started | openai-chat non-stream | 1 message | max output 768 | thinking off
+2026-10-17 06:27:15.449  INFO  throughput | 5.0s | prefill 778.6 tok/s (3,893 tok) | decode 74.0 tok/s (370 tok) | running 0 | batch 1.00 | host 93.4% (4.7s)
+2026-10-17 06:27:16.294  DEBUG engine | prefill expert stream: 17726 experts (45.64 GiB) in 4836 copies through 1719 lent frames; CPU split: 0 experts on the CPU, 0 gated copies; n-gram rows of 0 walk chunks read during the previous span
+2026-10-17 06:27:19.351  DEBUG engine | expert cache: 8568 frames; request 76.9% of 135302 routed experts hit, 2158 promotions, 1023 landed, 4111 misses CPU-served; since start 74.3%; VRAM free 490 MiB
+2026-10-17 06:27:19.351  DEBUG engine | secondary experts since start: 39840 jobs (39840 CPU-verified), 2497 asynchronous promotions, 2497 assigned frames
+2026-10-17 06:27:19.351  DEBUG engine | n-gram rows: 90192 requested, 8.9% host-cache hits, 71182 NVMe reads, 264.4 ms of reads; 121 gated rounds: 1915 NVMe reads (40.4 ms) behind the gate, the GPU waited in 12 (mean 132.4 us)
+2026-10-17 06:27:19.351  INFO  req#3 done | openai-chat | stop token | prompt 5,260 | output 296 | cache 0 (0.0%) | TTFT 1.5s | total 4.2s | prefill 3.54k tok/s | decode 110.4 tok/s | mtp accepted 147/200 (73.5%) | expert cache 76.9% hit
+2026-10-17 06:27:19.361  INFO  req#4 started | openai-chat non-stream | 1 message | max output 768 | thinking off
+2026-10-17 06:27:20.449  INFO  throughput | 5.0s | prefill 1.05k tok/s (5,260 tok) | decode 59.0 tok/s (295 tok) | running 1 (prefill 1) | batch 1.00 | host 106.1% (5.3s)
+2026-10-17 06:27:22.388  DEBUG engine | prefill expert stream: 17802 experts (45.84 GiB) in 4799 copies through 1801 lent frames; CPU split: 0 experts on the CPU, 0 gated copies; n-gram rows of 0 walk chunks read during the previous span
+2026-10-17 06:27:25.449  INFO  throughput | 5.0s | prefill 3.76k tok/s (18,802 tok) | decode 56.4 tok/s (282 tok) | running 1 (decode-ready 1) | batch 1.00 | host 100.2% (5.0s)
+2026-10-17 06:27:26.623  DEBUG engine | expert cache: 8568 frames; request 76.4% of 175276 routed experts hit, 2255 promotions, 1084 landed, 4597 misses CPU-served; since start 75.0%; VRAM free 490 MiB
+2026-10-17 06:27:26.623  DEBUG engine | secondary experts since start: 65529 jobs (65529 CPU-verified), 3284 asynchronous promotions, 3284 assigned frames
+2026-10-17 06:27:26.623  DEBUG engine | n-gram rows: 309168 requested, 23.1% host-cache hits, 213263 NVMe reads, 685.1 ms of reads; 161 gated rounds: 2933 NVMe reads (58.4 ms) behind the gate, the GPU waited in 17 (mean 32.3 us)
+2026-10-17 06:27:26.623  INFO  req#4 done | openai-chat | stop token | prompt 18,802 | output 394 | cache 0 (0.0%) | TTFT 3.2s | total 7.3s | prefill 5.81k tok/s | decode 99.8 tok/s | mtp accepted 186/266 (69.9%) | expert cache 76.4% hit
+2026-10-17 06:27:26.626  INFO  req#5 started | openai-chat non-stream | 1 message | max output 768 | thinking off
+2026-10-17 06:27:28.914  DEBUG engine | expert cache: 8568 frames; request 81.3% of 90739 routed experts hit, 1143 promotions, 0 landed, 2730 misses CPU-served; since start 75.9%; VRAM free 490 MiB
+2026-10-17 06:27:28.915  DEBUG engine | secondary experts since start: 80932 jobs (80932 CPU-verified), 3550 asynchronous promotions, 3550 assigned frames
+2026-10-17 06:27:28.915  DEBUG engine | n-gram rows: 5568 requested, 77.8% host-cache hits, 1234 NVMe reads, 58.4 ms of reads; 96 gated rounds: 547 NVMe reads (24.3 ms) behind the gate, the GPU waited in 0 (mean 0.0 us)
+2026-10-17 06:27:28.915  INFO  req#5 done | openai-chat | stop token | prompt 61 | output 209 | cache 0 (0.0%) | TTFT 187 ms | total 2.3s | prefill 328.3 tok/s | decode 101.4 tok/s | mtp accepted 91/149 (61.1%) | expert cache 81.3% hit
+2026-10-17 06:27:28.918  INFO  req#6 started | openai-chat non-stream | 1 message | max output 768 | thinking off
+2026-10-17 06:27:29.539  DEBUG engine | prefill expert stream: 17574 experts (45.25 GiB) in 4862 copies through 1622 lent frames; CPU split: 0 experts on the CPU, 0 gated copies; n-gram rows of 0 walk chunks read during the previous span
+2026-10-17 06:27:30.449  INFO  throughput | 5.0s | prefill 790.8 tok/s (3,954 tok) | decode 70.0 tok/s (350 tok) | running 1 (decode-ready 1) | batch 1.00 | host 99.5% (5.0s)
+2026-10-17 06:27:33.319  DEBUG engine | expert cache: 8568 frames; request 73.6% of 143232 routed experts hit, 1530 promotions, 882 landed, 3195 misses CPU-served; since start 75.4%; VRAM free 490 MiB
+2026-10-17 06:27:33.319  DEBUG engine | secondary experts since start: 103244 jobs (103244 CPU-verified), 4033 asynchronous promotions, 4033 assigned frames
+2026-10-17 06:27:33.319  DEBUG engine | n-gram rows: 68896 requested, 77.2% host-cache hits, 7411 NVMe reads, 99.4 ms of reads; 130 gated rounds: 725 NVMe reads (34.9 ms) behind the gate, the GPU waited in 2 (mean 349.9 us)
+2026-10-17 06:27:33.319  INFO  req#6 done | openai-chat | stop token | prompt 3,893 | output 311 | cache 0 (0.0%) | TTFT 1.2s | total 4.4s | prefill 3.30k tok/s | decode 98.3 tok/s | mtp accepted 144/207 (69.6%) | expert cache 73.6% hit
+2026-10-17 06:27:33.324  INFO  req#7 started | openai-chat non-stream | 1 message | max output 768 | thinking off
+2026-10-17 06:27:34.357  DEBUG engine | prefill expert stream: 17709 experts (45.60 GiB) in 4813 copies through 1707 lent frames; CPU split: 0 experts on the CPU, 0 gated copies; n-gram rows of 0 walk chunks read during the previous span
+2026-10-17 06:27:35.449  INFO  throughput | 5.0s | prefill 1.05k tok/s (5,260 tok) | decode 71.2 tok/s (356 tok) | running 1 (decode-ready 1) | batch 1.00 | host 100.2% (5.0s)
+2026-10-17 06:27:37.667  DEBUG engine | expert cache: 8568 frames; request 75.6% of 135302 routed experts hit, 1614 promotions, 645 landed, 2600 misses CPU-served; since start 75.5%; VRAM free 490 MiB
+2026-10-17 06:27:37.667  DEBUG engine | secondary experts since start: 124925 jobs (124925 CPU-verified), 4422 asynchronous promotions, 4422 assigned frames
+2026-10-17 06:27:37.667  DEBUG engine | n-gram rows: 90192 requested, 79.1% host-cache hits, 16861 NVMe reads, 103.7 ms of reads; 121 gated rounds: 543 NVMe reads (28.7 ms) behind the gate, the GPU waited in 1 (mean 714.0 us)
+2026-10-17 06:27:37.668  INFO  req#7 done | openai-chat | stop token | prompt 5,260 | output 296 | cache 0 (0.0%) | TTFT 1.4s | total 4.3s | prefill 3.80k tok/s | decode 101.8 tok/s | mtp accepted 147/200 (73.5%) | expert cache 75.6% hit
+2026-10-17 06:27:37.677  INFO  req#8 started | openai-chat non-stream | 1 message | max output 768 | thinking off
+2026-10-17 06:27:40.303  DEBUG engine | prefill expert stream: 17794 experts (45.82 GiB) in 4786 copies through 1799 lent frames; CPU split: 0 experts on the CPU, 0 gated copies; n-gram rows of 0 walk chunks read during the previous span
+2026-10-17 06:27:40.449  INFO  throughput | 5.0s | decode 43.6 tok/s (218 tok) | running 1 (prefill 1) | batch 1.00 | host 91.3% (4.6s)
+2026-10-17 06:27:44.868  DEBUG engine | expert cache: 8568 frames; request 74.9% of 175276 routed experts hit, 1699 promotions, 759 landed, 3048 misses CPU-served; since start 75.4%; VRAM free 490 MiB
+2026-10-17 06:27:44.868  DEBUG engine | secondary experts since start: 156133 jobs (156133 CPU-verified), 4812 asynchronous promotions, 4812 assigned frames
+2026-10-17 06:27:44.869  DEBUG engine | n-gram rows: 309168 requested, 80.2% host-cache hits, 54215 NVMe reads, 240.6 ms of reads; 161 gated rounds: 811 NVMe reads (39.1 ms) behind the gate, the GPU waited in 1 (mean 48.1 us)
+2026-10-17 06:27:44.869  INFO  req#8 done | openai-chat | stop token | prompt 18,802 | output 394 | cache 0 (0.0%) | TTFT 2.8s | total 7.2s | prefill 6.64k tok/s | decode 91.7 tok/s | mtp accepted 186/266 (69.9%) | expert cache 74.9% hit
+2026-10-17 06:27:44.871  INFO  req#9 started | openai-chat non-stream | 1 message | max output 768 | thinking off
+2026-10-17 06:27:45.449  INFO  throughput | 5.0s | prefill 3.77k tok/s (18,863 tok) | decode 85.4 tok/s (427 tok) | running 1 (decode-ready 1) | batch 1.00 | host 108.1% (5.4s)
+2026-10-17 06:27:47.271  DEBUG engine | expert cache: 8568 frames; request 80.5% of 90739 routed experts hit, 860 promotions, 0 landed, 1983 misses CPU-served; since start 75.8%; VRAM free 490 MiB
+2026-10-17 06:27:47.271  DEBUG engine | secondary experts since start: 173666 jobs (173666 CPU-verified), 4904 asynchronous promotions, 4904 assigned frames
+2026-10-17 06:27:47.271  DEBUG engine | n-gram rows: 5568 requested, 77.8% host-cache hits, 1234 NVMe reads, 53.2 ms of reads; 96 gated rounds: 547 NVMe reads (23.7 ms) behind the gate, the GPU waited in 1 (mean 51.0 us)
+2026-10-17 06:27:47.272  INFO  req#9 done | openai-chat | stop token | prompt 61 | output 209 | cache 0 (0.0%) | TTFT 202 ms | total 2.4s | prefill 303.0 tok/s | decode 96.7 tok/s | mtp accepted 91/149 (61.1%) | expert cache 80.5% hit
+2026-10-17 06:27:47.275  INFO  req#10 started | openai-chat non-stream | 1 message | max output 768 | thinking off
+2026-10-17 06:27:47.897  DEBUG engine | prefill expert stream: 17526 experts (45.13 GiB) in 4841 copies through 1610 lent frames; CPU split: 0 experts on the CPU, 0 gated copies; n-gram rows of 0 walk chunks read during the previous span
+2026-10-17 06:27:50.449  INFO  throughput | 5.0s | prefill 778.6 tok/s (3,893 tok) | decode 69.4 tok/s (347 tok) | running 1 (decode-ready 1) | batch 1.00 | host 100.2% (5.0s)
+2026-10-17 06:27:51.893  DEBUG engine | expert cache: 8568 frames; request 72.3% of 143232 routed experts hit, 1312 promotions, 619 landed, 2347 misses CPU-served; since start 75.4%; VRAM free 490 MiB
+2026-10-17 06:27:51.893  DEBUG engine | secondary experts since start: 199725 jobs (199725 CPU-verified), 5193 asynchronous promotions, 5193 assigned frames
+2026-10-17 06:27:51.893  DEBUG engine | n-gram rows: 68896 requested, 77.3% host-cache hits, 7411 NVMe reads, 116.3 ms of reads; 130 gated rounds: 725 NVMe reads (33.3 ms) behind the gate, the GPU waited in 0 (mean 0.0 us)
+2026-10-17 06:27:51.894  INFO  req#10 done | openai-chat | stop token | prompt 3,893 | output 311 | cache 0 (0.0%) | TTFT 1.2s | total 4.6s | prefill 3.30k tok/s | decode 91.8 tok/s | mtp accepted 144/207 (69.6%) | expert cache 72.3% hit
+2026-10-17 06:27:51.899  INFO  req#11 started | openai-chat non-stream | 1 message | max output 768 | thinking off
+2026-10-17 06:27:52.929  DEBUG engine | prefill expert stream: 17713 experts (45.61 GiB) in 4839 copies through 1707 lent frames; CPU split: 0 experts on the CPU, 0 gated copies; n-gram rows of 0 walk chunks read during the previous span
+2026-10-17 06:27:55.449  INFO  throughput | 5.0s | prefill 1.05k tok/s (5,260 tok) | decode 69.0 tok/s (345 tok) | running 1 (decode-ready 1) | batch 1.00 | host 100.0% (5.0s)
+2026-10-17 06:27:56.299  DEBUG engine | expert cache: 8568 frames; request 75.0% of 135302 routed experts hit, 1508 promotions, 405 landed, 2113 misses CPU-served; since start 75.4%; VRAM free 490 MiB
+2026-10-17 06:27:56.299  DEBUG engine | secondary experts since start: 223155 jobs (223155 CPU-verified), 5340 asynchronous promotions, 5340 assigned frames
+2026-10-17 06:27:56.299  DEBUG engine | n-gram rows: 90192 requested, 79.1% host-cache hits, 16860 NVMe reads, 99.8 ms of reads; 121 gated rounds: 543 NVMe reads (25.6 ms) behind the gate, the GPU waited in 0 (mean 0.0 us)
+2026-10-17 06:27:56.300  INFO  req#11 done | openai-chat | stop token | prompt 5,260 | output 296 | cache 0 (0.0%) | TTFT 1.4s | total 4.4s | prefill 3.81k tok/s | decode 99.4 tok/s | mtp accepted 147/200 (73.5%) | expert cache 75.0% hit
+2026-10-17 06:27:56.309  INFO  req#12 started | openai-chat non-stream | 1 message | max output 768 | thinking off
+2026-10-17 06:27:58.922  DEBUG engine | prefill expert stream: 17783 experts (45.79 GiB) in 4796 copies through 1795 lent frames; CPU split: 0 experts on the CPU, 0 gated copies; n-gram rows of 0 walk chunks read during the previous span
+2026-10-17 06:28:00.449  INFO  throughput | 5.0s | prefill 3.76k tok/s (18,802 tok) | decode 38.6 tok/s (193 tok) | running 1 (decode-ready 1) | batch 1.00 | host 99.5% (5.0s)
+2026-10-17 06:28:03.544  DEBUG engine | expert cache: 8568 frames; request 74.3% of 175276 routed experts hit, 1567 promotions, 540 landed, 2466 misses CPU-served; since start 75.3%; VRAM free 490 MiB
+2026-10-17 06:28:03.544  DEBUG engine | secondary experts since start: 256607 jobs (256607 CPU-verified), 5524 asynchronous promotions, 5524 assigned frames
+2026-10-17 06:28:03.544  DEBUG engine | n-gram rows: 309168 requested, 80.2% host-cache hits, 54215 NVMe reads, 233.4 ms of reads; 161 gated rounds: 811 NVMe reads (35.2 ms) behind the gate, the GPU waited in 0 (mean 0.0 us)
+2026-10-17 06:28:03.544  INFO  req#12 done | openai-chat | stop token | prompt 18,802 | output 394 | cache 0 (0.0%) | TTFT 2.8s | total 7.2s | prefill 6.67k tok/s | decode 90.4 tok/s | mtp accepted 186/266 (69.9%) | expert cache 74.3% hit
+2026-10-17 06:28:05.449  INFO  throughput | 5.0s | decode 57.4 tok/s (287 tok) | running 0 | batch 1.00 | host 62.1% (3.1s)
+2026-10-17 06:29:05.484  WARN  Press Ctrl+C again within 5 s to close
+2026-10-17 06:29:05.684  INFO  Ctrl+C: stopping | running and queued requests are cancelled
+2026-10-17 06:29:05.686  INFO  server stopped

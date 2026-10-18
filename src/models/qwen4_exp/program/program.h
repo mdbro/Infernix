@@ -319,6 +319,9 @@ struct PrefixCachePersistence {
 };
 
 struct ProgramOptions {
+    int expert_device = -1;
+    std::size_t expert_device_cache_bytes = 0;
+    std::uint32_t layer_stage_begin = 0, layer_stage_end = 0;
     std::uint32_t max_context     = 0;
     std::uint32_t max_concurrency = 1;
     std::uint32_t prefill_chunk   = 1024;

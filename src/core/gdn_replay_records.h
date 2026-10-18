@@ -66,6 +66,7 @@ struct GdnReplayRecords {
      * the native and narrowed views alias and only one may hold a pending round.
      */
     [[nodiscard]] GdnReplayRecords narrowed(std::int32_t width) const;
+    [[nodiscard]] GdnReplayRecords layer_range(std::int32_t first, std::int32_t count) const;
 };
 
 } // namespace infernix

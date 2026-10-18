@@ -78,6 +78,9 @@ struct BenchOptions {
     KvCacheStorage kv_cache     = KvCacheStorage::BFloat16;
     SpeculativeOptions speculative;
     int device            = 0;
+    int expert_device = -1;
+    std::size_t expert_device_cache_bytes = 0;
+    std::uint32_t layer_stage_begin = 0, layer_stage_end = 0;
     bool use_cuda_graph   = true;
     bool profile_measured = false;
     OutputFormat output   = OutputFormat::Table;
@@ -110,6 +113,9 @@ struct Stats {
 };
 
 struct BenchEnvironment {
+    int expert_device = -1;
+    std::size_t expert_device_cache_bytes = 0;
+    std::uint32_t layer_stage_begin = 0, layer_stage_end = 0;
     std::string gpu_name;
     std::string cuda_runtime_version;
     std::string cuda_driver_version;

@@ -1,0 +1,10 @@
+[0/1] Re-running CMake...
+-- Configuring done (7.1s)
+-- Generating done (0.2s)
+-- Build files have been written to: /home/mdwbr/Infernix/build
+[1/6] Building CXX object tests/CMakeFiles/infernix_qwen4_exp_peer_cache_test.dir/models/qwen4_exp/test_peer_cache.cpp.o
+[2/6] Building CXX object bench/CMakeFiles/infernix_peer_experts_bench.dir/ops/peer_experts_bench.cpp.o
+[3/6] Building CXX object tests/CMakeFiles/infernix_peer_experts_test.dir/ops/test_peer_experts.cpp.o
+[4/6] Linking CXX executable tests/infernix_qwen4_exp_peer_cache_test
+[5/6] Linking CXX executable tests/infernix_peer_experts_test
+[6/6] Linking CXX executable bench/infernix_peer_experts_bench

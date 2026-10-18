@@ -196,6 +196,10 @@ std::string serve_usage_text(const char* argv0) {
            "  --rope-yarn-factor F       runtime YaRN context extension factor, finite [1,4]\n"
            "                             (default 1); startup-fixed, extends the allowed\n"
            "                             ceiling only, not --max-context\n"
+           "  --layer-stage-begin N    experimental stage first layer (4-aligned, >=4)\n"
+           "  --layer-stage-end N      exclusive end (4-aligned, <=48; 0 expert helper)\n"
+           "  --expert-device N        Flash-Next secondary expert GPU (default off)\n"
+           "  --expert-device-cache-mib N  secondary cache MiB (0 auto, leaves 1 GiB free)\n"
            "  --device N                 CUDA device ordinal (default 0)\n"
            "  --ram-headroom-mib N       physical Host RAM in MiB that pinned weights and\n"
            "                             caches leave free for the system (default " +
@@ -595,6 +599,18 @@ ServeOptions parse_serve_options(int argc, char** argv) {
                 throw std::invalid_argument("--response-store-max-mib is out of range");
             }
             options.response_store_max_bytes = static_cast<std::size_t>(mib << 20);
+        } else if (arg == "--layer-stage-begin") {
+            options.layer_stage_begin = static_cast<std::uint32_t>(parse_nonnegative_int(require_value(arg.c_str()), "layer-stage"));
+        } else if (arg == "--layer-stage-end") {
+            options.layer_stage_end = static_cast<std::uint32_t>(parse_nonnegative_int(require_value(arg.c_str()), "layer-stage"));
+        } else if (arg == "--expert-device") {
+            options.expert_device = parse_nonnegative_int(require_value("--expert-device"), "expert-device");
+        } else if (arg == "--expert-device-cache-mib") {
+            const auto mib = parse_u64(require_value("--expert-device-cache-mib"), "expert-device-cache-mib");
+            if (mib > (std::numeric_limits<std::size_t>::max() >> 20)) {
+                throw std::invalid_argument("--expert-device-cache-mib is out of range");
+            }
+            options.expert_device_cache_bytes = static_cast<std::size_t>(mib) << 20;
         } else if (arg == "--device") {
             options.device = parse_nonnegative_int(require_value("--device"), "device");
         } else if (arg == "--ram-headroom-mib") {

@@ -1,0 +1,52 @@
+2026-10-17 05:32:21.248  INFO  build windows-2026.10.11-14-gbbc2771c-dirty
+2026-10-17 05:32:21.248  INFO  starting engine
+2026-10-17 05:32:21.282  DEBUG initializing CUDA
+2026-10-17 05:32:24.785  DEBUG CUDA initialized | 3.5s
+2026-10-17 05:32:24.785  DEBUG inspecting artifact
+2026-10-17 05:32:24.824  DEBUG artifact inspected | 38.8 ms
+2026-10-17 05:32:25.330  INFO  engine | RAM: 159.8 of 239.9 GiB free; every expert fits in RAM (63.3 GiB)
+2026-10-17 05:32:25.330  DEBUG engine | RAM ledger: available 159.80 GiB of 239.88 (commit 159.80); reserve 2.00; other pins 1.18; later pins 0.25; prefix cache 0.00; caches 0.16; staging 0.26; growth 1.00 -> experts 64.44 GiB of 64.44 needed (banks 63.28 + margin 1.00); full mode (every expert in RAM)
+2026-10-17 05:32:25.355  INFO  loading weights | 70.7 GiB
+2026-10-17 05:32:34.548  DEBUG pinning staging buffers | 256.0 MiB
+2026-10-17 05:32:34.810  DEBUG staging buffers pinned | 256.0 MiB | 262 ms
+2026-10-17 05:32:36.856  INFO    loading weights 91.6% | 64.8 GiB/70.7 GiB | 6.28 GiB/s | ETA 949 ms
+2026-10-17 05:32:38.022  INFO  weights ready | 70.7 GiB | 12.7s | 5.58 GiB/s
+2026-10-17 05:32:38.025  DEBUG initializing frontend
+2026-10-17 05:32:38.029  DEBUG frontend ready | 4.85 ms
+2026-10-17 05:32:38.030  DEBUG initializing runtime
+2026-10-17 05:32:38.241  DEBUG engine | host-to-device link: 57.8 GB/s measured; decode promotes every 2 tokens; prefill CPU split up to 731 columns
+2026-10-17 05:32:38.241  INFO  engine | PCIe link to the GPU: 57.8 GB/s measured
+2026-10-17 05:32:38.375  DEBUG engine | CPU expert team: 6 workers, 14113 experts/s and 69012 expert columns/s (measured); decode misses kept on the link: 1/2
+2026-10-17 05:32:45.160  INFO  engine | secondary expert device 1: 7767 complementary frames, 20518 MiB
+2026-10-17 05:32:46.656  DEBUG engine | expert cache: 8480 frames of 2.64 MiB at 1 lane; each lane holds 47.9 frames (KV in the fixed --kv-capacity pool; recurrent state, records and workspace 126 MiB)
+2026-10-17 05:32:46.656  DEBUG engine | VRAM ledger: 32579 MiB card, no display, 1885 in use before loading; dense weights 6423 MiB, KV 456, workspace 616, expert staging 168, state and io 135, expert tables 7; reserve 256 (15 graphs); headroom 256 (auto); expert frames 8480 (21.84 GiB); 472 free after startup
+2026-10-17 05:32:46.656  INFO  engine | VRAM: model 6.27 GiB, KV cache 0.45 GiB, expert cache 8480 experts (21.8 GiB)
+2026-10-17 05:32:46.656  DEBUG runtime initialized | 8.6s
+2026-10-17 05:32:46.657  DEBUG finalizing engine
+2026-10-17 05:32:46.658  DEBUG engine finalized | 345 us
+2026-10-17 05:32:46.658  INFO  engine ready | Qwen3.8-Flash-Next-NVIDIA-NVFP4-Infernix | total 25.4s | weights 6.27 GiB | CUDA sync spin
+2026-10-17 05:32:46.658  DEBUG load detail | architecture Qwen4ExpForCausalLM | artifact read 70.8 GiB | H2D 6.27 GiB | staging peak 256.0 MiB | device objects 792 | host objects 4
+2026-10-17 05:32:46.658  DEBUG context cost | transfer generic-default | prefill generic-default | signature 
+2026-10-17 05:32:46.658  INFO  capacity | 32,768 tokens of context across all requests (int8 KV)
+2026-10-17 05:32:46.658  DEBUG capacity | KV 32,768 tokens, int8, explicit | pages 512/512 | runtime 23.2 GiB | free 472.0 MiB
+2026-10-17 05:32:46.658  INFO  prefix cache | off
+2026-10-17 05:32:46.658  DEBUG context | history off | 1 active + 0 snapshot device states | host 0 B
+2026-10-17 05:32:46.658  DEBUG memory ledger | after weights 23.7 GiB | after startup 472.0 MiB | headroom 256.0 MiB | slack 526.5 MiB | CUDA graphs 0 B allowed, 0 B used
+2026-10-17 05:32:46.658  DEBUG context cost | transfer generic-default | prefill generic-default | hardware  | prefill signature 
+2026-10-17 05:32:46.658  DEBUG warming up
+2026-10-17 05:32:46.844  DEBUG engine | expert cache: 8480 frames; request 0.0% of 2998 routed experts hit, 0 promotions, 419 landed, 1523 misses CPU-served; since start 0.0%; VRAM free 472 MiB
+2026-10-17 05:32:46.844  DEBUG engine | secondary experts since start: 0 jobs, 48 asynchronous promotions
+2026-10-17 05:32:46.844  DEBUG engine | n-gram rows: 256 requested, 0.0% host-cache hits, 256 NVMe reads, 4.4 ms of reads
+2026-10-17 05:32:46.844  DEBUG warmup complete | 186 ms
+2026-10-17 05:32:46.845  INFO  listening on http://127.0.0.1:18087 | model Qwen3.8-Flash-Next-NVIDIA-NVFP4-Infernix | auth disabled
+2026-10-17 05:33:28.998  INFO  req#1 started | openai-chat non-stream | 1 message | max output 256 | thinking off
+2026-10-17 05:33:37.549  ERROR engine | Qwen3.8-Flash-Next layer 16: the host expert service stopped answering: failed 1 running request(s); the Engine keeps serving
+2026-10-17 05:33:37.550  ERROR req#1 failed during generation | openai-chat | HTTP 500 | internal error
+2026-10-17 05:33:41.845  INFO  throughput | 5.0s | running 0 | host 171.0% (8.6s)
+2026-10-17 05:34:36.315  INFO  req#2 started | openai-chat non-stream | 1 message | max output 256 | thinking off
+2026-10-17 05:34:39.885  ERROR engine | Qwen3.8-Flash-Next layer 12: the host expert service stopped answering: failed 1 running request(s); the Engine keeps serving
+2026-10-17 05:34:39.885  ERROR req#2 failed during generation | openai-chat | HTTP 500 | internal error
+2026-10-17 05:34:41.845  INFO  throughput | 5.0s | running 0 | host 71.4% (3.6s)
+2026-10-17 05:36:55.094  WARN  Press Ctrl+C again within 5 s to close
+2026-10-17 05:36:55.294  INFO  Ctrl+C: stopping | running and queued requests are cancelled
+2026-10-17 05:36:55.295  INFO  server stopped

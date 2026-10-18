@@ -4,6 +4,16 @@ Maintainer orchestration for the public `infernix_bench` throughput tool, servin
 runners, and the external Serve TTFT client. Correctness is owned by the affected suites under
 [`tests/`](../../tests/README.md).
 
+## Experimental Flash-Next multi-GPU
+
+[`run_flash_next_multi_gpu.py`](run_flash_next_multi_gpu.py) uses Python 3.11 and the standard
+library to send frozen natural prompts to an already running server's public Chat Completions
+endpoint. It preserves warming/measured responses and timings, refuses to overwrite its output,
+and does not start or stop the server. Server request logs retain generated token IDs for exact
+comparison. Use NVIDIA NVFP4 Dense8 with identical KV, MTP, context and sampling settings across
+modes. The [development record](../../docs/maintainer/multi-gpu.md) provides the replay arguments,
+versioned evidence, quality caveats and prerequisites before another stage run.
+
 ## External Serve TTFT
 
 [`ttft/README.md`](ttft/README.md) defines the black-box latency benchmark. The measurement runner

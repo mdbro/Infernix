@@ -90,7 +90,7 @@ Forward::Forward(const Parameters& parameters, DeviceContext& device, WorkspaceA
       state_(std::move(state)), kv_(std::move(kv)), experts_(std::move(experts)), max_context_(max_context),
       rope_(ops::prepare_rope(dim(config_.rope.rotary_dim), config_.rope.theta,
                               {config_.rope.yarn_factor, config_.max_position_embeddings})) {
-    if (state_.gdn == nullptr || state_.gdn->layer_count() != config_.gdn_layers ||
+    if (state_.gdn == nullptr || state_.first_gdn + state_.gdn->layer_count() > config_.gdn_layers ||
         state_.qsa_tails.size() != config_.attention_layers || kv_.layers.size() != config_.attention_layers ||
         experts_.frames.size() != config_.num_hidden_layers) {
         throw std::invalid_argument("Qwen4Exp forward: state, KV or expert residency is incomplete");
@@ -364,7 +364,9 @@ Tensor Forward::gdn(const GdnParameters& p, const Tensor& x, std::uint32_t index
     project(x, p.projection, projected, work_, s);
     // A verification call projects its convolution inputs straight into the replay records.
     GdnReplayRecordLayer records;
-    if (batch.verify != nullptr) { records = batch.verify->gdn.layer(static_cast<std::int32_t>(index), batch.batch); }
+    if (batch.verify != nullptr) {
+        records = batch.verify->gdn.layer(static_cast<std::int32_t>(index - batch.verify->first_gdn), batch.batch);
+    }
     Tensor qkv = batch.verify != nullptr ? records.conv.view({C, T}) : work_.alloc(DType::BF16, {C, T});
     Tensor z   = work_.alloc(DType::BF16, {VW, T});
     {
@@ -392,7 +394,7 @@ Tensor Forward::gdn(const GdnParameters& p, const Tensor& x, std::uint32_t index
         // Speculative verification: the convolution and recurrence run from the live states
         // without changing them, and the recurrence's inputs are recorded for the commit fold.
         const std::int32_t Wd = batch.width, B = batch.batch;
-        auto layer = state_.gdn->layer_view(index);
+        auto layer = state_.gdn->layer_view(index - state_.first_gdn);
         Tensor conv_out = work_.alloc(DType::BF16, {C, Wd, B});
         ops::causal_conv1d_silu_from_states(qkv.view({C, Wd, B}), p.convolution, layer.conv, batch.slots,
                                             conv_out, s);
@@ -408,14 +410,14 @@ Tensor Forward::gdn(const GdnParameters& p, const Tensor& x, std::uint32_t index
         if (batch.batch != 1) { throw std::invalid_argument("Qwen4Exp GDN: multi-position calls hold one sequence"); }
         if (batch.host_slots.empty()) { throw std::invalid_argument("Qwen4Exp GDN: missing host slot"); }
         const std::int32_t slot = batch.host_slots[0];
-        Tensor conv_state = state_.gdn->conv_slot(index, slot);
+        Tensor conv_state = state_.gdn->conv_slot(index - state_.first_gdn, slot);
         ops::causal_conv1d_silu_split(qkv, p.convolution, conv_state, conv_state, q, k, v, s);
-        Tensor state = state_.gdn->recurrent_slot(index, slot);
+        Tensor state = state_.gdn->recurrent_slot(index - state_.first_gdn, slot);
         ops::gated_delta_net(q.view({DK, NK, T}), k.view({DK, NK, T}), v.view({DV, NV, T}), gate, beta, scale,
                              /*normalize_qk=*/true, work_, state, state, o, device_.execution_view());
     } else {
         // One position per sequence (decode): the recurrent update with device-chosen slots.
-        auto layer = state_.gdn->layer_view(index);
+        auto layer = state_.gdn->layer_view(index - state_.first_gdn);
         Tensor conv_out = work_.alloc(DType::BF16, {C, 1, T});
         ops::causal_conv1d_silu_snapshot(qkv.view({C, 1, T}), p.convolution, layer.conv, Tensor{}, batch.slots,
                                          batch.slots, conv_out, s);
@@ -569,6 +571,7 @@ Tensor Forward::moe(const MoeParameters& p, const Tensor& x, std::uint32_t layer
         if (!experts_.fetch.empty()) { source.fetch = experts_.fetch.at(layer); }
     }
     source.error = experts_.error;
+    source.portable_narrow = experts_.portable_narrow;
     // Prefill chunks (one sequence of many positions, run eagerly) overlap staging with compute.
     if (eager_chunk_ && experts_.overlap_stream != nullptr) {
         source.overlap_stream = experts_.overlap_stream;
@@ -587,7 +590,8 @@ Tensor Forward::moe(const MoeParameters& p, const Tensor& x, std::uint32_t layer
     }
     // While the host computes this call's misses, the CPU wait warms the next layer's first weights
     // into L2: its attention-mixer down and up projections and the start of its input projection.
-    if (source.cpu.max_jobs > 0 && layer + 1 < config_.num_hidden_layers) {
+    if (source.cpu.max_jobs > 0 && layer + 1 < config_.num_hidden_layers &&
+        parameters_.layers[layer + 1].attn_hc.down.weight.payload != nullptr) {
         const auto& next = parameters_.layers[layer + 1];
         const Weight& input = config_.layer_types[layer + 1] == MixerKind::Gdn
                                   ? std::get<GdnParameters>(next.mixer).projection.weight
@@ -646,7 +650,8 @@ Tensor Forward::moe(const MoeParameters& p, const Tensor& x, std::uint32_t layer
     }
     Tensor outputs = work_.alloc(DType::BF16, {H, K * T});
     const std::int32_t max_jobs = std::min(E, K * T);
-    const DeviceSpan expert_ws  = work_.alloc_bytes(ops::moe_experts_workspace_bytes(max_jobs, K * T, T, source.activation));
+    const DeviceSpan expert_ws  = work_.alloc_bytes(ops::moe_experts_workspace_bytes(max_jobs, K * T, T, source.activation,
+                                                                                 source.portable_narrow));
     // The shared expert runs while the host computes the CPU-served misses.
     ops::moe_experts(x, dispatch, source, K, max_jobs, expert_ws.data, outputs, s, /*wait_for_cpu=*/false);
     if (streaming != nullptr && batch->release_stream) { streaming->after_experts(layer, s); }
