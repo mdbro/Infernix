@@ -1,7 +1,8 @@
 # Infernix
 
-> **Fork license** — mdbro modified this README for the fork. [MITNC-1.0](LICENSE.mdbro)
-> covers mdbro's original changes specific to this fork. Upstream Infernix and the
+> [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE) · [Original changes by mdbro in this fork](LICENSE.mdbro)
+>
+> mdbro modified this README for the fork. Upstream Infernix and the
 > fixes contributed in PRs [#12](https://github.com/Wallawalla47/Infernix/pull/12)
 > through [#15](https://github.com/Wallawalla47/Infernix/pull/15) retain
 > [Apache-2.0](LICENSE).
