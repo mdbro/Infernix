@@ -1,5 +1,11 @@
 # Infernix
 
+> **Fork license** — mdbro modified this README for the fork. [MITNC-1.0](LICENSE.mdbro)
+> covers mdbro's original changes specific to this fork. Upstream Infernix and the
+> fixes contributed in PRs [#12](https://github.com/Wallawalla47/Infernix/pull/12)
+> through [#15](https://github.com/Wallawalla47/Infernix/pull/15) retain
+> [Apache-2.0](LICENSE).
+
 > **AI disclaimer:** Everything added to this engine since it forked from NInfer, including most of
 > this README, was written with AI (mostly Claude Opus 5.5, Qwen3.8-27B running on Infernix, plus a
 > few other AI systems I’ve been testing). It is likely to be neither complete nor entirely
