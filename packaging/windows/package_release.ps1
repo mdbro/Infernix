@@ -1,3 +1,4 @@
+# Modified by mdbro to include the fork license in Windows release archives.
 # Packages a Windows release of Infernix: the chosen executables, every DLL beside them, the
 # maintained chat templates, the Infernix licence, THIRD_PARTY_NOTICES.md and the licence of every
 # component they contain or load, plus the
@@ -32,6 +33,7 @@ $packageLicence = @{ ffmpeg = 'FFmpeg-LICENSE.txt'; curl = 'curl-LICENSE.txt'; z
 # Licences of the code compiled into the executables (see THIRD_PARTY_NOTICES.md).
 $compiled = [ordered]@{
     'LICENSE'                                                     = 'Infernix-LICENSE.txt'
+    'LICENSE.mdbro'                                               = 'LICENSE.mdbro'
     'third_party\xgrammar\LICENSE'                                = 'xgrammar-LICENSE.txt'
     'third_party\xgrammar\NOTICE'                                 = 'xgrammar-NOTICE.txt'
     'third_party\xgrammar\3rdparty\dlpack\LICENSE'                = 'dlpack-LICENSE.txt'

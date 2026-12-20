@@ -1,8 +1,11 @@
 # Third-party notices: Infernix Windows release
 
-Infernix is licensed under the Apache License 2.0 (`LICENSE`). The release package also contains or
-is built from the components below. Each one's licence text is in the `licenses` folder of the
-package, under the file name given here.
+mdbro updated these notices for this fork. Upstream Infernix retains Apache License 2.0
+(`LICENSE.txt`). Original changes owned by mdbro and specific to this fork are covered by
+MITNC-1.0 as described in `licenses/LICENSE.mdbro`.
+
+The release package also contains or is built from the components below. The `licenses`
+folder contains each component's licence under the file name given here.
 
 ## Compiled into the executables
 
